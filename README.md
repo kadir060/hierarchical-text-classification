@@ -1,6 +1,6 @@
 # Hierarchical text classification
 
-A shared Python interface for running different classifiers on the same documents, taxonomy and ordered splits. The first milestone covers dataset validation and a working method example. WOS conversion is available. HiEPS inference integration is planned.
+A shared Python interface for running different classifiers on the same documents, taxonomy and ordered splits. The first milestone covers dataset validation and a working method example. WOS, DBpedia and Amazon conversion is available. HiEPS inference integration is planned.
 
 ## Run from a fresh clone
 
@@ -66,3 +66,22 @@ for row in data.select("pilot_100"):
 ```
 
 Use `data.taxonomy.get_labels_by_level(2)` for flattened WOS candidates. See [taxonomy queries and split definitions](docs/datasets.md#taxonomy-manager).
+
+## Rebuild the benchmarks on another computer
+
+Clone the framework first. From its root, with the virtual environment active, run the following in bash or zsh. The first two commands are only needed if the sibling HiEPS checkout does not already exist.
+
+```bash
+git clone https://github.com/MingxuanXia/HiEPS.git ../HiEPS
+git -C ../HiEPS checkout --detach 41bf4bd4b39f23a8b28fb56323c1b68bf8926c06
+
+for dataset in wos dbpedia amazon; do
+    if [ ! -d "data/processed/$dataset" ]; then
+        python -m "htc.adapters.$dataset" "../HiEPS/data/$dataset" || break
+    fi
+    python -m htc "data/processed/$dataset" || break
+done
+HIEPS_DATA=../HiEPS/data WOS_SOURCE=../HiEPS/data/wos python -m unittest discover -s tests -v
+```
+
+Each adapter checks the source release and verifies the converted output. The data directories stay local. Use [the dataset guide](docs/datasets.md) for split definitions, Amazon label conventions and the separate Interpress audit.

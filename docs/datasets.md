@@ -55,3 +55,26 @@ The adapter reads the original [HiEPS WOS files](https://github.com/MingxuanXia/
 These are nested views of the same evaluation pool. No training split is provided. Pilot results are exploratory. Keep the full benchmark separate from any claims of independent testing after tuning.
 
 Join Colab records by their internal ID, never their filename prefix. File 000 corresponds to wos:eval5k:912. The integer suffix is the zero-based CSV record index. Text and label IDs are preserved. Read taxonomy names from node.name. The adapter validates every converted record before publishing the directory.
+
+## DBpedia and Amazon
+
+The [DBpedia](https://github.com/MingxuanXia/HiEPS/tree/41bf4bd4b39f23a8b28fb56323c1b68bf8926c06/data/dbpedia) and [Amazon](https://github.com/MingxuanXia/HiEPS/tree/41bf4bd4b39f23a8b28fb56323c1b68bf8926c06/data/amazon) adapters read the three labels and text from each original eval5k.csv record. Each exports test (5,000), pilot_100 and smoke_10 following the WOS sampling convention. Each dataset has its own ID namespace and label dictionary.
+
+| Source | Levels | Nodes | Structure | Unique texts |
+| --- | --- | --- | --- | --- |
+| DBpedia | 9 / 70 / 219 | 298 | Tree | 5,000 |
+| Amazon | 6 / 64 / 472 | 542 | DAG | 4,945 |
+
+Amazon has 24 nodes with multiple parents. Each review keeps exactly its annotated path. Alternate paths belong to the taxonomy, not the annotation. Keep numeric level prefixes in node names to distinguish source labels. For prompt display only, remove the first prefix with `node.name.split("-", 1)[1]`. Preserve repeated texts for benchmark replication. Group duplicates before designing any new partitions.
+
+## Interpress source audit
+
+The [dataset repository](https://huggingface.co/datasets/yavuzkomecoglu/interpress_news_category_tr/tree/main) lists an unknown license. Keep the archive outside version control. The upstream loading script references two TSV files inside a ZIP hosted by Interpress. Download the data directly without executing the remote script.
+
+```bash
+mkdir -p data/raw/interpress
+curl -fL -C - https://www.interpress.com/downloads/interpress_news_category_tr_270k.zip -o data/raw/interpress/interpress.zip
+python -m htc.adapters.interpress_audit data/raw/interpress/interpress.zip
+```
+
+The audit reads train before test. Shared counts in test measure overlap with train. Text comparison strips surrounding whitespace and excludes blank content. Malformed rows are counted separately. Source categories are candidate leaf labels. No upper-level labels have been assigned.
