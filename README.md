@@ -97,3 +97,7 @@ INTERPRESS_DATA=data/processed/interpress python -m unittest discover -s tests -
 ```
 
 The converter pins the archive by SHA-256 and refuses to overwrite existing outputs. Use --output for a separate build. IDs and article data remain local. Run the large dataset checks with sufficient free memory and disk space.
+
+## DergiPark paired single-path release
+
+See [scenario E and setup](docs/dergipark.md#final-experiment-selection--scenario-e-only) for source downloads, optional conversion dependencies and exclusion counts. Load `data/processed/dergipark_tr` or `data/processed/dergipark_en` with the same split name. Pair by article ID. Both views contain the same 93,205 articles.

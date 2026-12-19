@@ -34,3 +34,27 @@ The retained 108,647 articles have median abstract lengths of 164 Turkish and 20
 Two differences remain. Active levels contain 23 / 220 / 2299 nodes compared with 23 / 221 / 2305 reported. Of the mapped articles, 14,489 (13.336%) have multiple maximal paths compared with 13.4% reported. Forty normalized keys refer to multiple nodes. For example, both Turkish and English names of Communication Studies occur at workbook rows 560 and 651. Review unresolved.json and the original mapping before finalizing the adapter. Matching totals alone do not establish identical labels or IDs.
 
 The output includes audit.json, ukod.json, unresolved.json and sample_ids.json. The original files remain intact. The audit is separate from conversion.
+
+## Final experiment selection — scenario E only
+
+From the repository root, install the optional packages above and run:
+
+```bash
+python -m htc.adapters.dergipark data/raw/dergipark
+DERGIPARK_DATA=data/processed python -m unittest discover -s tests -p test_dergipark.py
+```
+
+### Methods paragraph for the final report
+
+We restricted DergiPark to a fully resolved single-path subset for paired Turkish and English classification. We pooled all nonempty subject names across languages. Every supplied name had to resolve to exactly one UKOD 1.1 node, and all resolved nodes had to lie on one root-to-category path. Ancestor annotations along that path did not count as separate paths. We preserved shorter paths and the original journal-level split. This retained 93,205 paired articles (77,472 training, 5,797 development, 9,936 test), a 14.21% reduction from the 108,647 partially or fully mapped articles in the progress report. The stricter selection excludes explicitly interdisciplinary multi-path cases and may favor subjects with more consistent metadata. Scores on this subset cannot be directly compared with the full mapped set.
+
+### Sequential exclusions from the mapped pool
+
+| Partition | Mapped | Ambiguous name | Multiple remaining paths | Other unmatched name | Kept |
+|---|---:|---:|---:|---:|---:|
+| Train | 90,420 | 769 | 11,819 | 360 | 77,472 |
+| Development | 6,573 | 53 | 677 | 46 | 5,797 |
+| Test | 11,654 | 65 | 1,601 | 52 | 9,936 |
+| Total | 108,647 | 887 | 14,097 | 458 | 93,205 |
+
+Each article is counted at its first exclusion. The audit above describes the original pool, not the selected release. Both language directories share IDs, paths, source order, and a seed-42 pilot sample from test. The first ten pilot IDs form smoke_10. Use language-specific cache keys. The active tree has 23 / 216 / 1,943 nodes. Paths end at levels 1, 2 and 3 for 14,348, 19,592 and 59,265 articles respectively. The workbook's English name for row 1305 (Sosyal Hizmetler) is blank after trimming. We use the project translation Social Services for display only, after matching. No additional subjects were inferred. Keep per-article license and attribution metadata when reusing the abstracts.

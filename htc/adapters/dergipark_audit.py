@@ -7,9 +7,7 @@ import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import openpyxl
-import pyarrow.parquet as pq
-from tokenizers import Tokenizer
+
 
 
 def normalize(text):
@@ -21,6 +19,7 @@ def save(file, data):
 
 
 def taxonomy(source):
+    import openpyxl
     rows = openpyxl.load_workbook(source, read_only=True).active.values
     for _ in range(3):
         next(rows)
@@ -38,6 +37,8 @@ def taxonomy(source):
 
 
 def audit(source, output):
+    import pyarrow.parquet as pq
+    from tokenizers import Tokenizer
     output.mkdir(parents=True, exist_ok=True)
     files = ['ukod_1.1.xlsx','train.parquet','dev.parquet','test.parquet','tokenizer.json']
     hashes = {}
