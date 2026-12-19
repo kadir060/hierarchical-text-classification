@@ -77,4 +77,4 @@ curl -fL -C - https://www.interpress.com/downloads/interpress_news_category_tr_2
 python -m htc.adapters.interpress_audit data/raw/interpress/interpress.zip
 ```
 
-The audit reads train before test. Shared counts in test measure overlap with train. Text comparison strips surrounding whitespace and excludes blank content. Malformed rows are counted separately. Source categories are candidate leaf labels. No upper-level labels have been assigned.
+The audit reads train before test. Shared counts in test measure overlap with train. Text comparison strips surrounding whitespace and excludes blank content. Malformed rows are counted separately. Source categories are candidate leaf labels. The audit preserves source labels. The [Interpress converter](interpress.md) assigns upper-level nodes.

@@ -85,3 +85,15 @@ HIEPS_DATA=../HiEPS/data WOS_SOURCE=../HiEPS/data/wos python -m unittest discove
 ```
 
 Each adapter checks the source release and verifies the converted output. The data directories stay local. Use [the dataset guide](docs/datasets.md) for split definitions, Amazon label conventions and the separate Interpress audit.
+
+## Interpress Turkish news
+
+See [download instructions](docs/datasets.md#interpress-source-audit) and [mapping, cleaning rules and report text](docs/interpress.md). From the repository root, after downloading the original ZIP:
+
+```bash
+python -m htc.adapters.interpress data/raw/interpress/interpress.zip
+python -m htc data/processed/interpress
+INTERPRESS_DATA=data/processed/interpress python -m unittest discover -s tests -v
+```
+
+The converter pins the archive by SHA-256 and refuses to overwrite existing outputs. Use --output for a separate build. IDs and article data remain local. Run the large dataset checks with sufficient free memory and disk space.
