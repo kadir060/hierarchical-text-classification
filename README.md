@@ -1,6 +1,6 @@
 # Hierarchical text classification
 
-A shared Python interface for running different classifiers on the same documents, taxonomy and ordered splits. The first milestone covers dataset validation and a working method example. HiEPS integration and real dataset adapters are next.
+A shared Python interface for running different classifiers on the same documents, taxonomy and ordered splits. The first milestone covers dataset validation and a working method example. WOS conversion is available. HiEPS inference integration is planned.
 
 ## Run from a fresh clone
 
@@ -43,3 +43,26 @@ for row in data.select("pilot"):
 Read the [dataset contract](docs/datasets.md) before adding a source. The [synthetic fixture](examples/toy) exercises Turkish and English, multiple parents, multiple paths and mixed depth. The [loader](htc/datasets.py) checks the complete dataset before returning any rows.
 
 Keep downloaded files in `data/raw/` and converted datasets in `data/processed/`. Both directories and experiment results are ignored. Share conversion code, small synthetic tests and reproducible manifests with teammates. Check source permissions before distributing real text.
+
+## Run WOS locally
+
+With the pinned [HiEPS source](docs/datasets.md#wos-evaluation-release) next to this checkout, run the conversion once from this repository root. Only Python is required.
+
+```bash
+python -m htc.adapters.wos ../HiEPS/data/wos
+python -m htc data/processed/wos
+WOS_SOURCE=../HiEPS/data/wos python -m unittest discover -s tests -v
+```
+
+To reuse the Colab pilot in your own classifier, replace the toy loader and loop with the following. Pass only features and the taxonomy into inference.
+
+```python
+from htc.datasets import load_dataset
+
+data = load_dataset("data/processed/wos")
+for row in data.select("pilot_100"):
+    print(row.features.id, len(row.features.text))
+    # predictions = your_model.predict(row.features, data.taxonomy)
+```
+
+Use `data.taxonomy.get_labels_by_level(2)` for flattened WOS candidates. See [taxonomy queries and split definitions](docs/datasets.md#taxonomy-manager).

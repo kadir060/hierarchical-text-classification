@@ -28,6 +28,30 @@ A manifest has `name` matching its file stem and an ordered array of unique `doc
 3. Export the documents and ordered split manifests. Validate with `python -m htc data/processed/<dataset>`.
 4. Test a known label path and verify source counts. Add a synthetic fixture for any unusual source format.
 
-### WOS pilot migration plan
+## Taxonomy Manager
 
-Use the original evaluation CSV row number (zero-based) in IDs like `wos:eval5k:912`. Preserve the Colab order from documents.jsonl. The pilot index 000 is not WOS row 0. Map Colab node field `label` to `name`, preserve IDs and parents, normalize the version to a string, then add metadata and split manifests. The current loader expects this conversion. Keep the original 4,698-document evaluation pool separate from training. Never regenerate pilot IDs from a reordered CSV.
+Use `data.taxonomy` after loading. All queries use integer IDs. Roots are level 1. Levels use taxonomy file order. Optional node field `children` specifies sibling order and must exactly match the edges implied by parents. This preserves the HiEPS prompt order independently of flattened label order.
+
+| Query | Meaning |
+| --- | --- |
+| get_roots(), get_leaves() | Top-level IDs and IDs without children |
+| get_children(i), get_parents(i) | Direct links in declared order |
+| get_ancestors(i) | All strict ancestors in file order |
+| get_paths(i) | Iterator of all root-to-i paths, including alternate parents |
+| is_valid_path(path) | Checks a complete route from a root, allowing internal endpoints |
+| get_labels_by_level(n), get_max_depth() | All reachable depths count, even for shared nodes |
+| to_bfs(), to_dfs() | Breadth-first and preorder depth-first traversals, visiting shared IDs once |
+
+## WOS evaluation release
+
+The adapter reads the original [HiEPS WOS files](https://github.com/MingxuanXia/HiEPS/tree/41bf4bd4b39f23a8b28fb56323c1b68bf8926c06/data/wos). File digests pin the exact CSV order and label dictionaries before deserialization. If the source changes, review the revision and ID mapping before updating checksums. The converter refuses to replace an existing output. Use `--output data/processed/wos_check` for a separate copy.
+
+| Split | Rows | Use |
+| --- | ---: | --- |
+| test | 4698 | Entire published evaluation CSV in source order |
+| pilot_100 | 100 | Colab sample drawn without replacement with Python seed 42 |
+| smoke_10 | 10 | First ten pilot rows, different from the original local 7B run |
+
+These are nested views of the same evaluation pool. No training split is provided. Pilot results are exploratory. Keep the full benchmark separate from any claims of independent testing after tuning.
+
+Join Colab records by their internal ID, never their filename prefix. File 000 corresponds to wos:eval5k:912. The integer suffix is the zero-based CSV record index. Text and label IDs are preserved. Read taxonomy names from node.name. The adapter validates every converted record before publishing the directory.

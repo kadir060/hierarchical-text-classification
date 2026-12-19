@@ -3,6 +3,8 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from htc.taxonomy import Node, TaxonomyManager
+
 LabelPath = tuple[int, ...]
 
 
@@ -21,19 +23,16 @@ class Document:
     metadata: dict
 
 
-@dataclass(frozen=True)
-class Node:
-    id: int
-    name: str
-    parents: tuple[int, ...]
-
-
 @dataclass
 class Dataset:
-    nodes: dict[int, Node]
+    taxonomy: TaxonomyManager
     documents: dict[str, Document]
     splits: dict[str, list[str]]
     metadata: dict
+
+    @property
+    def nodes(self):
+        return self.taxonomy.nodes
 
     def select(self, split: str):
         """Yield documents in manifest order, including non-contiguous source IDs."""
@@ -78,22 +77,8 @@ def load_dataset(directory: str | Path) -> Dataset:
                 f"Invalid or duplicate node {key}")
         nodes[key] = Node(key, item["name"], tuple(parents))
 
-    # Visit every component, even branches absent from the selected sample.
-    done, visiting = set(), set()
-
-    def visit(key):
-        if key in done:
-            return
-        require(key in nodes, f"Unknown parent {key}")
-        require(key not in visiting, f"Cycle at node {key}")
-        visiting.add(key)
-        for parent in nodes[key].parents:
-            visit(parent)
-        visiting.remove(key)
-        done.add(key)
-
-    for key in nodes:
-        visit(key)
+    orders = {item["id"]: item["children"] for item in tax["nodes"] if "children" in item}
+    taxonomy = TaxonomyManager(nodes, orders)
 
     documents = {}
     with (root / "documents.jsonl").open(encoding="utf-8") as stream:
@@ -111,9 +96,7 @@ def load_dataset(directory: str | Path) -> Dataset:
                     and isinstance(row.get("metadata", {}), dict), f"{where}: invalid fields")
             require(isinstance(paths, list) and paths, f"{where}: missing paths")
             for path in paths:
-                require(ids(path) and path and all(i in nodes for i in path)
-                        and not nodes[path[0]].parents
-                        and all(a in nodes[b].parents for a, b in zip(path, path[1:])),
+                require(ids(path) and taxonomy.is_valid_path(path),
                         f"{where}: invalid path {path}")
             labels = tuple(map(tuple, paths))
             require(len(set(labels)) == len(labels), f"{where}: duplicate path")
@@ -134,4 +117,4 @@ def load_dataset(directory: str | Path) -> Dataset:
             assigned.update(keys)
         splits[file.stem] = keys
     require(splits, "No split manifests")
-    return Dataset(nodes, documents, splits, meta)
+    return Dataset(taxonomy, documents, splits, meta)
