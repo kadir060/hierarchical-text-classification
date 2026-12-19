@@ -1,0 +1,72 @@
+{
+  "sha256": {
+    "ukod_1.1.xlsx": "0105656524a33e45d9219ec19f679bd28a46422a7c589dc5bfecc67a6dc2697c",
+    "train.parquet": "19d4a38a3a7b44e3058b94c944db272457fb6fcd9b3aaa2dad85f7d35551708e",
+    "dev.parquet": "d639c63fa373c6cc023e91c3306be66abff4a9e0b0451ab2e3856047f31f176e",
+    "test.parquet": "4b748da0184fd8f2ff9f7f5e70235bc2b019ea7003368a75cea9ea3051ee3448",
+    "tokenizer.json": "a898ea75433890f6610f4e470b8ebeb0c21dce5c8dd61f892eb09eb5919d2e2c"
+  },
+  "levels": {
+    "1": 23,
+    "2": 230,
+    "3": 2856
+  },
+  "ambiguous_keys": 40,
+  "splits": {
+    "train": {
+      "raw": 138343,
+      "identical_abstracts": 0,
+      "no_tags": 47209,
+      "mapped": 90420,
+      "unresolved": 714,
+      "journals": 739,
+      "shared_journals": 0
+    },
+    "dev": {
+      "raw": 11118,
+      "identical_abstracts": 0,
+      "mapped": 6573,
+      "no_tags": 4508,
+      "unresolved": 37,
+      "journals": 43,
+      "shared_journals": 0
+    },
+    "test": {
+      "raw": 16983,
+      "identical_abstracts": 0,
+      "no_tags": 5270,
+      "mapped": 11654,
+      "unresolved": 59,
+      "journals": 130,
+      "shared_journals": 0
+    }
+  },
+  "raw": 166444,
+  "mapped": 108647,
+  "excluded": 57797,
+  "active": {
+    "1": 23,
+    "2": 220,
+    "3": 2299
+  },
+  "multi": 14489,
+  "multi_pct": 13.336,
+  "labels_per_doc": 2.84,
+  "max_depth_counts": {
+    "3": 73989,
+    "2": 20192,
+    "1": 14466
+  },
+  "max_depth_pct": {
+    "3": 68.1,
+    "2": 18.585,
+    "1": 13.315
+  },
+  "median_words": [
+    164,
+    204
+  ],
+  "journals": 912,
+  "tr_over512_pct": 6.485,
+  "en_over512_pct": 5.885
+}
