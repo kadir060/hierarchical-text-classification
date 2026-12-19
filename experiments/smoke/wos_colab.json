@@ -1,0 +1,14 @@
+{
+  "calls": 100,
+  "input_tokens": 92936,
+  "output_tokens": 9925,
+  "seconds": 518.5153641969995,
+  "limit": 5,
+  "reference_calls": 100,
+  "matching_raw_calls": 100,
+  "outputs": 80,
+  "documents": 10,
+  "majority": {"micro_f1": 0.55, "exact": 4},
+  "path_valid": {"micro_f1": 0.6, "exact": 5},
+  "valid_pvv": 10
+}
