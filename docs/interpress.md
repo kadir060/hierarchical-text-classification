@@ -33,3 +33,13 @@ We mapped the 17 original Interpress labels to nine IPTC-based parent topics, ke
 - Development size is floor(0.10 × 218,367). Allocate floor quotas per class then distribute remaining seats by descending fractional remainder with ascending label ID as tie breaker. Shuffle with Python random.Random(42). Source test order is retained. A fresh seed 42 draws pilot_100 from test and smoke_10 contains its first ten IDs. These overlapping views are for evaluation only. Tune on development.
 - The earlier E5 analysis used 500 articles per source class from the original training pool before the development split. It was exploratory and did not assign document labels. The development partition is not an untouched external holdout.
 - See metadata.json for source hash and sizes, distribution.json for per-split label counts, duplicates.json for removed IDs and reasons, and splits/ for ordered IDs. The conflict group has no retained row.
+
+## Release validation
+
+All 18 tests passed with all four real dataset checks enabled on the local build. The Interpress release test checked 272,846 distinct stripped bodies, all 17 leaf labels in each primary split, expected path assignments and counts, and removal logs. Pilot and smoke samples are nested in the test set. These checks validate data integrity, not classification accuracy or semantic label quality.
+
+```bash
+INTERPRESS_DATA=data/processed/interpress HIEPS_DATA=../HiEPS/data WOS_SOURCE=../HiEPS/data/wos python -m unittest discover -s tests -v
+```
+
+See [the E5 experiment](../experiments/interpress_e5/README.md) for the 8,500-document exploratory analysis. The 256- and 512-token centered cosine rankings had Spearman correlation 0.994. All 15 non-root internal branches matched between lengths. Only five branches were shared between raw and centered cosine trees at 512 tokens. Clustering informed review but did not replace the IPTC-based mapping.

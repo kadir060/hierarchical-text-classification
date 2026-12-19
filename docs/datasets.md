@@ -78,3 +78,7 @@ python -m htc.adapters.interpress_audit data/raw/interpress/interpress.zip
 ```
 
 The audit reads train before test. Shared counts in test measure overlap with train. Text comparison strips surrounding whitespace and excludes blank content. Malformed rows are counted separately. Source categories are candidate leaf labels. The audit preserves source labels. The [Interpress converter](interpress.md) assigns upper-level nodes.
+
+## Next source — DergiPark (planned)
+
+The progress report identifies the [paired abstracts](https://huggingface.co/datasets/musapeker/dergipark-tr-en-abstracts) and [UKOD subjects](https://dergipark.org.tr/tr/pub/subjects). Before converting, verify the available source revision and usage terms, preserve paired article IDs across languages, and split by journal. Check mixed depths and multiple paths. The report lists 166,444 source articles and 108,647 mapped pairs. These are reference counts pending local verification.
