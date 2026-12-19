@@ -12,3 +12,7 @@ dependencies = []
 
 [tool.setuptools.packages.find]
 include = ["htc*"]
+
+[project.optional-dependencies]
+replay = ["numpy>=1.26"]
+hieps = ["numpy>=1.26", "torch>=2.6", "transformers==4.57.3", "accelerate>=1,<2"]

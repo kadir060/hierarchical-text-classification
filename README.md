@@ -1,6 +1,6 @@
 # Hierarchical text classification
 
-A shared Python interface for running different classifiers on the same documents, taxonomy and ordered splits. The first milestone covers dataset validation and a working method example. WOS, DBpedia, Amazon, Interpress and paired DergiPark conversion is available. See [pending news inputs](docs/datasets.md#rcv1-v2-and-trt-haber). HiEPS inference integration is planned.
+A shared Python interface for running different classifiers on the same documents, taxonomy and ordered splits. The first milestone covers dataset validation and a working method example. WOS, DBpedia, Amazon, Interpress and paired DergiPark conversion is available. See [pending news inputs](docs/datasets.md#rcv1-v2-and-trt-haber). [Eight-strategy HiEPS inference and WOS replay](docs/hieps.md) are available.
 
 ## Run from a fresh clone
 
