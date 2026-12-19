@@ -51,17 +51,17 @@ def weighted(i, keys, saved, parents, weights):
     return max(options, key=score, default=(-1,-1))
 
 
-def route(i, policy, saved, parents):
+def route(i, policy, saved, parents, order=ORDER):
     stages = {'A2':[2], 'A3':[3], 'Progressive':[2,3,4,5]}[policy]
     counts = Counter()
-    for n,k in enumerate(ORDER,1):
+    for n,k in enumerate(order,1):
         x,y = (v[0] for v in saved[i,k])
         if parents.get(y)==x:
             counts[x,y] += 1
         if n in stages and counts:
             pair, freq = counts.most_common(1)[0]
             if freq == n or (policy=='Progressive' and freq*2 > n):
-                return ORDER[:n], pair
+                return order[:n], pair
         if n == stages[-1]:
             break
     return KEYS, None

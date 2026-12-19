@@ -1,0 +1,31 @@
+order,group,value,count,early,exact_early,exact_total,mean_strategies,mean_seconds
+path dfs flatten bfs parent,gold_parent,mechanical engineering,10,7,4,6,3.9,31.157574896999904
+path dfs flatten bfs parent,gold_parent,medical science,24,19,11,14,3.75,13.120647380166778
+path dfs flatten bfs parent,gold_parent,electrical engineering,18,12,5,6,4.333333333333333,19.177370949666383
+path dfs flatten bfs parent,gold_parent,computer science,13,9,6,7,4.3076923076923075,22.973457755692415
+path dfs flatten bfs parent,gold_parent,civil engineering,8,6,4,5,3.625,13.308349463500122
+path dfs flatten bfs parent,gold_parent,biochemistry,14,11,3,5,3.857142857142857,15.470875625429276
+path dfs flatten bfs parent,gold_parent,psychology,13,9,5,6,4.0,28.937171468308197
+path dfs flatten bfs parent,words,67-150,25,17,9,11,4.12,21.322908418000154
+path dfs flatten bfs parent,words,152-187,25,17,13,17,4.24,22.315750419760317
+path dfs flatten bfs parent,words,187-248,25,21,7,8,3.48,13.14981371703987
+path dfs flatten bfs parent,words,249-562,25,18,9,13,4.08,21.99397534776028
+path dfs flatten bfs parent,stage,2,49,49,27,27,2.0,1.2476823181634005
+path dfs flatten bfs parent,stage,3,18,18,7,7,3.0,1.3459402068333475
+path dfs flatten bfs parent,stage,5,6,6,4,4,5.0,3.34402312466788
+path dfs flatten bfs parent,stage,8,27,0,0,11,8.0,69.0419889445556
+flatten path parent bfs dfs,gold_parent,mechanical engineering,10,7,4,6,4.0,31.296932981499776
+flatten path parent bfs dfs,gold_parent,medical science,24,20,12,14,3.2916666666666665,9.05201147408358
+flatten path parent bfs dfs,gold_parent,electrical engineering,18,14,7,7,4.055555555555555,15.071868667500237
+flatten path parent bfs dfs,gold_parent,computer science,13,10,7,8,4.076923076923077,17.369060576153622
+flatten path parent bfs dfs,gold_parent,civil engineering,8,7,4,5,3.125,8.968279019249962
+flatten path parent bfs dfs,gold_parent,biochemistry,14,11,3,5,3.7142857142857144,15.416273315000515
+flatten path parent bfs dfs,gold_parent,psychology,13,10,6,6,3.6153846153846154,24.457035858385026
+flatten path parent bfs dfs,words,67-150,25,19,12,14,3.96,18.101098872960137
+flatten path parent bfs dfs,words,152-187,25,20,15,17,3.52,14.424260574280416
+flatten path parent bfs dfs,words,187-248,25,22,7,7,3.2,10.750912691560043
+flatten path parent bfs dfs,words,249-562,25,18,9,13,4.08,22.036709998040095
+flatten path parent bfs dfs,stage,2,50,50,30,30,2.0,0.8293977221602836
+flatten path parent bfs dfs,stage,3,22,22,10,10,3.0,1.6919422359087135
+flatten path parent bfs dfs,stage,5,7,7,3,3,5.0,3.390931956143894
+flatten path parent bfs dfs,stage,8,21,0,0,8,8.0,72.87597211571449
