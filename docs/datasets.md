@@ -79,6 +79,24 @@ python -m htc.adapters.interpress_audit data/raw/interpress/interpress.zip
 
 The audit reads train before test. Shared counts in test measure overlap with train. Text comparison strips surrounding whitespace and excludes blank content. Malformed rows are counted separately. Source categories are candidate leaf labels. The audit preserves source labels. The [Interpress converter](interpress.md) assigns upper-level nodes.
 
-## Next source — DergiPark (planned)
+## DergiPark
 
-The progress report identifies the [paired abstracts](https://huggingface.co/datasets/musapeker/dergipark-tr-en-abstracts) and [UKOD subjects](https://dergipark.org.tr/tr/pub/subjects). Before converting, verify the available source revision and usage terms, preserve paired article IDs across languages, and split by journal. Check mixed depths and multiple paths. The report lists 166,444 source articles and 108,647 mapped pairs. These are reference counts pending local verification.
+See [the paired conversion and exclusions](dergipark.md). Scenario E retains 93,205 pairs. Keep both views in the same partition.
+
+## RCV1-v2 and TRT Haber
+
+Run from the repository root. Keep all inputs local. The [NIST Reuters collection](https://trec.nist.gov/data/reuters/reuters.html) requires separate access to article texts. The public topic judgments distributed via scikit-learn contain no prose.
+
+```bash
+mkdir -p data/raw/rcv1
+curl -fL https://ndownloader.figshare.com/files/5976048 -o data/raw/rcv1/topics.gz
+python -m htc.adapters.news rcv1 --audit
+```
+
+The audit pins the SHA-256 and checks every ancestor. We reconstructed the 4/55/43/1 hierarchy from code prefixes, without independent verification against the original hierarchy file. Numeric subcodes roll up one digit until two digits remain. Other codes map to the corresponding CAT root by initial. Display names are codes. Removing redundant ancestors leaves 547,655 single-path and 256,759 multi-path articles. No articles have been imported yet.
+
+Supply UTF-8 articles.jsonl under data/raw/rcv1 or data/raw/trt_haber. Each line needs string id, text and split (train, development or test). Optional fields are title and metadata. Use source partitions and unique IDs. For Reuters use decimal item IDs as strings. All 804,414 must match. Do not substitute feature vectors for prose. The full import needs enough RAM for the entire corpus.
+
+TRT requires a reviewed taxonomy.json with nodes as in examples/toy and integer paths per article, for example `{"id":"42","text":"Example","split":"test","paths":[[0,1,2]]}`. We provisionally require three levels. This is a proposed input contract tested with synthetic examples. No verified TRT annotations are bundled.
+
+Run `python -m htc.adapters.news rcv1` or `python -m htc.adapters.news trt_haber`. The importer validates before publishing and refuses existing output. For at least 100 test records it generates pilot_100 and smoke_10.
