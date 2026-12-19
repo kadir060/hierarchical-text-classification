@@ -20,3 +20,27 @@ Costs sum recorded generation times across the included strategies, excluding I/
 Run `python experiments/wos100/holdout.py` from the repository root with the original sibling HiEPS/WOS100_Colab.ipynb template and processed WOS. Keep results/WOS_holdout_100.ipynb private because it includes text. Use A100 BF16 and Run all. The notebook pins the pilot model revision, resumes in a separate Drive directory, and writes comparison.csv and a ZIP. Each strategy runs once per document. Cost is summed generation time, excluding loading and I/O.
 
 Seed 43 selects 100 test documents after excluding pilot texts and deduplicating by casefold and whitespace. The frozen IDs are in holdout_ids.json. Compare masks 255, 145, 17 and 186 by path-valid voting. Report micro-F1, exact match, validity and generation seconds. Keep the pilot separate. No holdout scores are reported until inference completes.
+
+## Adaptive and weighted hypotheses on the original pilot
+
+![Pilot results](hypotheses.png)
+
+From the repository root use the ZIP above and run the following commands. The replay uses only the Python standard library. Plotting requires matplotlib.
+
+```bash
+python experiments/wos100/hypotheses.py
+python -m unittest discover -s experiments/wos100
+tr -d '\r' < results/wos100_hypotheses/summary.csv > experiments/wos100/hypotheses.csv
+tr -d '\r' < results/wos100_hypotheses/weights.csv > experiments/wos100/weights.csv
+python experiments/wos100/plot_hypotheses.py
+```
+
+[Scores and resources](hypotheses.csv) are pooled across 100 articles. [Weights](weights.csv) use five shuffled folds, seed 42, 80 training and 20 held-out records per fold. All 100 texts are unique after case and whitespace normalization. Per-document routes, predictions, folds, lengths and costs stay in results/wos100_hypotheses/decisions.csv. No new model generations are involved.
+
+1. A2 and A3 require unanimous valid path agreement from the first two or three single-answer strategies in path, DFS, flatten, BFS, parent order. Progressive checks a strict majority of all strategies attempted after each of 2 through 5. Invalid outputs cannot vote and still count in the denominator. On failure use all eight strategies in the original voting order, reusing the earlier calls.
+2. Global uses each strategy's pooled Micro-F1 across both levels as its weight. Level estimates Micro-F1 independently per level. Training uses unique valid candidates per level, counting missed targets and extra predictions. The same weight applies to every vote from that strategy at that level. Apply the original parent probability times squared child probability. Zero weights contribute nothing. Equal weights are checked against every original subset decision.
+3. Combined policies use the same early exits and apply Level weights only on fallback. Static-CV independently selects the cheapest subset on each training fold within 0.01 Micro-F1 of its full baseline. Selected masks in fold order were 17, 85, 145, 17, 24. These fitted comparisons use validation labels. They are not strict zero-shot estimates.
+
+Progressive stopped after 2, 3, 5 or 8 strategies on 49, 18, 6 and 27 documents respectively. It changed five paths relative to Original. Two gained a correct label, two lost one and one retained the same number. A2 and A3 reproduced every baseline path. Level changed three decisions and lost three correct labels overall. Static-CV missed the tolerance despite satisfying it on training folds.
+
+The exploratory target was at most one percentage point of Micro-F1 loss. The paired percentile intervals (delta_low and delta_high in fractional units) use 10,000 document resamples with seed 42, conditional on already fitted predictions. They omit training and model-selection uncertainty. Identical predictions give zero bootstrap spread on this sample. Progressive spans minus two to plus two percentage points. These results do not establish noninferiority on unseen documents. The independent notebook above evaluates fixed masks only. The present study uses the pilot only.
