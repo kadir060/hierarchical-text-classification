@@ -1,0 +1,16 @@
+.venv/
+.env*
+.DS_Store
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+data/*
+!data/raw/
+!data/processed/
+data/*/*
+!data/*/.gitkeep
+results/
+checkpoints/

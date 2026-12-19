@@ -1,0 +1,45 @@
+# Hierarchical text classification
+
+A shared Python interface for running different classifiers on the same documents, taxonomy and ordered splits. The first milestone covers dataset validation and a working method example. HiEPS integration and real dataset adapters are next.
+
+## Run from a fresh clone
+
+Use Python 3.11 or later. The core uses the standard library. Run these commands in the repository root. No model weights, network access or sibling repositories are needed.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m htc examples/toy
+python -m htc examples/toy --demo pilot
+python -m unittest discover -s tests -v
+```
+
+On Windows PowerShell activate with `.venv\Scripts\Activate.ps1`. For imports outside the repository, optionally run `python -m pip install -e .` (may download build tools).
+
+Validation should report two documents and five nodes. The demo emits one JSON record per document in split order. It chooses the first parent when multiple parents exist. Its output is an interface example, not a benchmark.
+
+## Add your method
+
+1. Copy [the example](htc/methods/example.py) to a new module under `htc/methods/`. Keep model-specific dependencies and initialization in your module. Load weights once before the loop.
+2. Implement `predict(item, nodes)`. Each input contains ID, text, language and optional title. Use the ID only to join results. Keep target paths and source metadata out of the model input.
+3. Replace the import below with your module. Run from the repository root.
+
+```python
+import json
+from htc.datasets import load_dataset
+from htc.methods.example import predict
+
+data = load_dataset("examples/toy")
+for row in data.select("pilot"):
+    paths = predict(row.features, data.nodes)
+    print(json.dumps({"document_id": row.features.id, "predicted_paths": paths}))
+```
+
+4. Return a list of root-to-category ID sequences. Use an empty list for abstention. Keep raw responses separate from final predictions. Save results under `results/<method>/<run_id>/` with the dataset and taxonomy versions, split, model revision and seed.
+5. Add a test under `tests/`. Reuse the same split order across methods. Document any limitations such as single-path output.
+
+## Working with data
+
+Read the [dataset contract](docs/datasets.md) before adding a source. The [synthetic fixture](examples/toy) exercises Turkish and English, multiple parents, multiple paths and mixed depth. The [loader](htc/datasets.py) checks the complete dataset before returning any rows.
+
+Keep downloaded files in `data/raw/` and converted datasets in `data/processed/`. Both directories and experiment results are ignored. Share conversion code, small synthetic tests and reproducible manifests with teammates. Check source permissions before distributing real text.

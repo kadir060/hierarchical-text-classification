@@ -1,0 +1,11 @@
+{
+  "dataset": "toy",
+  "version": "1.0",
+  "nodes": [
+    {"id": 0, "name": "Science", "parents": []},
+    {"id": 1, "name": "Technology", "parents": []},
+    {"id": 2, "name": "Astronomy", "parents": [0]},
+    {"id": 3, "name": "Robotics", "parents": [0, 1]},
+    {"id": 4, "name": "Rovers", "parents": [3]}
+  ]
+}
