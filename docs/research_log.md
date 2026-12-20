@@ -39,3 +39,7 @@ Record the real smoke tag, GPU, billing observations, diagnostics and selection 
 ## Offline WOS100 prefix analysis
 
 The [Flatten All replay](../experiments/wos100/flatten/README.md) compares the first 3, 5, 10 and 20 raw expressions using unchanged prompts. K=10 gave 63.5% PVV Micro-F1 versus 62.5% full, with one additional exact match and an estimated 65.45% generation-time saving. Omission retained 62.5% and removed 68.82% of recorded time. Treat both as exploratory candidates. Validate stopping overhead and quality on separate data. This is the original name-based WOS baseline, separate from V4 and Hybrid.
+
+## WOS20 controlled generation study prepared
+
+The [paired protocol](../experiments/wos100/controlled/README.md) freezes 12 previously capped and 8 uncapped WOS100 documents, with 12 generation conditions. Archived Flatten All time for this sample was 828.18 seconds. The local package simulation covered 240 jobs, 20 baseline reference matches and no additional calls on restart. All 134 leaf names passed a local tokenizer mask check. No fresh GPU results yet. Report changes against fresh F0 separately from the offline prefix simulation.

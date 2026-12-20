@@ -58,3 +58,7 @@ Length groups are equal-sized ranks by whitespace word count with ties in pilot 
 ## Flatten All prefix replay
 
 See the [paired WOS100 replay](flatten/README.md) for the four prefix limits, omission control, diagnostics and timing estimates.
+
+## Controlled generation study
+
+[WOS20 paired prompt and decoding study](controlled/README.md) tests twelve conditions with a fresh original-prompt control.
