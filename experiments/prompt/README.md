@@ -35,3 +35,5 @@ V0 versus V1 changes several instructions at once. V2 versus V3 changes both for
 Read format compliance separately from target hit on positive menus and explicit NONE on negatives. Strict success combines format and the appropriate decision. For positive calls the lenient hit uses the first accepted code for single-answer calls or inclusion for multi-answer calls, even in prose. Inspect top1 and mean_selected so long lists do not look artificially good. False NONE counts explicit abstentions only. No accepted code includes prose and NONE. Blank rates have no eligible examples. Report paired differences within strategy, language and menu polarity. Do not equate these metrics with document Micro-F1. Check V0 raw hash agreement before interpreting changes.
 
 The local dry run tested a complete 360-job simulation and restart. Token-mask tests used the pinned Qwen tokenizer and 720 randomly sampled valid token continuations. This tests syntax, not semantic accuracy. See [research log](../../docs/research_log.md).
+
+See the [verified paired analysis and decision notes](analysis/README.md).

@@ -21,3 +21,7 @@ Verify fresh V0 agreement. Reject variants that merely output NONE or flood cand
 ## Stage 3 results · f25e3f085990
 
 The [Colab log summary](../experiments/prompt/colab_summary.csv) reports 360 completed generations and 72/72 V0 reference matches. This is a transcription of aggregate output pending independent verification of the results ZIP. V4 took 79.82 seconds against 990.00 for V0 across the same 72 calls. It produced 72 valid formats and 26 strict successes, with 18/52 top-one hits. V3 included the target on 22/52 positives compared with 21/52 for V4. V4 selected a code on 15/20 negative menus, all from DergiPark. Absence of the annotated endpoint does not rule out related categories. Investigate negative rejection and paired outcomes before scaling. These are selected menu-level results, not document classification scores or end-to-end savings.
+
+## Stage 3 audit completed · decision pending
+
+The [paired analysis](../experiments/prompt/analysis/README.md) supersedes the provisional status above. All 360 outputs and 30 summaries matched the archive. V4 produced valid arrays on every call and used 20.65% less generation time than V3. V4 improved single-answer coverage by two calls but lost three multi-answer hits, two on the same bilingual article. V4 produced a non-target selection on 15/20 negative menus. No protocol has been promoted. Next compare end-to-end path quality and cost before scaling. This evaluation uses 34 source documents and cannot establish a population accuracy gain.
