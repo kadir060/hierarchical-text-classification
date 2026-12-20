@@ -62,3 +62,5 @@ See the [paired WOS100 replay](flatten/README.md) for the four prefix limits, om
 ## Controlled generation study
 
 [WOS20 paired prompt and decoding study](controlled/README.md) tests twelve conditions with a fresh original-prompt control.
+
+[HiEPS-SS baseline, cross-validation and tie sensitivity](selection/README.md)

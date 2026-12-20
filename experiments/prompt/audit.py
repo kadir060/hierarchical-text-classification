@@ -17,6 +17,8 @@ from experiments.prompt.policies import replay, validate_plan
 from htc.datasets import load_dataset, require
 from htc.evaluation import scores
 from htc.methods.hieps import vote
+from htc.methods.hieps_ss import subset_vote, keys
+from experiments.prompt.strategy_selection import Study
 
 ROOT = Path(__file__).resolve().parents[2]
 VOTES = ('path_valid','majority')
@@ -83,20 +85,18 @@ def check_row(row,uid,arm,tree,read,cache):
 
 
 def subsets(docs,rows,tree,resources,masks=range(1,256)):
-    empty = dict(layers=[[] for _ in range(tree.get_max_depth())],output=dict(paths=[]))
     for mask in masks:
-        keys = [k for i,k in enumerate(STRATEGIES) if mask & (1<<i)]
+        active = keys(mask)
         pairs = []
         for d,r in zip(docs,rows,strict=True):
-            selected = {k:r['strategies'][k] if k in keys else empty for k in STRATEGIES}
-            path = vote(selected,tree)[1]
+            path = subset_vote(r['strategies'],tree,mask)[1]
             pairs.append((d.paths,[path] if path else []))
-        yield dict(mask=mask,strategies=' '.join(keys),**scores(pairs,tree),
-                   seconds=sum(resources[k]['seconds'] for k in keys),
-                   calls=sum(resources[k]['calls'] for k in keys))
+        yield dict(mask=mask,strategies=' '.join(active),**scores(pairs,tree),
+                   seconds=sum(resources[k]['seconds'] for k in active),
+                   calls=sum(resources[k]['calls'] for k in active))
 
 
-def audit(archive,out,book=None,sweep=False,plan=None):
+def audit(archive,out,book=None,sweep=False,plan=None,ss_plan=None):
     reports = {k:[] for k in ('summary','unique_cost','documents','strategies','paired','subsets','adaptive')}
     with TemporaryDirectory() as tmp, ZipFile(archive) as z:
         names = z.namelist()
@@ -111,6 +111,8 @@ def audit(archive,out,book=None,sweep=False,plan=None):
         if plan is not None:
             require(split=='holdout_100','Use a frozen plan only on holdout')
             mask,order = validate_plan(plan,arms[0])
+        require(ss_plan is None or split=='holdout_100','Frozen HiEPS-SS is holdout only')
+        study = Study(meta,ss_plan) if split=='pilot_100' or ss_plan is not None else None
         baseline = {}
         if split=='smoke_10':
             with (ROOT/'experiments/smoke/six/ensemble.csv').open() as f:
@@ -163,6 +165,10 @@ def audit(archive,out,book=None,sweep=False,plan=None):
                     reports['summary'].append(result)
                     if method=='path_valid':
                         pvv[a] = result
+                if study:
+                    def evaluate_mask(m):
+                        return next(subsets(docs,rows,data.taxonomy,resources,[m]))
+                    study.evaluate(name,docs,evaluate_mask,resources,reports)
                 if split!='smoke_10':
                     reports['adaptive'].extend(dict(dataset=name,arm=a,**r)
                         for r in replay(docs,rows,data.taxonomy,per_doc[a],sweep))
@@ -195,6 +201,9 @@ def audit(archive,out,book=None,sweep=False,plan=None):
             table(out/(key+'.csv'),rows)
     if plan is not None:
         (out/'frozen.json').write_text(json.dumps(plan,indent=2))
+    if study:
+        target = out/('ss_plan.json' if study.fit else 'ss_applied.json')
+        target.write_text(json.dumps(study.plan,indent=2)+'\n')
     (out/'run.json').write_text(json.dumps(meta,indent=2))
     print(meta['tag'],len(reports['documents']),'verified arm-document pairs',out)
 
@@ -206,6 +215,8 @@ if __name__=='__main__':
     parser.add_argument('--out',type=Path)
     parser.add_argument('--sweep',action='store_true')
     parser.add_argument('--frozen',type=Path)
+    parser.add_argument('--ss-plan',type=Path,help='Apply the frozen pilot HiEPS-SS selection to holdout')
     args = parser.parse_args()
     audit(args.archive,args.out or ROOT/'results'/args.archive.stem,args.book,args.sweep,
-          json.loads(args.frozen.read_text()) if args.frozen else None)
+          json.loads(args.frozen.read_text()) if args.frozen else None,
+          json.loads(args.ss_plan.read_text()) if args.ss_plan else None)

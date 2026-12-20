@@ -53,3 +53,18 @@ Before the holdout run, commit a JSON plan with the chosen arm, one mask and one
 ```json
 {"arm":"V4","mask":255,"order":["path_single","dfs_single","flatten_single","bfs_single","parent_single"]}
 ```
+
+## HiEPS-SS selection and frozen evaluation
+
+Use the existing V4 pilot and holdout notebooks. Collect every strategy once for all offline comparisons. No additional Colab execution is required for strategy selection. The WOS30 diagnostic uses a different name-based protocol and has no role in fitting these masks.
+
+```sh
+python -m experiments.prompt.audit results/compare-efeab424db79-pilot_100-V4.zip --sweep --out results/pilot_v4
+python -m experiments.prompt.audit results/compare-262ca8712281-holdout_100-V4.zip --ss-plan results/pilot_v4/ss_plan.json --out results/holdout_v4
+```
+
+Use the actual archive names. The pilot audit automatically produces ss_summary.csv, ss_ranking.csv, ss_steps.csv and ss_plan.json. Save the plan with the experiment record before viewing the holdout. The second command checks the model, prompt arm, cohort fingerprint and mask membership. It scores only the initial and frozen SS masks for that baseline and records ss_applied.json. Add --frozen separately for an optional prespecified adaptive order and global subset. Never pass --sweep on holdout.
+
+The primary common comparison starts with all eight strategies per dataset. Amazon additionally starts with six, excluding both flattened strategies (mask 207), following the strategy inventory in Tables 3 and 8. Our code-based multi prompts differ from the authors' Amazon implementation. Keep the six- and eight-strategy denominators separate. Each dataset and language gets its own fixed selection. Cost savings are retrospective generation seconds, not a refund of the full pilot/holdout GPU charges. See [selection rules and WOS replay](../experiments/wos100/selection/README.md).
+
+For deployment, wrap an existing HiEPS classifier in `htc.methods.hieps_ss.HiEPSSS(model, mask)` and call its predict method with the usual item and backend. Removed strategies make no backend calls. No model weights or prompt templates are changed.

@@ -22,7 +22,7 @@ for factory in [Fake,Resume]:
 """
 
 
-def check(filename,arm):
+def check(filename,arm,ss_path):
     cells=json.loads(filename.read_text())['cells']
     scope={'ARM':arm}
     for cell in cells:
@@ -47,12 +47,21 @@ def check(filename,arm):
                 plan = target/'plan.json'
                 plan.write_text(json.dumps(dict(arm=arm,mask=17,order=[
                     'path_single','dfs_single','flatten_single','bfs_single','parent_single'])))
-                flags = ['--frozen',str(plan)]
+                flags = ['--frozen',str(plan),'--ss-plan',str(ss_path)]
             subprocess.run([sys.executable,'-m','experiments.prompt.audit',str(archive),
                             '--out',str(target/'audit')]+flags,cwd=ROOT,check=True)
+            report = target/'audit'
+            if scope.get('split')=='pilot_100':
+                ss_path.write_bytes((report/'ss_plan.json').read_bytes())
+            if scope.get('split')=='holdout_100':
+                assert (report/'ss_applied.json').read_bytes()==ss_path.read_bytes()
+                assert not (report/'ss_ranking.csv').exists()
+            if arm:
+                assert len((report/'ss_summary.csv').read_text().splitlines())==15
         print(filename.name,tag,'resume OK',flush=True)
 
 
 if __name__=='__main__':
-    for name,arm in [('V4_Hybrid_smoke_10',None),('pilot_100','Hybrid'),('holdout_100','V4')]:
-        check(ROOT/f'results/HiEPS_{name}.ipynb',arm)
+    with TemporaryDirectory() as tmp:
+        for name,arm in [('V4_Hybrid_smoke_10',None),('pilot_100','V4'),('holdout_100','V4')]:
+            check(ROOT/f'results/HiEPS_{name}.ipynb',arm,Path(tmp)/'ss_plan.json')
