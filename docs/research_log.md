@@ -10,10 +10,14 @@ The [audit](../experiments/smoke/six/README.md) covered 60 inputs including pair
 
 DergiPark used 89.8% of generation time. Of 777 TR responses 661 lacked a category code and 20 were bare NONE. In English 165 of 525 lacked a code. Some outputs summarized the paper or discussed labels instead of answering. Code-free output is not automatically a failure on a negative menu. Non-parent menus containing the gold option yielded 0/60 TR and 1/60 EN mentions. Only 0/10 TR and 1/10 EN documents had the full target among final proposals. The experiment does not isolate language, taxonomy size, menu splitting or message format as causes.
 
-## Stage 3 · Prompt experiment prepared, GPU results pending
+## Stage 3 · Prompt experiment completed, individual calls pending audit
 
 [Protocol and sampling](../experiments/prompt/README.md). The 72 archived responses took 987.07 seconds. Three satisfied the strict format and eight of 52 positive calls included the target under the parser rule. These historical results are a check for the new V0 run. Do not claim improvements from constrained output until comparing meaningful decisions, explicit negative rejection and costs. Preserve the original baseline. Do not tune on held-out documents.
 
 ## Next decision
 
 Verify fresh V0 agreement. Reject variants that merely output NONE or flood candidate lists. Compare matched results on positives, negatives and the three control datasets. Re-run shortlisted protocols end to end on the smoke splits to check path quality and cost after routing changes. Then plan development-scale experiments, followed by cross-dataset adaptive selection and disjoint evaluation. Keep paired DergiPark IDs together and account for duplicate texts. Report the Interpress mapping and DergiPark scenario E exclusions from their dataset notes.
+
+## Stage 3 results · f25e3f085990
+
+The [Colab log summary](../experiments/prompt/colab_summary.csv) reports 360 completed generations and 72/72 V0 reference matches. This is a transcription of aggregate output pending independent verification of the results ZIP. V4 took 79.82 seconds against 990.00 for V0 across the same 72 calls. It produced 72 valid formats and 26 strict successes, with 18/52 top-one hits. V3 included the target on 22/52 positives compared with 21/52 for V4. V4 selected a code on 15/20 negative menus, all from DergiPark. Absence of the annotated endpoint does not rule out related categories. Investigate negative rejection and paired outcomes before scaling. These are selected menu-level results, not document classification scores or end-to-end savings.

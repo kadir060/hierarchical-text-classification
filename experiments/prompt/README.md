@@ -28,7 +28,7 @@ Every call is regenerated five times, once per protocol, with the archived call 
 | V3 | System role plus JSON array contract, up to one or five distinct codes, or ["NONE"] | 64 |
 | V4 | V3 with menu-specific token prefix masking | 64 |
 
-V0 versus V1 changes several instructions at once. V2 versus V3 changes both format and output budget. V3 versus V4 isolates masking. Decoding time includes V4 mask setup but excludes model loading, input tokenization and Drive writes. Reference matches apply only to V0. No output from V1–V4 has yet been measured on the GPU.
+V0 versus V1 changes several instructions at once. V2 versus V3 changes both format and output budget. V3 versus V4 isolates masking. Decoding time includes V4 mask setup but excludes model loading, input tokenization and Drive writes. Reference matches apply only to V0. See the [reported GPU summary](colab_summary.csv).
 
 ## Interpretation
 
