@@ -29,3 +29,5 @@ The importer checks the run identity, reported summary, document order, prompts,
 Run `python notebooks/build_colab.py dbpedia --split smoke_10` and upload results/HiEPS_dbpedia_smoke_10.ipynb to Colab. The current package fingerprint starts with b330772638a0. Check for 10 ordered articles starting at dbpedia:eval5k:912 and 298 nodes (9 / 70 / 219). This uses the shared English ID-based templates. There is no DBpedia reference hash set.
 
 Expect 80 strategy outputs. Call count depends on parent traversal and context limits. Inspect valid paths, exact match, Micro-F1 and limit hits before scaling up. A tiny local CPU model exercised generation and ZIP export for all ten documents. This checks the pipeline only. Qwen14B scores are pending.
+
+See the [six-split audit](six/README.md) for the subsequently verified WOS records and other datasets.
