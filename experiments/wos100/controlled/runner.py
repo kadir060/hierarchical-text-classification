@@ -163,15 +163,17 @@ def analyze(records,docs,refs,engine):
 
 def run(work,base,tag,versions,factory=GPU):
     data = load_dataset(work/'data')
-    docs = list(data.select('controlled_20'))
     refs = json.loads((work/'refs.json').read_text())
+    size = len(refs)
+    require(size in (20,30),'Unexpected sample size')
+    docs = list(data.select(f'controlled_{size}'))
     engine = WOS(data.taxonomy)
     labels = engine.levels[1]
     roots = [engine.names[engine.parent(k)] for k in engine.leaves]
-    require(len(labels)==134 and len(docs)==len(refs)==20,'Wrong sample')
-    jobs = [(i,v) for i in range(20) for v in VERSIONS]
+    require(len(labels)==134 and len(docs)==size,'Wrong sample')
+    jobs = [(i,v) for i in range(size) for v in VERSIONS]
     random.Random(42).shuffle(jobs)
-    folder = base/('flatten20-'+tag)
+    folder = base/(f'flatten{size}-'+tag)
     folder.mkdir(exist_ok=True,parents=True)
     meta = folder/'run.json'
     config = dict(tag=tag,model=MODEL,revision=REVISION,max_new_tokens=BUDGET,
@@ -179,6 +181,12 @@ def run(work,base,tag,versions,factory=GPU):
     if meta.exists():
         require(json.loads(meta.read_text())==config,'Restore same GPU and versions')
     save(meta,config)
+    legacy_tag = '2fb4a624b775'
+    legacy = base/('flatten20-'+legacy_tag)
+    reuse = (size==30 and (legacy/'run.json').exists()
+             and json.loads((legacy/'run.json').read_text())==dict(config,tag=legacy_tag))
+    reused = 0
+    print('WOS20 checkpoint compatibility:',reuse,flush=True)
     records = {}
     gpu = None
     for j,(i,v) in enumerate(jobs,1):
@@ -188,8 +196,14 @@ def run(work,base,tag,versions,factory=GPU):
         msg = messages(v,labels,roots,doc.text)
         path = folder/f"{ref['index']:03}_{v}.json"
         signature = dict(version=v,uid=doc.id,seed=ref['seed'],prompt_hash=digest(json.dumps(msg)))
+        source = legacy/path.name
         if path.exists():
             record = json.loads(path.read_text())
+        elif reuse and i<20 and source.exists():
+            record = json.loads(source.read_text())
+            require(all(record[k]==val for k,val in signature.items()),'Legacy checkpoint mismatch')
+            save(path,record)
+            reused += 1
         else:
             if gpu is None:
                 gpu = factory()
@@ -201,6 +215,7 @@ def run(work,base,tag,versions,factory=GPU):
         records[i,v] = record
         print(j,'/',len(jobs),v,ref['index'],record['output_tokens'],'tokens',
               round(record['seconds'],2),'s',flush=True)
+    print('Imported WOS20 calls:',reused,flush=True)
     rows,summary = analyze(records,docs,refs,engine)
     table(folder/'calls.csv',rows)
     table(folder/'summary.csv',summary)
