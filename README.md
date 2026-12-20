@@ -101,3 +101,5 @@ The converter pins the archive by SHA-256 and refuses to overwrite existing outp
 ## DergiPark paired single-path release
 
 See [scenario E and setup](docs/dergipark.md#final-experiment-selection--scenario-e-only) for source downloads, optional conversion dependencies and exclusion counts. Load `data/processed/dergipark_tr` or `data/processed/dergipark_en` with the same split name. Pair by article ID. Both views contain the same 93,205 articles.
+
+See the [research log](docs/research_log.md) and [matched Colab prompt study](experiments/prompt/README.md) for the six-split findings and development protocol.

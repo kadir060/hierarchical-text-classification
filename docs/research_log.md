@@ -1,0 +1,19 @@
+# Research log for the report
+
+## Stage 1 · WOS implementation checks and exploratory selection
+
+The [100-abstract pilot](../experiments/wos100/README.md) reproduced 800 strategy outputs and 200 ensemble decisions by replay. A fresh 10-document GPU test matched 100 archived raw responses. This establishes WOS implementation compatibility, not full-paper reproduction. The same pilot informed subset and order searches. Adaptive-Progressive preserved 62.5% Micro-F1 with 66.14% simulated generation-time savings. AP-6 and AP-7 remain exploratory configurations. Weighted voting did not improve WOS Micro-F1. Do not label tuned policies strict zero-shot or present pilot savings as independent tests.
+
+## Stage 2 · Six-split smoke test and diagnosis
+
+The [audit](../experiments/smoke/six/README.md) covered 60 inputs including paired Turkish and English abstracts, 480 outputs, 1,753 calls and 27,555.49 recorded generation seconds, including reused WOS calls. WOS used name matching. Other datasets used our code-based prompts with 8,192-token context and menu partitioning. PVV exact paths were 5, 6, 3, 5, 0, 0 out of ten for WOS, DBpedia, Amazon, Interpress, DergiPark TR and EN respectively. Two TR and one Amazon examples had no proposals. Do not interpret abstentions as illegal edges.
+
+DergiPark used 89.8% of generation time. Of 777 TR responses 661 lacked a category code and 20 were bare NONE. In English 165 of 525 lacked a code. Some outputs summarized the paper or discussed labels instead of answering. Code-free output is not automatically a failure on a negative menu. Non-parent menus containing the gold option yielded 0/60 TR and 1/60 EN mentions. Only 0/10 TR and 1/10 EN documents had the full target among final proposals. The experiment does not isolate language, taxonomy size, menu splitting or message format as causes.
+
+## Stage 3 · Prompt experiment prepared, GPU results pending
+
+[Protocol and sampling](../experiments/prompt/README.md). The 72 archived responses took 987.07 seconds. Three satisfied the strict format and eight of 52 positive calls included the target under the parser rule. These historical results are a check for the new V0 run. Do not claim improvements from constrained output until comparing meaningful decisions, explicit negative rejection and costs. Preserve the original baseline. Do not tune on held-out documents.
+
+## Next decision
+
+Verify fresh V0 agreement. Reject variants that merely output NONE or flood candidate lists. Compare matched results on positives, negatives and the three control datasets. Re-run shortlisted protocols end to end on the smoke splits to check path quality and cost after routing changes. Then plan development-scale experiments, followed by cross-dataset adaptive selection and disjoint evaluation. Keep paired DergiPark IDs together and account for duplicate texts. Report the Interpress mapping and DergiPark scenario E exclusions from their dataset notes.

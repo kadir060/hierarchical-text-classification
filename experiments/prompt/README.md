@@ -1,0 +1,37 @@
+# Matched prompt study · development protocol
+
+Run `python -m experiments.prompt.build` from the project root with the [audited archive](../smoke/six/README.md) and processed datasets. Upload only the generated private `results/HiEPS_prompt_V0_V4.ipynb` to Colab. Select A100 BF16 and run all. Authorize Drive. Do not distribute the embedded texts. The notebook needs no GitHub credentials. Resume with the same notebook and runtime versions. Per-call checkpoints and the final ZIP live under MyDrive/HiEPS/prompts-<tag>. A rerun reuses completed calls. The final ZIP includes raw responses, run metadata, calls.csv and summary.csv. Keep the ZIP outside Git.
+
+## Selection frozen before new generations
+
+The [manifest](manifest.csv) indexes calls by dataset, zero-based smoke document index, strategy and zero-based call index. Each menu and text was recovered from local taxonomies and the stored prompt and text hashes. The parent strategies use only the first root decision. Flatten targets are endpoint IDs. Other non-parent targets are full path codes. The choice of gold target is used for stratification and scoring only. The model sees the original candidate set including its distractors. WOS is excluded because the original name-based protocol does not use P/N codes.
+
+| Split | Target present | Target absent |
+|---|---:|---:|
+| DergiPark TR | 14 | 10 |
+| DergiPark EN | 14 | 10 |
+| DBpedia | 8 | 0 |
+| Amazon | 8 | 0 |
+| Interpress | 8 | 0 |
+
+Each DergiPark language uses the same article and strategy rotation. For each of ten articles use a non-parent strategy, choosing its largest positive menu and the closest-size negative menu with at least two options. Add four first-stage parent calls per language. Each control dataset uses one positive per strategy on documents 0 through 7. Ties use logged order. No selection on the old model's success. Menus range from 6 to 546 choices. This is purposive sampling with repeated documents, not 72 independent articles. Negative menus lack the annotated target, but another label can still be semantically relevant. The bilingual menus may differ because token lengths affect chunking.
+
+## Controlled comparisons
+
+Every call is regenerated five times, once per protocol, with the archived call seed, the same text and menu, pinned Qwen2.5-14B-Instruct revision, BF16 and temperature 0.5. A fixed shuffle (42) interleaves 360 jobs. The notebook never runs the entire adaptive pipeline. Replaying fixed menus holds earlier model-dependent routing constant.
+
+| Variant | Change | Generation cap |
+|---|---|---:|
+| V0 | Original two user messages | 1000 |
+| V1 | One user message with document, options and final task, suppress summaries | 1000 |
+| V2 | Same content with role instruction in system message | 1000 |
+| V3 | System role plus JSON array contract, up to one or five distinct codes, or ["NONE"] | 64 |
+| V4 | V3 with menu-specific token prefix masking | 64 |
+
+V0 versus V1 changes several instructions at once. V2 versus V3 changes both format and output budget. V3 versus V4 isolates masking. Decoding time includes V4 mask setup but excludes model loading, input tokenization and Drive writes. Reference matches apply only to V0. No output from V1–V4 has yet been measured on the GPU.
+
+## Interpretation
+
+Read format compliance separately from target hit on positive menus and explicit NONE on negatives. Strict success combines format and the appropriate decision. For positive calls the lenient hit uses the first accepted code for single-answer calls or inclusion for multi-answer calls, even in prose. Inspect top1 and mean_selected so long lists do not look artificially good. False NONE counts explicit abstentions only. No accepted code includes prose and NONE. Blank rates have no eligible examples. Report paired differences within strategy, language and menu polarity. Do not equate these metrics with document Micro-F1. Check V0 raw hash agreement before interpreting changes.
+
+The local dry run tested a complete 360-job simulation and restart. Token-mask tests used the pinned Qwen tokenizer and 720 randomly sampled valid token continuations. This tests syntax, not semantic accuracy. See [research log](../../docs/research_log.md).
