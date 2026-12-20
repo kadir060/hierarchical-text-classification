@@ -10,11 +10,12 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def bundle(dataset, split):
+def bundle(dataset, split, cohort=None):
     folder = ROOT/'data/processed'/dataset
-    manifest = (folder/'splits'/f'{split}.json').read_bytes()
+    manifest = (json.dumps(dict(name=split,document_ids=cohort)).encode() if cohort is not None else
+                (folder/'splits'/f'{split}.json').read_bytes())
     ids = json.loads(manifest)['document_ids']
-    expected = {'smoke_10':10,'pilot_100':100}[split]
+    expected = {'smoke_10':10,'pilot_100':100,'holdout_100':100}[split]
     if len(set(ids))!=expected or len(ids)!=expected:
         raise ValueError('Incorrect split size')
     wanted = set(ids)
@@ -33,7 +34,7 @@ def bundle(dataset, split):
         for p in ROOT.glob(pattern):
             files[p.relative_to(ROOT).as_posix()] = p.read_bytes()
     pilot = ROOT/'results/wos100_qwen14b_results.zip'
-    if dataset=='wos' and pilot.exists():
+    if dataset=='wos' and pilot.exists() and split!='holdout_100':
         with ZipFile(pilot) as z:
             old = list(map(json.loads,z.read('documents.jsonl').splitlines()))
             assert ids==[d['id'] for d in old[:expected]]

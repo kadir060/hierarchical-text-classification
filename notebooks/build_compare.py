@@ -1,15 +1,22 @@
 """Create a private one-upload notebook containing six smoke splits."""
 import io
+import argparse
+from cohorts import LOCK, NAMES
 import json
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from build_colab import ROOT, bundle, notebook
 
-names = ('wos','dbpedia','amazon','interpress','dergipark_tr','dergipark_en')
+parser = argparse.ArgumentParser()
+parser.add_argument('--split',choices=['smoke_10','pilot_100','holdout_100'],default='smoke_10')
+split = parser.parse_args().split
+scale = split != 'smoke_10'
+cohorts = json.loads(LOCK.read_text()) if scale else {}
+names = NAMES
 files = {'compare.py':(ROOT/'experiments/prompt/compare.py').read_bytes()}
 for module in ('htc/evaluation.py','experiments/prompt/runner.py'):
     files[module] = (ROOT/module).read_bytes()
 for name in names:
-    with ZipFile(io.BytesIO(bundle(name,'smoke_10'))) as z:
+    with ZipFile(io.BytesIO(bundle(name,split,cohorts[name][split] if scale else None))) as z:
         for key in z.namelist():
             files[key.replace('data/',name+'/',1) if key.startswith('data/') else key] = z.read(key)
 files.pop('reference.json',None)
@@ -58,8 +65,23 @@ cells[8]['source'] += ['\nimport pandas as pd\n',
     "display(pvv[['dataset','arm','micro_f1','exact','valid','abstained','seconds','calls','malformed']])\n",
     "display(pd.read_csv(folder/'unique_cost.csv'))\n"]
 compile(''.join(cells[8]['source']),'summary','exec')
+if scale:
+    replace(0,f'''# HiEPS · {split} · 6 × 100 belge
+Özel veri içerir. İlk hücrede onaylanan yöntemi seç. Bağımsız testi yalnızca kararlar dondurulduktan sonra çalıştır.
+Kesintide aynı yöntem ve GPU ile yeniden başlat. Drive kayıtları korunur.''')
+    replace(1,'''ARM = "Seç" #@param ["Seç", "V4", "Hybrid"]
+if ARM not in ("V4","Hybrid"):
+    raise ValueError("Önce yöntemi seç.")
+''' + ''.join(cells[1]['source']))
+    replace(4,''.join(cells[4]['source']).replace('print(tag)',f'''
+split = {split!r}
+tag += '-' + split + '-' + ARM
+print(tag)''').replace("'compare.py']","'compare.py','check',tag,split,ARM]"))
+    replace(8,''.join(cells[8]['source']).replace('str(base),tag]', 'str(base),tag,split,ARM]').replace('==12 and pvv.outputs.sum()==960','==6 and pvv.outputs.sum()==4800'))
 book['cells'] = cells
 out = ROOT/'results/HiEPS_V4_Hybrid_smoke_10.ipynb'
+if scale:
+    out = ROOT/f'results/HiEPS_{split}.ipynb'
 out.parent.mkdir(exist_ok=True)
 out.write_text(json.dumps(book,ensure_ascii=False))
 print(out)

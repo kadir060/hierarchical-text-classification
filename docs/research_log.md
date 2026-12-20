@@ -29,3 +29,9 @@ The [paired analysis](../experiments/prompt/analysis/README.md) supersedes the p
 ## Stage 4 · Paired end-to-end smoke experiment prepared
 
 The [comparison protocol](../experiments/prompt/README.md#end-to-end-v4-versus-hybrid-smoke-protocol) freezes both arms on six ten-document splits, including a new code-based WOS run. The purpose is to check whether extra V3 candidates in multi-answer calls improve complete paths after voting enough to offset additional cost and malformed output. All single-answer predictions are shared. No adaptive exits are active. The packaged notebook passed a simulated six-split run and restart with zero additional generations, 960 logical strategy outputs and 24 metric rows. Real GPU results are pending. Do not infer an independent generalization gain from this smoke test.
+
+## Stages 4–6 · Offline preparation
+
+[Runbook and controls](colab_protocol.md). GPU availability prevented the real paired smoke run. The assigned L4 had insufficient memory for the current BF16 configuration. Preserve precision and model revision. No new GPU metrics have been recorded. The smoke, single-arm pilot and single-arm holdout packages passed simulated runs, cached restarts and result audits for 120, 600 and 600 arm-document pairs respectively. These counts describe software checks only. The pilot simulation also exercised 255 subsets and 120 progressive orders per corpus. The two pilot and holdout arm choices used in software tests were arbitrary. Neither prompt has been promoted.
+
+Record the real smoke tag, GPU, billing observations, diagnostics and selection rationale here before development. After development, record the exact policy order, thresholds and any selected subset before independent evaluation. Retain Interpress IPTC mapping and DergiPark scenario E exclusions in the final report.

@@ -69,11 +69,11 @@ def cost(calls):
     return dict(calls=len(calls),**{k:sum(c[k] for c in calls) for k in FIELDS})
 
 
-def compare_document(model,item,folder,gpu,first):
+def compare_document(model,item,folder,gpu,first,arms=ARMS):
     folder.mkdir(exist_ok=True,parents=True)
     distinct = {}
     results = {}
-    for arm in (first,ARMS[1-ARMS.index(first)]):
+    for arm in sorted(arms,key=lambda a:a!=first):
         calls = []
         def backend(uid,key,text):
             multi = key.endswith('_all')
@@ -116,7 +116,7 @@ def compare_document(model,item,folder,gpu,first):
         result.update(call_ids=calls,cost=cost([distinct[n] for n in calls]))
         results[arm] = result
     for k in STRATEGIES:
-        if k.endswith('_single'):
+        if len(arms)==2 and k.endswith('_single'):
             require(results['V4']['strategies'][k]==results['Hybrid']['strategies'][k],
                     'Single answers differ')
     return results,cost(list(distinct.values()))
@@ -131,23 +131,27 @@ def table(path,rows):
     tmp.replace(path)
 
 
-def check_data():
+def check_data(split='smoke_10'):
+    size = 10 if split=='smoke_10' else 100
     for name in NAMES:
         d = load_dataset(name)
-        require(d.metadata['name']==name and len(d.splits['smoke_10'])==10,name)
+        require(d.metadata['name']==name and len(d.splits[split])==size,name)
         if name=='dergipark_tr':
-            paired = [(x.features.id,x.paths) for x in d.select('smoke_10')]
+            paired = [(x.features.id,x.paths) for x in d.select(split)]
         if name=='dergipark_en':
-            require(paired==[(x.features.id,x.paths) for x in d.select('smoke_10')],'Pair mismatch')
+            require(paired==[(x.features.id,x.paths) for x in d.select(split)],'Pair mismatch')
         print(name,len(d.documents),len(d.nodes),flush=True)
 
 
-def run(base,tag,versions,factory=GPU):
+def run(base,tag,versions,factory=GPU,split='smoke_10',arms=ARMS):
+    require(arms==ARMS if split=='smoke_10' else (split in ('pilot_100','holdout_100') and len(arms)==1 and arms[0] in ARMS),'Invalid protocol')
     root = base/('compare-'+tag)
     root.mkdir(exist_ok=True,parents=True)
     meta = root/'run.json'
     config = dict(model=MODEL,revision=REVISION,context=CONTEXT,max_new=BUDGET,
                   temperature=.5,seed=42,tag=tag,**versions)
+    if split!='smoke_10':
+        config.update(split=split,arm=arms[0])
     if meta.exists():
         require(json.loads(meta.read_text())==config,'Restore original GPU and package versions')
     save(meta,config)
@@ -158,17 +162,17 @@ def run(base,tag,versions,factory=GPU):
             data = load_dataset(name)
             # Use the common code-based engine even on WOS. The name baseline stays separate.
             classifier = HiEPS(data.taxonomy,'wos_codes' if name=='wos' else name)
-            docs = list(data.select('smoke_10'))
+            docs = list(data.select(split))
             dest = root/name
             pairs,resources = [],[]
             for i,d in enumerate(docs):
-                pair,used = compare_document(classifier,d.features,dest/digest(d.features.id),gpu,ARMS[i%2])
+                pair,used = compare_document(classifier,d.features,dest/digest(d.features.id),gpu,arms[i%len(arms)],arms)
                 pairs.append(pair)
                 resources.append(used)
-                print(name,i+1,'/ 10',used['calls'],'unique calls',round(used['seconds'],1),'s',flush=True)
+                print(name,i+1,'/',len(docs),used['calls'],'unique calls',round(used['seconds'],1),'s',flush=True)
             save(dest/'predictions.json',pairs)
             unique.append(dict(dataset=name,**{k:sum(x[k] for x in resources) for k in resources[0]}))
-            for arm in ARMS:
+            for arm in arms:
                 rows = [pair[arm] for pair in pairs]
                 totals = {k:sum(r['cost'][k] for r in rows) for k in rows[0]['cost']}
                 for method in ('path_valid','majority'):
@@ -191,13 +195,14 @@ def run(base,tag,versions,factory=GPU):
                 z.write(p,p.relative_to(root))
     archive.with_suffix('.tmp').replace(archive)
     print(archive,flush=True)
-    require(not errors and len(summary)==24,str(errors))
+    require(not errors and len(summary)==2*len(NAMES)*len(arms),str(errors))
 
 
 if __name__=='__main__':
-    check_data()
-    if len(sys.argv)>1:
+    split,arms = (sys.argv[3],(sys.argv[4],)) if len(sys.argv)==5 else ("smoke_10",ARMS)
+    check_data(split)
+    if len(sys.argv)>1 and sys.argv[1]!='check':
         import torch
         import transformers
         run(Path(sys.argv[1]),sys.argv[2],dict(torch=str(torch.__version__),
-            transformers=transformers.__version__,gpu=torch.cuda.get_device_name()))
+            transformers=transformers.__version__,gpu=torch.cuda.get_device_name()),split=split,arms=arms)
