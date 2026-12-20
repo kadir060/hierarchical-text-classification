@@ -54,3 +54,7 @@ The first two strategies can swap without affecting agreement or cost. A strict 
 Each five-fold training search minimizes generation seconds subject to no loss of exact match or validity and either zero or one percentage point of Micro-F1 tolerance against Original. Ties prefer higher Micro-F1 then alphabetical order. Fall back to Original if infeasible. Both policies chose the same representative in every fold. All net Micro-F1 improvement came from one test fold. Bootstrap intervals compare fixed predictions to Original and omit selection uncertainty. These results use the same pilot as method design.
 
 Length groups are equal-sized ranks by whitespace word count with ties in pilot order. Gold categories are diagnostic only. The fastest order stopped early on 79 records with 43 exact paths. The 21 remaining articles consumed 93.7% of generation time. The secondary exploratory ablation freezes the fastest order, changes only the fallback subset and does not refit in each fold. Omitting flatten_all retained Micro-F1 and exact match with slightly lower Macro-F1. Validate both versions on independent data before adoption.
+
+## Flatten All prefix replay
+
+See the [paired WOS100 replay](flatten/README.md) for the four prefix limits, omission control, diagnostics and timing estimates.

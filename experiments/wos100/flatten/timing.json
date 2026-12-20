@@ -1,0 +1,17 @@
+{
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "coefficients": [
+    0.013260640810312327,
+    8.652548257454904e-05,
+    0.053020866816545095
+  ],
+  "fit_mae_seconds": 0.14791232550468225,
+  "fit_r2": 0.9998740016686977,
+  "fields": 17374,
+  "invalid": 11172,
+  "duplicates": 5186,
+  "median_first_invalid": 4,
+  "seconds_at_limit": 3238.688408047006,
+  "input_tokens_time_r": -0.07488196033335406,
+  "output_tokens_time_r": 0.9997936611918041
+}
