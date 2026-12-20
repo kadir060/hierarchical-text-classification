@@ -1,0 +1,61 @@
+dataset,arm,policy,mask,strategies,documents,micro_f1,macro_f1,example_f1,precision,recall,exact,valid,abstained,seconds,calls
+wos,V4,full,255,path_single path_all bfs_single dfs_single flatten_single flatten_all parent_single parent_all,10,0.8,0.09172576832151301,0.8,0.8,0.8,8,10,0,67.28792421400004,100
+wos,V4,singles,93,path_single bfs_single dfs_single flatten_single parent_single,10,0.7,0.07754137115839244,0.7,0.7,0.7,6,10,0,33.14596405700013,60
+wos,V4,parents,192,parent_single parent_all,10,0.55,0.054137115839243494,0.55,0.55,0.55,5,10,0,19.133482762000085,40
+wos,V4,without_parent,63,path_single path_all bfs_single dfs_single flatten_single flatten_all,10,0.55,0.06312056737588653,0.55,0.55,0.55,5,10,0,48.15444145199996,60
+wos,V4,without_flatten_all,223,path_single path_all bfs_single dfs_single flatten_single parent_single parent_all,10,0.8,0.09172576832151301,0.8,0.8,0.8,8,10,0,55.057953327000064,90
+wos,Hybrid,full,255,path_single path_all bfs_single dfs_single flatten_single flatten_all parent_single parent_all,10,0.75,0.08463356973995272,0.75,0.75,0.75,7,10,0,87.38356747300043,100
+wos,Hybrid,singles,93,path_single bfs_single dfs_single flatten_single parent_single,10,0.7,0.07754137115839244,0.7,0.7,0.7,6,10,0,33.14596405700013,60
+wos,Hybrid,parents,192,parent_single parent_all,10,0.55,0.054137115839243494,0.55,0.55,0.55,5,10,0,30.300413423000464,40
+wos,Hybrid,without_parent,63,path_single path_all bfs_single dfs_single flatten_single flatten_all,10,0.7,0.07754137115839244,0.7,0.7,0.7,6,10,0,57.08315404999996,60
+wos,Hybrid,without_flatten_all,223,path_single path_all bfs_single dfs_single flatten_single parent_single parent_all,10,0.75,0.08463356973995272,0.75,0.75,0.75,7,10,0,72.73214639600047,90
+dbpedia,V4,full,255,path_single path_all bfs_single dfs_single flatten_single flatten_all parent_single parent_all,10,0.9666666666666667,0.08053691275167785,0.9666666666666666,0.9666666666666667,0.9666666666666667,9,10,0,71.36112841799957,120
+dbpedia,V4,singles,93,path_single bfs_single dfs_single flatten_single parent_single,10,0.9666666666666667,0.08053691275167785,0.9666666666666666,0.9666666666666667,0.9666666666666667,9,10,0,39.37150271799965,70
+dbpedia,V4,parents,192,parent_single parent_all,10,0.9666666666666667,0.08053691275167785,0.9666666666666666,0.9666666666666667,0.9666666666666667,9,10,0,23.158856621999576,60
+dbpedia,V4,without_parent,63,path_single path_all bfs_single dfs_single flatten_single flatten_all,10,1.0,0.08389261744966443,1.0,1.0,1.0,10,10,0,48.20227179599999,60
+dbpedia,V4,without_flatten_all,223,path_single path_all bfs_single dfs_single flatten_single parent_single parent_all,10,0.9666666666666667,0.08053691275167785,0.9666666666666666,0.9666666666666667,0.9666666666666667,9,10,0,61.223220433999586,110
+dbpedia,Hybrid,full,255,path_single path_all bfs_single dfs_single flatten_single flatten_all parent_single parent_all,10,0.9666666666666667,0.08053691275167785,0.9666666666666666,0.9666666666666667,0.9666666666666667,9,10,0,103.05760005499951,120
+dbpedia,Hybrid,singles,93,path_single bfs_single dfs_single flatten_single parent_single,10,0.9666666666666667,0.08053691275167785,0.9666666666666666,0.9666666666666667,0.9666666666666667,9,10,0,39.37150271799965,70
+dbpedia,Hybrid,parents,192,parent_single parent_all,10,0.9666666666666667,0.08053691275167785,0.9666666666666666,0.9666666666666667,0.9666666666666667,9,10,0,39.22090774999958,60
+dbpedia,Hybrid,without_parent,63,path_single path_all bfs_single dfs_single flatten_single flatten_all,10,1.0,0.08389261744966443,1.0,1.0,1.0,10,10,0,63.83669230499993,60
+dbpedia,Hybrid,without_flatten_all,223,path_single path_all bfs_single dfs_single flatten_single parent_single parent_all,10,0.9666666666666667,0.08053691275167785,0.9666666666666666,0.9666666666666667,0.9666666666666667,9,10,0,86.15431211999953,110
+amazon,V4,full,255,path_single path_all bfs_single dfs_single flatten_single flatten_all parent_single parent_all,10,0.5666666666666667,0.02321648216482165,0.5666666666666667,0.5666666666666667,0.5666666666666667,3,10,0,153.70146501799957,154
+amazon,V4,singles,93,path_single bfs_single dfs_single flatten_single parent_single,10,0.6333333333333333,0.025317753177531772,0.6333333333333333,0.6333333333333333,0.6333333333333333,3,10,0,84.7161314739999,96
+amazon,V4,parents,192,parent_single parent_all,10,0.5964912280701754,0.02467053241960991,0.5666666666666667,0.6296296296296297,0.5666666666666667,4,9,1,27.932394609000085,55
+amazon,V4,without_parent,63,path_single path_all bfs_single dfs_single flatten_single flatten_all,10,0.5666666666666667,0.02310665963802495,0.5666666666666667,0.5666666666666667,0.5666666666666667,3,10,0,125.76907040899948,99
+amazon,V4,without_flatten_all,223,path_single path_all bfs_single dfs_single flatten_single parent_single parent_all,10,0.6333333333333333,0.025317753177531772,0.6333333333333333,0.6333333333333333,0.6333333333333333,3,10,0,135.7182380669998,144
+amazon,Hybrid,full,255,path_single path_all bfs_single dfs_single flatten_single flatten_all parent_single parent_all,10,0.5666666666666667,0.022122649797926552,0.5666666666666667,0.5666666666666667,0.5666666666666667,3,10,0,181.2240711409994,154
+amazon,Hybrid,singles,93,path_single bfs_single dfs_single flatten_single parent_single,10,0.6333333333333333,0.025317753177531772,0.6333333333333333,0.6333333333333333,0.6333333333333333,3,10,0,84.7161314739999,96
+amazon,Hybrid,parents,192,parent_single parent_all,10,0.7017543859649122,0.0296740467404674,0.6666666666666666,0.7407407407407407,0.6666666666666666,5,9,1,35.71572600499974,55
+amazon,Hybrid,without_parent,63,path_single path_all bfs_single dfs_single flatten_single flatten_all,10,0.5,0.02023370233702337,0.4999999999999999,0.5,0.5,3,10,0,145.50834513599966,99
+amazon,Hybrid,without_flatten_all,223,path_single path_all bfs_single dfs_single flatten_single parent_single parent_all,10,0.5666666666666667,0.022232472324723248,0.5666666666666667,0.5666666666666667,0.5666666666666667,3,10,0,156.83734892099937,144
+interpress,V4,full,255,path_single path_all bfs_single dfs_single flatten_single flatten_all parent_single parent_all,10,0.55,0.24706959706959708,0.55,0.55,0.55,4,10,0,55.544793503999244,100
+interpress,V4,singles,93,path_single bfs_single dfs_single flatten_single parent_single,10,0.55,0.24706959706959708,0.55,0.55,0.55,4,10,0,28.33577930499962,60
+interpress,V4,parents,192,parent_single parent_all,10,0.7,0.3,0.7,0.7,0.7,6,10,0,21.16066912999929,40
+interpress,V4,without_parent,63,path_single path_all bfs_single dfs_single flatten_single flatten_all,10,0.55,0.24706959706959708,0.55,0.55,0.55,4,10,0,34.38412437399995,60
+interpress,V4,without_flatten_all,223,path_single path_all bfs_single dfs_single flatten_single parent_single parent_all,10,0.55,0.24706959706959708,0.55,0.55,0.55,4,10,0,48.54098378399942,90
+interpress,Hybrid,full,255,path_single path_all bfs_single dfs_single flatten_single flatten_all parent_single parent_all,10,0.55,0.24706959706959708,0.55,0.55,0.55,4,10,0,70.80763552499843,100
+interpress,Hybrid,singles,93,path_single bfs_single dfs_single flatten_single parent_single,10,0.55,0.24706959706959708,0.55,0.55,0.55,4,10,0,28.33577930499962,60
+interpress,Hybrid,parents,192,parent_single parent_all,10,0.7,0.3,0.7,0.7,0.7,6,10,0,27.155057039998724,40
+interpress,Hybrid,without_parent,63,path_single path_all bfs_single dfs_single flatten_single flatten_all,10,0.55,0.24706959706959708,0.55,0.55,0.55,4,10,0,43.65257848499971,60
+interpress,Hybrid,without_flatten_all,223,path_single path_all bfs_single dfs_single flatten_single parent_single parent_all,10,0.55,0.24706959706959708,0.55,0.55,0.55,4,10,0,59.16811918699864,90
+dergipark_tr,V4,full,255,path_single path_all bfs_single dfs_single flatten_single flatten_all parent_single parent_all,10,0.2413793103448276,0.003055300947143294,0.2333333333333333,0.23333333333333334,0.25,1,10,0,1152.1599839210046,1045
+dergipark_tr,V4,singles,93,path_single bfs_single dfs_single flatten_single parent_single,10,0.2413793103448276,0.003055300947143294,0.2333333333333333,0.23333333333333334,0.25,1,10,0,650.3314174840032,793
+dergipark_tr,V4,parents,192,parent_single parent_all,10,0.3157894736842105,0.003895508707607699,0.3133333333333333,0.3103448275862069,0.32142857142857145,1,10,0,79.81666073499923,61
+dergipark_tr,V4,without_parent,63,path_single path_all bfs_single dfs_single flatten_single flatten_all,10,0.21052631578947367,0.002749770852428964,0.2,0.20689655172413793,0.21428571428571427,1,10,0,1072.3433231860054,984
+dergipark_tr,V4,without_flatten_all,223,path_single path_all bfs_single dfs_single flatten_single parent_single parent_all,10,0.2413793103448276,0.003055300947143294,0.2333333333333333,0.23333333333333334,0.25,1,10,0,1005.9029136570041,975
+dergipark_tr,Hybrid,full,255,path_single path_all bfs_single dfs_single flatten_single flatten_all parent_single parent_all,10,0.2413793103448276,0.003055300947143294,0.2333333333333333,0.23333333333333334,0.25,1,10,0,1286.2642646090046,1045
+dergipark_tr,Hybrid,singles,93,path_single bfs_single dfs_single flatten_single parent_single,10,0.2413793103448276,0.003055300947143294,0.2333333333333333,0.23333333333333334,0.25,1,10,0,650.3314174840032,793
+dergipark_tr,Hybrid,parents,192,parent_single parent_all,10,0.3157894736842105,0.003895508707607699,0.3133333333333333,0.3103448275862069,0.32142857142857145,1,10,0,89.4680376830006,61
+dergipark_tr,Hybrid,without_parent,63,path_single path_all bfs_single dfs_single flatten_single flatten_all,10,0.24561403508771928,0.003055300947143294,0.2333333333333333,0.2413793103448276,0.25,1,10,0,1196.796226926004,984
+dergipark_tr,Hybrid,without_flatten_all,223,path_single path_all bfs_single dfs_single flatten_single parent_single parent_all,10,0.2413793103448276,0.003055300947143294,0.2333333333333333,0.23333333333333334,0.25,1,10,0,1101.7561656140049,975
+dergipark_en,V4,full,255,path_single path_all bfs_single dfs_single flatten_single flatten_all parent_single parent_all,10,0.3157894736842105,0.0037427436602505346,0.29999999999999993,0.3103448275862069,0.32142857142857145,1,10,0,598.2884706540071,546
+dergipark_en,V4,singles,93,path_single bfs_single dfs_single flatten_single parent_single,10,0.2545454545454545,0.003055300947143294,0.2333333333333333,0.25925925925925924,0.25,1,10,0,343.5735362340047,396
+dergipark_en,V4,parents,192,parent_single parent_all,10,0.24561403508771928,0.002749770852428964,0.2333333333333333,0.2413793103448276,0.25,1,10,0,50.52682107500277,60
+dergipark_en,V4,without_parent,63,path_single path_all bfs_single dfs_single flatten_single flatten_all,10,0.24561403508771928,0.0032080659945004585,0.2333333333333333,0.2413793103448276,0.25,1,10,0,547.7616495790044,486
+dergipark_en,V4,without_flatten_all,223,path_single path_all bfs_single dfs_single flatten_single parent_single parent_all,10,0.3157894736842105,0.0037427436602505346,0.29999999999999993,0.3103448275862069,0.32142857142857145,1,10,0,518.4607293790068,506
+dergipark_en,Hybrid,full,255,path_single path_all bfs_single dfs_single flatten_single flatten_all parent_single parent_all,10,0.3157894736842105,0.0037427436602505346,0.29999999999999993,0.3103448275862069,0.32142857142857145,1,10,0,658.5101881600026,546
+dergipark_en,Hybrid,singles,93,path_single bfs_single dfs_single flatten_single parent_single,10,0.2545454545454545,0.003055300947143294,0.2333333333333333,0.25925925925925924,0.25,1,10,0,343.5735362340047,396
+dergipark_en,Hybrid,parents,192,parent_single parent_all,10,0.27586206896551724,0.003131683470821876,0.26666666666666666,0.26666666666666666,0.2857142857142857,1,10,0,75.5292719220015,60
+dergipark_en,Hybrid,without_parent,63,path_single path_all bfs_single dfs_single flatten_single flatten_all,10,0.24561403508771928,0.003055300947143294,0.2333333333333333,0.2413793103448276,0.25,1,10,0,582.9809162380011,486
+dergipark_en,Hybrid,without_flatten_all,223,path_single path_all bfs_single dfs_single flatten_single parent_single parent_all,10,0.3157894736842105,0.0037427436602505346,0.29999999999999993,0.3103448275862069,0.32142857142857145,1,10,0,567.022815172003,506

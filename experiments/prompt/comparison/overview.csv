@@ -1,0 +1,13 @@
+dataset,arm,baseline_exact,root_correct,prefix2_correct,depth_at_least_2,offered,offered_but_lost,exact,gains,losses,changed_vs_other_arm
+wos,V4,5,8,8,10,9,1,8,3,0,2
+wos,Hybrid,5,8,7,10,10,3,7,3,1,2
+dbpedia,V4,6,10,10,10,10,1,9,4,1,0
+dbpedia,Hybrid,6,10,10,10,10,1,9,4,1,0
+amazon,V4,3,8,6,10,5,2,3,1,1,2
+amazon,Hybrid,3,8,6,10,8,5,3,1,1,2
+interpress,V4,5,7,4,10,7,3,4,0,1,0
+interpress,Hybrid,5,7,4,10,7,3,4,0,1,0
+dergipark_tr,V4,0,4,2,9,3,2,1,1,0,0
+dergipark_tr,Hybrid,0,4,2,9,5,4,1,1,0,0
+dergipark_en,V4,0,5,3,9,4,3,1,1,0,1
+dergipark_en,Hybrid,0,5,3,9,4,3,1,1,0,1

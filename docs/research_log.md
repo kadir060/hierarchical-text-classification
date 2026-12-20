@@ -43,3 +43,9 @@ The [Flatten All replay](../experiments/wos100/flatten/README.md) compares the f
 ## WOS20 controlled generation study prepared
 
 The [paired protocol](../experiments/wos100/controlled/README.md) freezes 12 previously capped and 8 uncapped WOS100 documents, with 12 generation conditions. Archived Flatten All time for this sample was 828.18 seconds. The local package simulation covered 240 jobs, 20 baseline reference matches and no additional calls on restart. All 134 leaf names passed a local tokenizer mask check. No fresh GPU results yet. Report changes against fresh F0 separately from the offline prefix simulation.
+
+## Stage 4 audit completed · 8aff624bf8ac
+
+The [verified comparison](../experiments/prompt/comparison/README.md) replayed 2,655 distinct generations and 960 logical strategy results. V4 used 12.10% less generation time than Hybrid and produced 26 versus 25 exact paths. Only one WOS document changed exact correctness between arms. Recommend V4 for the development pilot, keeping all eight strategies available for replay.
+
+DergiPark V4 proposed the full target on 3/10 TR and 4/10 EN documents and solved the same one article in both languages. Multiple menus still yield large merged candidate sets. Interpress lost one Bilişim child to Teknoloji within the same parent. Preserve current labels and review the specific ambiguous source examples in the linked notes. The parent pair alone matched the overall exact count but reduced WOS and English DergiPark Micro-F1. Treat these controls as exploratory. No holdout results have been used.

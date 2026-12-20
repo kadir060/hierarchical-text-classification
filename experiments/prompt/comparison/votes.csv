@@ -1,0 +1,181 @@
+dataset,index,method,target_votes,winner_votes,winner
+wos,0,baseline,8/5,8/5,civil engineering > construction management
+wos,0,V4,5/5,5/5,civil engineering > construction management
+wos,0,Hybrid,5/4,5/4,civil engineering > construction management
+wos,1,baseline,8/8,8/8,electrical engineering > digital control
+wos,1,V4,8/4,8/4,electrical engineering > digital control
+wos,1,Hybrid,8/4,8/5,electrical engineering > control engineering
+wos,2,baseline,5/5,6/5,computer science > algorithm design
+wos,2,V4,5/4,5/4,electrical engineering > signal-flow graph
+wos,2,Hybrid,6/5,6/5,electrical engineering > signal-flow graph
+wos,3,baseline,8/4,8/5,psychology > social cognition
+wos,3,V4,6/3,6/3,psychology > person perception
+wos,3,Hybrid,6/4,6/4,psychology > person perception
+wos,4,baseline,7/5,7/5,medical science > children's health
+wos,4,V4,8/7,8/7,medical science > children's health
+wos,4,Hybrid,8/7,8/7,medical science > children's health
+wos,5,baseline,3/3,8/8,medical science > cancer
+wos,5,V4,1/0,7/7,medical science > cancer
+wos,5,Hybrid,1/1,7/7,medical science > cancer
+wos,6,baseline,8/5,8/5,computer science > machine learning
+wos,6,V4,7/6,7/6,computer science > machine learning
+wos,6,Hybrid,7/7,7/7,computer science > machine learning
+wos,7,baseline,6/3,6/3,computer science > algorithm design
+wos,7,V4,2/1,6/3,electrical engineering > electrical network
+wos,7,Hybrid,2/1,6/3,electrical engineering > electrical circuits
+wos,8,baseline,4/3,4/3,biochemistry > immunology
+wos,8,V4,6/6,6/6,biochemistry > immunology
+wos,8,Hybrid,6/6,6/6,biochemistry > immunology
+wos,9,baseline,5/3,6/8,biochemistry > immunology
+wos,9,V4,4/2,4/2,medical science > diabetes
+wos,9,Hybrid,5/3,5/3,medical science > diabetes
+dbpedia,0,baseline,4/2/0,4/2/1,agent > person > office holder
+dbpedia,0,V4,8/6/4,8/6/4,agent > person > religious
+dbpedia,0,Hybrid,8/7/5,8/7/5,agent > person > religious
+dbpedia,1,baseline,6/6/4,6/6/4,agent > politician > congressman
+dbpedia,1,V4,6/5/5,6/5/5,agent > politician > congressman
+dbpedia,1,Hybrid,7/5/5,7/5/5,agent > politician > congressman
+dbpedia,2,baseline,5/3/1,5/3/1,agent > athlete > squash player
+dbpedia,2,V4,8/8/8,8/8/8,agent > athlete > martial artist
+dbpedia,2,Hybrid,8/8/8,8/8/8,agent > athlete > martial artist
+dbpedia,3,baseline,5/5/5,5/5/5,work > musical work > album
+dbpedia,3,V4,6/5/3,6/5/3,work > musical work > artist discography
+dbpedia,3,Hybrid,6/5/3,6/5/3,work > musical work > artist discography
+dbpedia,4,baseline,3/2/1,3/2/1,species > animal > bird
+dbpedia,4,V4,8/8/8,8/8/8,species > animal > reptile
+dbpedia,4,Hybrid,8/8/8,8/8/8,species > animal > reptile
+dbpedia,5,baseline,6/2/1,6/4/4,agent > winter sport player > ice hockey player
+dbpedia,5,V4,8/8/8,8/8/8,agent > sports team > hockey team
+dbpedia,5,Hybrid,8/8/8,8/8/8,agent > sports team > hockey team
+dbpedia,6,baseline,6/6/4,6/6/4,sports season > sports team season > soccer club season
+dbpedia,6,V4,7/7/6,7/7/6,sports season > sports team season > soccer club season
+dbpedia,6,Hybrid,7/7/6,7/7/6,sports season > sports team season > soccer club season
+dbpedia,7,baseline,6/4/4,6/4/4,agent > gridiron football player > american football player
+dbpedia,7,V4,7/7/7,7/7/7,agent > gridiron football player > american football player
+dbpedia,7,Hybrid,7/7/7,7/7/7,agent > gridiron football player > american football player
+dbpedia,8,baseline,8/8/8,8/8/8,place > stream > river
+dbpedia,8,V4,8/8/8,8/8/8,place > stream > river
+dbpedia,8,Hybrid,8/8/8,8/8/8,place > stream > river
+dbpedia,9,baseline,8/8/7,8/8/7,place > natural place > mountain range
+dbpedia,9,V4,8/8/8,8/8/8,place > natural place > mountain range
+dbpedia,9,Hybrid,8/8/8,8/8/8,place > natural place > mountain range
+amazon,0,baseline,7/7/0,7/7/3,0-beauty > 1-hair care > 2-hair relaxers
+amazon,0,V4,8/8/2,8/8/5,0-beauty > 1-hair care > 2-styling products
+amazon,0,Hybrid,8/8/3,8/8/5,0-beauty > 1-hair care > 2-styling products
+amazon,1,baseline,4/3/0,4/3/2,0-toys games > 1-stuffed animals plush > 2-teddy bears
+amazon,1,V4,7/5/1,7/5/5,0-toys games > 1-stuffed animals plush > 2-teddy bears
+amazon,1,Hybrid,7/5/1,7/5/5,0-toys games > 1-stuffed animals plush > 2-teddy bears
+amazon,2,baseline,6/6/3,6/6/3,0-beauty > 1-fragrance > 2-men s
+amazon,2,V4,6/5/5,6/5/5,0-beauty > 1-fragrance > 2-men s
+amazon,2,Hybrid,6/4/4,6/4/4,0-beauty > 1-fragrance > 2-men s
+amazon,3,baseline,1/1/0,1/1/1,0-health personal care > 1-personal care > 2-eye care
+amazon,3,V4,4/2/0,2/2/2,0-baby products > 1-bathing skin care > 2-skin care
+amazon,3,Hybrid,4/3/1,3/3/3,0-beauty > 1-hair care > 2-styling products
+amazon,4,baseline,0/0/0,,
+amazon,4,V4,3/1/0,3/2/2,0-health personal care > 1-nutrition wellness > 2-sports supplements
+amazon,4,Hybrid,3/2/0,3/2/2,0-health personal care > 1-nutrition wellness > 2-sports supplements
+amazon,5,baseline,6/5/5,6/5/5,0-pet supplies > 1-dogs > 2-collars
+amazon,5,V4,4/4/4,4/4/4,0-pet supplies > 1-dogs > 2-collars
+amazon,5,Hybrid,4/4/4,4/4/4,0-pet supplies > 1-dogs > 2-collars
+amazon,6,baseline,0/0/0,2/1/1,0-grocery gourmet food > 1-candy chocolate > 2-bars
+amazon,6,V4,1/1/0,3/3/3,0-health personal care > 1-nutrition wellness > 2-nutrition bars drinks
+amazon,6,Hybrid,0/0/0,4/3/3,0-grocery gourmet food > 1-candy chocolate > 2-bars
+amazon,7,baseline,2/1/1,3/1/1,0-baby products > 1-gear > 2-baby seats
+amazon,7,V4,6/6/6,6/6/6,0-health personal care > 1-medical supplies equipment > 2-mobility aids equipment
+amazon,7,Hybrid,6/6/6,6/6/6,0-health personal care > 1-medical supplies equipment > 2-mobility aids equipment
+amazon,8,baseline,5/0/0,5/4/2,0-grocery gourmet food > 1-snack food > 2-puffed snacks
+amazon,8,V4,6/0/0,6/5/5,0-grocery gourmet food > 1-candy chocolate > 2-bars
+amazon,8,Hybrid,6/1/1,6/5/5,0-grocery gourmet food > 1-candy chocolate > 2-bars
+amazon,9,baseline,3/3/3,3/3/3,0-health personal care > 1-nutrition wellness > 2-nutrition bars drinks
+amazon,9,V4,5/4/0,5/4/4,0-health personal care > 1-nutrition wellness > 2-sports supplements
+amazon,9,Hybrid,4/4/1,4/4/4,0-health personal care > 1-nutrition wellness > 2-sports supplements
+interpress,0,baseline,2/0,2/2,Bilim ve Teknoloji > Teknoloji
+interpress,0,V4,8/1,8/8,Bilim ve Teknoloji > Teknoloji
+interpress,0,Hybrid,8/3,8/8,Bilim ve Teknoloji > Teknoloji
+interpress,1,baseline,5/3,5/3,Bilim ve Teknoloji > Bilişim
+interpress,1,V4,8/5,8/6,Bilim ve Teknoloji > Teknoloji
+interpress,1,Hybrid,8/5,8/6,Bilim ve Teknoloji > Teknoloji
+interpress,2,baseline,2/1,5/5,Spor > Spor
+interpress,2,V4,0/0,8/8,Spor > Spor
+interpress,2,Hybrid,1/0,8/8,Spor > Spor
+interpress,3,baseline,6/6,6/6,Siyaset > Savunma
+interpress,3,V4,8/8,8/8,Siyaset > Savunma
+interpress,3,Hybrid,8/8,8/8,Siyaset > Savunma
+interpress,4,baseline,5/0,5/5,"Ekonomi, İş Dünyası ve Finans > Ekonomi"
+interpress,4,V4,8/0,8/8,"Ekonomi, İş Dünyası ve Finans > Ekonomi"
+interpress,4,Hybrid,8/0,8/8,"Ekonomi, İş Dünyası ve Finans > Ekonomi"
+interpress,5,baseline,5/5,5/5,Spor > Spor
+interpress,5,V4,8/8,8/8,Spor > Spor
+interpress,5,Hybrid,8/8,8/8,Spor > Spor
+interpress,6,baseline,6/6,6/6,Sağlık > Sağlık
+interpress,6,V4,8/8,8/8,Sağlık > Sağlık
+interpress,6,Hybrid,8/8,8/8,Sağlık > Sağlık
+interpress,7,baseline,1/1,7/6,Bilim ve Teknoloji > Teknoloji
+interpress,7,V4,5/5,6/6,Bilim ve Teknoloji > Teknoloji
+interpress,7,Hybrid,5/5,6/5,Bilim ve Teknoloji > Teknoloji
+interpress,8,baseline,0/0,6/6,Sağlık > Sağlık
+interpress,8,V4,0/0,8/8,Sağlık > Sağlık
+interpress,8,Hybrid,0/0,8/8,Sağlık > Sağlık
+interpress,9,baseline,6/6,6/6,Bilim ve Teknoloji > Bilişim
+interpress,9,V4,8/7,8/7,Bilim ve Teknoloji > Bilişim
+interpress,9,Hybrid,8/7,8/7,Bilim ve Teknoloji > Bilişim
+dergipark_tr,0,baseline,2/0/0,2/1/1,"Tarih, Miras ve Arkeoloji > Genel Türk Tarihi > Modern Türk Tarihi"
+dergipark_tr,0,V4,8/1/0,8/6/5,"Tarih, Miras ve Arkeoloji > Osmanlı Kurumları ve Medeniyeti > Osmanlı Sosyoekonomik Tarihi"
+dergipark_tr,0,Hybrid,8/1/0,8/6/5,"Tarih, Miras ve Arkeoloji > Osmanlı Kurumları ve Medeniyeti > Osmanlı Sosyoekonomik Tarihi"
+dergipark_tr,1,baseline,0/0/0,1/1/1,"Mühendislik > Elektronik, Sensörler ve Dijital Donanım > Elektronik"
+dergipark_tr,1,V4,1/1/0,8/7/6,Biyomedikal ve Klinik Bilimler > Göz Hastalıkları ve Göz Ölçümleri > Göz Hastalıkları
+dergipark_tr,1,Hybrid,1/1/0,8/7/6,Biyomedikal ve Klinik Bilimler > Göz Hastalıkları ve Göz Ölçümleri > Göz Hastalıkları
+dergipark_tr,2,baseline,0/0/0,1/1,Mühendislik > Mühendislik Uygulaması ve Eğitim
+dergipark_tr,2,V4,2/2/2,7/7/5,Eğitim > Özel Eğitim ve Engelli Eğitimi > Özel Eğitim ve Engelli Eğitimi (Diğer)
+dergipark_tr,2,Hybrid,2/2/2,7/7/5,Eğitim > Özel Eğitim ve Engelli Eğitimi > Özel Eğitim ve Engelli Eğitimi (Diğer)
+dergipark_tr,3,baseline,0/0/0,,
+dergipark_tr,3,V4,7/2/0,7/5/4,"Ziraat, Veterinerlik ve Gıda Bilimleri > Hayvansal Üretim > Hayvan Üreme ve Islahı"
+dergipark_tr,3,Hybrid,7/2/0,7/5/5,"Ziraat, Veterinerlik ve Gıda Bilimleri > Hayvansal Üretim > Hayvan Üreme ve Islahı"
+dergipark_tr,4,baseline,0/0/0,2/2/1,Sosyal ve Beşeri Bilimler > Sosyal ve Kültürel Antropoloji > Kent Antropolojisi
+dergipark_tr,4,V4,3/3/1,7/5/5,Sosyal ve Beşeri Bilimler > Sosyoloji > Kent Sosyolojisi ve Toplum Çalışmaları
+dergipark_tr,4,Hybrid,3/3/2,7/5/5,Sosyal ve Beşeri Bilimler > Sosyoloji > Kent Sosyolojisi ve Toplum Çalışmaları
+dergipark_tr,5,baseline,3/3/0,3/3/2,"Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları > Sosyal Medya Uygulamaları ve Analizi"
+dergipark_tr,5,V4,6/6/0,6/6/6,"Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları > Sosyal Medya Uygulamaları ve Analizi"
+dergipark_tr,5,Hybrid,6/6/1,6/6/6,"Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları > Sosyal Medya Uygulamaları ve Analizi"
+dergipark_tr,6,baseline,0/0/0,2/2/2,Hukuk ve Yasal Çalışmalar > Hukuk > Hukuk ve Beşeri Bilimler
+dergipark_tr,6,V4,8/8/8,8/8/8,Din Araştırmaları > İslam Araştırmaları > Hadis
+dergipark_tr,6,Hybrid,8/8/8,8/8/8,Din Araştırmaları > İslam Araştırmaları > Hadis
+dergipark_tr,7,baseline,0/0/0,,
+dergipark_tr,7,V4,3/0/0,5/4/4,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Geriatri ve Gerontoloji
+dergipark_tr,7,Hybrid,3/2/2,5/4/4,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Geriatri ve Gerontoloji
+dergipark_tr,8,baseline,1,3/2/2,"Ziraat, Veterinerlik ve Gıda Bilimleri > Ormancılık > Orman Entomolojisi ve Orman Koruma"
+dergipark_tr,8,V4,2,7/7/5,"Ziraat, Veterinerlik ve Gıda Bilimleri > Bitki Koruma > Tarımda Entomoloji"
+dergipark_tr,8,Hybrid,2,7/7/5,"Ziraat, Veterinerlik ve Gıda Bilimleri > Bitki Koruma > Tarımda Entomoloji"
+dergipark_tr,9,baseline,1/1/0,2/1/1,Sağlık Bilimleri > Hemşirelik > Çocuk Sağlığı ve Hastalıkları Hemşireliği
+dergipark_tr,9,V4,5/5/0,5/5/5,Hukuk ve Yasal Çalışmalar > Hukuk > Tıbbi ve Sağlık Hukuku
+dergipark_tr,9,Hybrid,5/5/0,6/6/5,Hukuk ve Yasal Çalışmalar > Hukuk > Tıbbi ve Sağlık Hukuku
+dergipark_en,0,baseline,1/0/0,1/1/1,"History, Heritage and Archaeology > Ottoman Institutions and Civilization > History of Ottoman Socio-Economy"
+dergipark_en,0,V4,7/1/0,7/7/5,"History, Heritage and Archaeology > Ottoman Institutions and Civilization > History of Ottoman Socio-Economy"
+dergipark_en,0,Hybrid,7/1/0,7/7/5,"History, Heritage and Archaeology > Ottoman Institutions and Civilization > History of Ottoman Socio-Economy"
+dergipark_en,1,baseline,0/0/0,4/3/3,Biomedical and Clinical Sciences > Ophthalmology and Optometry > Ophthalmology
+dergipark_en,1,V4,0/0/0,8/6/4,Biomedical and Clinical Sciences > Ophthalmology and Optometry > Ophthalmology
+dergipark_en,1,Hybrid,1/0/0,8/6/5,Biomedical and Clinical Sciences > Ophthalmology and Optometry > Ophthalmology
+dergipark_en,2,baseline,1/0/0,8/6,Education > Special Education and Disabled Education
+dergipark_en,2,V4,2/1/1,8/8,Education > Special Education and Disabled Education
+dergipark_en,2,Hybrid,2/1/1,8/8,Education > Special Education and Disabled Education
+dergipark_en,3,baseline,5/5/0,5/5/2,"Agricultural, Veterinary and Food Sciences > Veterinary Sciences > Veterinary Sciences (Other)"
+dergipark_en,3,V4,8/3/0,8/6/6,"Agricultural, Veterinary and Food Sciences > Zootechny > Animal Reproduction and Breeding"
+dergipark_en,3,Hybrid,8/3/0,8/6/5,"Agricultural, Veterinary and Food Sciences > Zootechny > Animal Reproduction and Breeding"
+dergipark_en,4,baseline,1/0/0,8/7/3,Social and Humanities Sciences > Sociology > Social Change
+dergipark_en,4,V4,1/1/0,4/4/4,Built Environment and Design > Urban and Regional Planning > Urban History
+dergipark_en,4,Hybrid,1/1/0,4/4/4,Built Environment and Design > Urban and Regional Planning > Urban History
+dergipark_en,5,baseline,3/2/0,4/4/3,"Agricultural, Veterinary and Food Sciences > Agricultural Economics > Agricultural Extension and Communication"
+dergipark_en,5,V4,7/7/1,7/7/5,"Language, Communication and Culture > Communication and Media Studies > Social Media Applications and Analysis"
+dergipark_en,5,Hybrid,7/7/1,7/7/5,"Language, Communication and Culture > Communication and Media Studies > Social Media Applications and Analysis"
+dergipark_en,6,baseline,4/3/0,3/3/3,Education > Turkish and Social Sciences Education > Religious Education
+dergipark_en,6,V4,7/7/7,7/7/7,Religious Studies > Islamic Studies > Hadith
+dergipark_en,6,Hybrid,7/7/7,7/7/7,Religious Studies > Islamic Studies > Hadith
+dergipark_en,7,baseline,4/1/1,2/2/2,Information and Computing Sciences > Applied Computing > Computing Applications in Health
+dergipark_en,7,V4,2/0/0,5/3/3,Biomedical and Clinical Sciences > Clinical Sciences > Geriatrics and Gerontology
+dergipark_en,7,Hybrid,3/0/0,4/2/2,Biomedical and Clinical Sciences > Clinical Sciences > Geriatrics and Gerontology
+dergipark_en,8,baseline,2,4/4/3,"Agricultural, Veterinary and Food Sciences > Plant Protection > Entomology in Agriculture"
+dergipark_en,8,V4,2,6/6/4,"Agricultural, Veterinary and Food Sciences > Plant Protection > Entomology in Agriculture"
+dergipark_en,8,Hybrid,2,6/6/4,"Agricultural, Veterinary and Food Sciences > Plant Protection > Entomology in Agriculture"
+dergipark_en,9,baseline,1/1/0,2/1,Law and Legal Studies > Environmental and Resources Law
+dergipark_en,9,V4,4/4/2,4/4/3,Biomedical and Clinical Sciences > Surgery > Surgery (Other)
+dergipark_en,9,Hybrid,4/4/1,4/4/3,Biomedical and Clinical Sciences > Surgery > Oncologic Surgery
