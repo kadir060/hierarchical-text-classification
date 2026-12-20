@@ -25,3 +25,7 @@ The [Colab log summary](../experiments/prompt/colab_summary.csv) reports 360 com
 ## Stage 3 audit completed · decision pending
 
 The [paired analysis](../experiments/prompt/analysis/README.md) supersedes the provisional status above. All 360 outputs and 30 summaries matched the archive. V4 produced valid arrays on every call and used 20.65% less generation time than V3. V4 improved single-answer coverage by two calls but lost three multi-answer hits, two on the same bilingual article. V4 produced a non-target selection on 15/20 negative menus. No protocol has been promoted. Next compare end-to-end path quality and cost before scaling. This evaluation uses 34 source documents and cannot establish a population accuracy gain.
+
+## Stage 4 · Paired end-to-end smoke experiment prepared
+
+The [comparison protocol](../experiments/prompt/README.md#end-to-end-v4-versus-hybrid-smoke-protocol) freezes both arms on six ten-document splits, including a new code-based WOS run. The purpose is to check whether extra V3 candidates in multi-answer calls improve complete paths after voting enough to offset additional cost and malformed output. All single-answer predictions are shared. No adaptive exits are active. The packaged notebook passed a simulated six-split run and restart with zero additional generations, 960 logical strategy outputs and 24 metric rows. Real GPU results are pending. Do not infer an independent generalization gain from this smoke test.
