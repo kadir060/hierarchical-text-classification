@@ -53,3 +53,7 @@ DergiPark V4 proposed the full target on 3/10 TR and 4/10 EN documents and solve
 ## HiEPS-SS baseline ready before the development pilot
 
 [WOS100 replay and implementation choices](../experiments/wos100/selection/README.md). The canonical strategy order retained five strategies with 62.5% in-sample Micro-F1 and 3.42% retrospective time savings. Five-fold out-of-fold evaluation produced 60.5% with 53.86% savings. Equal contributions made time estimates sensitive to tie order. Cost-based ties are a separate exploratory analysis. Use the primary canonical rule for the six-split pilot. The [offline audit](colab_protocol.md) exports a per-dataset plan for frozen holdout evaluation. The end-to-end package check used synthetic responses only. The real six-split pilot and holdout are pending.
+
+## WOS30 controlled study completed
+
+[WOS30 audit](../experiments/wos100/controlled/README.md#wos30-completed--863e57305200) verified 360 calls and the 210/150 hardware transition. F0 matched 30/30 archived outputs. JSON instructions had the shortest average response but six trailing explanations. Masking names alone left 29/30 calls at the ceiling. Asking for five gave one more exact path than F0 but exceeded five fields on 22/30 documents. Keep hard count and uniqueness controls in V4. Mixed GPU timings and development sampling limit generalization.

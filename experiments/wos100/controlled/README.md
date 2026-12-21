@@ -42,3 +42,26 @@ Compare output tokens, seconds and limit counts against fresh F0. Check strict l
 Run `python notebooks/build_flatten20.py 30` for results/HiEPS_Flatten_All_WOS30.ipynb. The first 20 rows are unchanged. The additional six previously capped and four uncapped items are drawn from the remaining pilot without replacement. This yields 18 capped and 12 uncapped items across 360 jobs. Only the sample size changes. The F11 instruction still requests at most 20 names.
 
 The separate flatten30-TAG directory can import compatible individual checkpoints from the original flatten20-2fb4a624b775 directory. It checks runtime metadata and call signatures. Finish or pause the original run first to avoid duplicate computation. Without compatible checkpoints all 360 jobs run. The offline checker exercises the original tag and extension using archived responses.
+
+## WOS30 completed · 863e57305200
+
+Run `python -m experiments.wos100.controlled.audit30` from the repository root using the original generated WOS30 notebook, WOS100 inputs, and private results/flatten30-863e57305200.zip (SHA-256 358bfd8b8b50ec58b69a8e716cc9094336e816b160ad87cd62d056074dc37c98). All 360 prompt hashes, call signatures, the seven cached strategy predictions per document, 360 call rows and 12 summary rows were checked. Fresh F0 raw outputs matched all 30 historical replies. The transition manifest matches the first 210 shuffled jobs on A100 40 GB, followed by 150 on A100 80 GB. Total recorded generation time was 9,940.72 s. Compare token counts first because hardware allocation varies across arms. Seconds are indicative, exclude overhead and cover Flatten All only.
+
+| Arm | Mean tokens | Capped / 30 | Strict target hits | PVV Micro-F1 | Exact |
+|---|---:|---:|---:|---:|---:|
+| F0 original | 762.5 | 18 | 26 | 61.67% | 15 |
+| F1 relevance | 855.2 | 24 | 26 | 60.00% | 15 |
+| F2 one user | 835.2 | 21 | 26 | 61.67% | 15 |
+| F3 system | 769.5 | 20 | 27 | 61.67% | 15 |
+| F4 ask 10 | 145.3 | 2 | 24 | 61.67% | 15 |
+| F5 JSON | 54.4 | 0 | 19 | 61.67% | 15 |
+| F6 greedy | 934.3 | 26 | 25 | 61.67% | 15 |
+| F7 name mask | 971.5 | 29 | 26 | 60.00% | 15 |
+| F8 parent annotations | 277.7 | 6 | 26 | 60.00% | 15 |
+| F9 ask 3 | 131.2 | 3 | 20 | 60.00% | 14 |
+| F10 ask 5 | 136.2 | 1 | 23 | 63.33% | 16 |
+| F11 ask 20 | 595.7 | 12 | 25 | 61.67% | 15 |
+
+F5 shortened 29/30 replies and reduced output tokens by 92.87%. Six responses appended commentary after a valid array. A secondary parser recovering the leading array raises strict target coverage from 19 to 24 without changing aggregate PVV Micro-F1 or exact. F7 produced repeated fields on every document (6,043 repeats among 8,081 fields). All 15 out-of-list fragments were terminal prefixes of valid names at the token ceiling. Vocabulary restriction alone did not bound length. F7 deliberately allows repetition, unlike the separate V4 code grammar.
+
+Soft limits were exceeded in 10/30, 22/30, 15/30 and 26/30 cases for requested counts 3, 5, 10 and 20. F10 gained one exact match (pilot index 7) over F0. Omitting Flatten All yielded 60% Micro-F1 and 15 exact. The seven other cached strategies can absorb changes in target coverage. Do not infer a universally optimal K, a unique cause of overgeneration or a corpus-wide gain from this stratified sample. Keep the eight-strategy V4 pilot unchanged.
