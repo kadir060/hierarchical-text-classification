@@ -61,3 +61,13 @@ DergiPark V4 proposed the full target on 3/10 TR and 4/10 EN documents and solve
 ## V4 pilot analysis before independent evaluation
 
 [Analysis and reproducible tables](../experiments/pilot/README.md) cover 600 examples. Mask 214 retained WOS performance while 212 saved more time and lost three WOS points. DergiPark candidate coverage limits voting. Method selection remains open.
+
+## Independent comparison methods agreed before evaluation
+
+Use V4 with Full PVV, HiEPS-SS (eight-strategy initial pool), original Progressive, pilot-ordered Progressive and both static masks 212 and 214. Keep the same masks and orders across datasets. No holdout sweep. Sample size awaits confirmation. For the existing 100-per-dataset manifest, collect one shared archive. The auditor accepts one static mask per invocation, so run two offline audits using distinct directories. Count shared controls only once.
+
+```sh
+for mask in 212 214; do
+  python -m experiments.prompt.audit results/compare-262ca8712281-holdout_100-V4.zip --frozen experiments/pilot/frozen_${mask}.json --ss-plan experiments/pilot/ss_plan.json --out results/holdout_v4_${mask}
+done
+```

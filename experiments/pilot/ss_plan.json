@@ -1,0 +1,46 @@
+{
+  "protocol": {
+    "version": 1,
+    "rule": "static-pvv-drop-lt-1pp",
+    "strategies": [
+      "path_single",
+      "path_all",
+      "bfs_single",
+      "dfs_single",
+      "flatten_single",
+      "flatten_all",
+      "parent_single",
+      "parent_all"
+    ],
+    "cohorts": "6160efdd53bcf93c1e198cfcd81b5da6c8b401065075f95d56956ae186cdffd1",
+    "model": "Qwen/Qwen2.5-14B-Instruct",
+    "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "temperature": 0.5,
+    "seed": 42,
+    "context": 8192,
+    "max_new": 64,
+    "arm": "V4"
+  },
+  "source": "efeab424db79-pilot_100-V4",
+  "masks": {
+    "wos": {
+      "255": 238
+    },
+    "dbpedia": {
+      "255": 204
+    },
+    "amazon": {
+      "255": 221,
+      "207": 64
+    },
+    "interpress": {
+      "255": 238
+    },
+    "dergipark_tr": {
+      "255": 254
+    },
+    "dergipark_en": {
+      "255": 4
+    }
+  }
+}
