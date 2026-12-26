@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hierarchical text classification</title>
+<style>
+:root{color-scheme:light;--page:#f6f6f4;--surface:#fff;--ink:#191919;--muted:#666;--line:#dededa;--accent:#257de0;--accent-ink:#1b64be;--track:#e9eef5;--good:#006c10;--bad:#b32425}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#111;--surface:#191919;--ink:#efefef;--muted:#9c9c9c;--line:#333;--accent:#338ced;--accent-ink:#84b9f3;--track:#2a2f36;--good:#0aac23;--bad:#eb6263}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+header>div,main{max-width:1080px;margin:auto;padding:0 20px}
+h1{font-size:18px;margin:0;padding:16px 0 4px}
+h2{font-size:16px;margin:0 0 12px}h3{font-size:14px;margin:0 0 10px}
+nav{display:flex;gap:20px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0;color:var(--muted)}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--accent);font-weight:600}
+main{padding-top:24px;padding-bottom:60px}
+section[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}.grid .card{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;max-width:100%}
+button{cursor:pointer}button:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
+@media(prefers-color-scheme:dark){button.primary{background:#1b64be;border-color:#1b64be}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+textarea{width:100%;min-height:200px;resize:vertical;margin:12px 0}
+.path{font-size:20px;font-weight:600;overflow-wrap:anywhere}.path span+span::before{content:"›";color:var(--muted);margin:0 8px;font-weight:400}
+.news .path{font-size:15px}
+.level{margin-top:14px}.opt{display:grid;grid-template-columns:minmax(0,220px) 1fr 44px;gap:10px;align-items:center;font-size:14px;padding:2px 0}
+.bar{height:10px;background:var(--track);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.news article{padding:14px 0;border-top:1px solid var(--line)}.news article:first-child{border:0}
+a{color:var(--accent-ink)}.news h3{margin:0 0 4px;font-size:15px}
+.fb{margin-top:10px}.fix{margin-top:10px;display:grid;gap:8px;max-width:560px}.fix select,.fix input{width:100%}
+.ok{color:var(--good)}.err{color:var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:16px}.tiles .card{margin:0}.tiles b{display:block;font-size:26px;font-weight:600}
+.chart .opt{grid-template-columns:minmax(0,190px) 1fr 74px}.chart .opt:hover{background:var(--track)}.chart .opt>:first-child{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
+</style>
+</head>
+<body>
+<header><div><h1>Hierarchical text classification</h1>
+<nav role="tablist"><button role="tab" data-tab="classify" aria-selected="true">Classify</button><button role="tab" data-tab="news" aria-selected="false">News</button><button role="tab" data-tab="analytics" aria-selected="false">Analytics</button></nav></div></header>
+<main>
+<section id="classify">
+ <div class="card"><div class="row"><div><label for="model">Model</label><select id="model"></select></div><span class="muted" id="score"></span></div>
+ <label for="text" style="margin-top:12px">Article or abstract</label><textarea id="text" style="margin-top:0" placeholder="Paste a news article or an academic abstract"></textarea>
+ <div class="row"><button class="primary" id="go">Classify</button><span class="muted" id="words"></span><span class="err" id="error" role="alert"></span></div></div>
+ <div id="result" aria-live="polite"></div>
+</section>
+<section id="news" hidden>
+ <div class="card"><div class="row" style="justify-content:space-between"><div id="providers" class="muted"></div><button id="refresh">Check for new articles</button></div></div>
+ <div class="card news" id="feed"></div>
+</section>
+<section id="analytics" hidden>
+ <div class="card row"><div><label for="f-source">Source</label><select id="f-source"><option value="">All</option><option value="manual">Pasted text</option><option value="news">All providers</option></select></div>
+ <div><label for="f-model">Model</label><select id="f-model"><option value="">All</option></select></div>
+ <div><label for="f-days">Period</label><select id="f-days"><option value="0">All time</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+ <a id="export" style="margin-left:auto" href="/api/export.csv">Download CSV report</a></div>
+ <div id="stats"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id), pct=x=>x==null?'–':Math.round(100*x)+'%'
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null));return e}
+async function api(url,body){
+  const r=await fetch(url,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  if(!r.ok){let m=r.statusText;try{const d=(await r.json()).detail;m=typeof d==='string'?d:d[0].msg}catch{}throw Error(m)}
+  return r.json()}
+const LABEL={interpress:'Turkish news',dergipark_tr:'Turkish academic abstracts',dergipark_en:'English abstracts, DergiPark subjects',wos_supervised:'English academic abstracts'}
+let models=[],providers=[]
+const label=m=>(LABEL[m.dataset]||m.dataset)+' – '+(m.encoder.includes('turkish')?'Turkish HGCLR':'original HGCLR')
+const names=list=>el('div',{className:'path'},...list.map(n=>el('span',{textContent:n})))
+function bar(name,share,value,title){const i=el('i');i.style.width=Math.max(share>0?1:0,100*share)+'%';return el('div',{className:'opt',title:title||name+': '+value},el('span',{textContent:name}),el('span',{className:'bar'},i),el('span',{className:'num',textContent:value}))}
+
+const trees={}
+async function correction(box,item,done){
+  const nodes=await (trees[item.model]??=api('/api/taxonomy/'+encodeURIComponent(item.model)))
+  const picks=el('div',{style:'display:grid;gap:8px'}),note=el('input',{placeholder:'Note (optional)',ariaLabel:'Note'}),msg=el('span',{className:'err'})
+  function level(parent){const options=nodes.filter(n=>n.parent===parent);if(!options.length)return
+    const s=el('select',{ariaLabel:'Correct category, level '+(picks.children.length+1)},el('option',{value:'',textContent:picks.children.length?'Stop here':'Choose the correct category'}),...options.sort((a,b)=>a.name.localeCompare(b.name)).map(n=>el('option',{value:n.id,textContent:n.name})))
+    s.onchange=()=>{while(s.nextSibling)s.nextSibling.remove();if(s.value!=='')level(+s.value)};picks.append(s)}
+  level(null)
+  const save=el('button',{textContent:'Save correction',className:'primary'})
+  save.onclick=async()=>{const path=[...picks.children].map(s=>s.value).filter(v=>v!=='').map(Number);msg.textContent='';save.disabled=true
+    try{await api('/api/feedback',{prediction:item.id,correct:false,path:path.length?path:null,note:note.value||null});done('Marked as wrong. Thank you.')}catch(e){msg.textContent=e.message;save.disabled=false}}
+  box.replaceChildren(el('div',{className:'fix'},picks,note,el('div',{className:'row'},save,msg)))}
+function feedback(item){
+  const box=el('div',{className:'fb'}),done=t=>box.replaceChildren(el('span',{className:'ok',textContent:'✓ '+t}))
+  if(item.correct!=null){box.append(el('span',{className:'muted',textContent:item.correct?'✓ Marked as correct':'✗ Marked as wrong'+(item.gold_names?': should be '+item.gold_names.join(' › '):'')}));return box}
+  const yes=el('button',{textContent:'Correct'}),no=el('button',{textContent:'Wrong'})
+  yes.onclick=async()=>{try{await api('/api/feedback',{prediction:item.id,correct:true});done('Marked as correct. Thank you.')}catch(e){box.append(' '+e.message)}}
+  no.onclick=()=>correction(box,item,done).catch(e=>box.append(' '+e.message))
+  box.append(el('div',{className:'row'},el('span',{className:'muted',textContent:'Is this right?'}),yes,no));return box}
+
+async function classify(){
+  $('error').textContent='';$('go').disabled=true;$('go').textContent='Classifying…'
+  try{const r=await api('/api/classify',{text:$('text').value,model:$('model').value})
+    const long=r.windows>1?`Read in ${r.windows} parts`:'Read in one part'
+    $('result').replaceChildren(el('div',{className:'card'},names(r.names),
+      el('div',{className:'muted',textContent:`${pct(r.confidence)} confidence · ${r.tokens} tokens · ${long}${r.truncated?' (the end was cut)':''} · ${(r.milliseconds/1000).toFixed(1)} s`}),
+      ...r.levels.map((o,i)=>el('div',{className:'level'},el('h3',{textContent:'Level '+(i+1)}),...o.map(x=>bar(x.name,x.probability,pct(x.probability))))),feedback(r)),
+      el('div',{className:'card'},el('h2',{textContent:'Summary'}),el('div',{textContent:r.summary}),el('div',{className:'muted',textContent:'Key sentences taken from the text.'})))
+  }catch(e){$('error').textContent=e.message}finally{$('go').disabled=!models.length;$('go').textContent='Classify'}}
+
+async function loadModels(){
+  const d=await api('/api/models'),keep=$('model').value,f=$('f-model').value;models=d.models;providers=d.providers
+  const options=()=>models.map(m=>el('option',{value:m.name,textContent:label(m)}))
+  $('model').replaceChildren(...options());$('f-model').replaceChildren(el('option',{value:'',textContent:'All'}),...options())
+  if(models.some(m=>m.name===keep))$('model').value=keep;if(f)$('f-model').value=f
+  for(const p of providers)if(![...$('f-source').options].some(o=>o.value===p.key))$('f-source').append(el('option',{value:p.key,textContent:p.name}))
+  $('go').disabled=!models.length;score()}
+function score(){const m=models.find(m=>m.name===$('model').value);$('score').textContent=m?`Test Micro-F1 ${pct(m.micro_f1)}, Macro-F1 ${pct(m.macro_f1)}`:'No trained model found. Finish a training run first.'}
+
+let shown=''
+async function loadNews(){
+  await loadModels();const rows=await api('/api/news')
+  $('providers').replaceChildren(...providers.map(p=>el('div',{},el('b',{textContent:p.name+' '}),el('span',{className:p.error?'err':'',textContent:p.error||(p.checked?'checked '+new Date(p.checked).toLocaleTimeString():'not checked yet')}))))
+  const key=JSON.stringify(rows.map(r=>r.id));if(key===shown||$('feed').querySelector('.fix'))return;shown=key
+  const name=k=>providers.find(p=>p.key===k)?.name||k
+  $('feed').replaceChildren(...rows.map(r=>{const a=el('a',{textContent:r.title,target:'_blank',rel:'noopener noreferrer'});if(/^https?:/.test(r.url))a.href=r.url
+    return el('article',{},el('h3',{},a),names(r.names),el('div',{className:'muted',textContent:`${name(r.source)} · ${pct(r.confidence)} confidence · ${r.words} words · ${new Date(r.created).toLocaleString()}`}),feedback(r))}))
+  if(!rows.length)$('feed').textContent='No articles yet. They appear here as soon as a provider has been checked.'}
+
+function chart(title,rows,value=r=>r.count,text=r=>String(r.count),total){
+  const top=total??Math.max(...rows.map(value),1);return el('div',{className:'card chart'},el('h2',{textContent:title}),...(rows.length?rows.map(r=>bar(r.label,value(r)/top,text(r))):[el('div',{className:'muted',textContent:'No data yet.'})]))}
+const tile=(n,t)=>el('div',{className:'card'},el('b',{textContent:n}),el('span',{className:'muted',textContent:t}))
+async function loadStats(){
+  const q=new URLSearchParams({source:$('f-source').value,model:$('f-model').value,days:$('f-days').value});$('export').href='/api/export.csv?'+q
+  const s=await api('/api/analytics?'+q),acc=r=>r.rated?r.correct/r.rated:0,accText=r=>r.rated?`${r.correct} of ${r.rated}`:'–'
+  $('stats').replaceChildren(el('div',{className:'tiles'},tile(s.total,'documents classified'),tile(s.rated,'rated by users'),tile(s.rated?pct(s.correct/s.rated):'–','of rated ones correct'),tile(pct(s.mean_confidence),'mean confidence'),tile(s.median_milliseconds==null?'–':(s.median_milliseconds/1000).toFixed(1)+' s','median time per document')),
+   el('div',{className:'grid'},chart('Documents per top category',s.top_level),chart('Most frequent full paths',s.paths),chart('Documents per day (UTC)',s.days),
+    chart('Documents by length in words',s.length),chart('Correct by confidence',s.confidence.filter(r=>r.rated),acc,accText,1),chart('Correct by length in words',s.length.filter(r=>r.rated),acc,accText,1),
+    chart('Correct by level',s.levels.map(r=>({...r,label:'Level '+r.level})),acc,accText,1),
+    el('div',{className:'card'},el('h2',{textContent:'Reported mistakes'}),s.confusion.length?el('table',{},el('tr',{},el('th',{textContent:'Predicted'}),el('th',{textContent:'Should be'}),el('th',{textContent:'Times'})),...s.confusion.map(c=>el('tr',{},el('td',{textContent:c.predicted}),el('td',{textContent:c.corrected}),el('td',{textContent:c.count})))):el('div',{className:'muted',textContent:'No corrections yet.'}))))}
+
+const load={classify:loadModels,news:loadNews,analytics:async()=>{await loadModels();await loadStats()}}
+let tab='classify'
+function open(name){tab=name;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===name));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==name);load[name]().catch(console.error)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>open(b.dataset.tab))
+$('model').onchange=score;$('go').onclick=classify
+$('text').oninput=()=>{const n=$('text').value.trim().split(/\s+/).filter(Boolean).length;$('words').textContent=n?n+' words':''}
+for(const id of['f-source','f-model','f-days'])$(id).onchange=()=>loadStats().catch(console.error)
+$('refresh').onclick=async()=>{const b=$('refresh');b.disabled=true;b.textContent='Checking…';try{await api('/api/news/refresh',{});await loadNews()}catch(e){console.error(e)}finally{b.disabled=false;b.textContent='Check for new articles'}}
+setInterval(()=>{if(!document.hidden&&tab==='news')loadNews().catch(()=>{})},15000)
+open('classify')
+</script>
+</body>
+</html>
