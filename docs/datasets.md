@@ -56,6 +56,28 @@ These are nested views of the same evaluation pool. No training split is provide
 
 Join Colab records by their internal ID, never their filename prefix. File 000 corresponds to wos:eval5k:912. The integer suffix is the zero-based CSV record index. Text and label IDs are preserved. Read taxonomy names from node.name. The adapter validates every converted record before publishing the directory.
 
+## WOS supervised release
+
+The evaluation release has no training split, so supervised methods need `wos_supervised`. It keeps the taxonomy, test, pilot_100 and smoke_10 above unchanged, with the same document IDs. It adds training and development abstracts from the original [WOS-46985 workbook](https://data.mendeley.com/datasets/9rw3vkcfy4/6) (Kowsari et al. 2017, file Meta-data/Data.xlsx, pinned by SHA-256).
+
+```bash
+python -m pip install openpyxl==3.1.5
+python -m htc.adapters.wos_supervised ../HiEPS/data/wos data/raw/wos/Data.xlsx
+WOS_SOURCE=../HiEPS/data/wos WOS_WORKBOOK=data/raw/wos/Data.xlsx python -m unittest discover -s tests -p test_wos_supervised.py
+```
+
+| Split | Rows |
+| --- | ---: |
+| train | 38,014 |
+| development | 4,223 |
+| test | 4,698 |
+
+**Do not train on another WOS split and evaluate here.** All 4,698 evaluation abstracts come from the same 46,985 documents. A random 70/15/15 split of the workbook, as in the progress report, puts 3,286 of them (70%) in training. Texts are compared after removing case, spacing and punctuation, because 990 evaluation abstracts differ from the workbook in these. Eighteen of the remaining abstracts still have a TF-IDF cosine above 0.8 with an evaluation abstract. They are kept.
+
+**Labels follow HiEPS, not the workbook.** HiEPS has 134 areas and merges five workbook areas into others: highway network system into geotextile, electrical generator into analog signal processing, satellite radio into electric motor, and, under medicine only, depression into atrial fibrillation and schizophrenia into bipolar disorder. Some of these look like upstream errors. We apply the same merges to the training data so that both methods share one label space. The mapping was inferred from the evaluation labels and reproduces 4,697 of 4,698. The exception is the only test document labeled electrical generator, which therefore has no training examples.
+
+We drop 35 abstracts whose area is outside the HiEPS taxonomy, 13 repeated texts and one text with two different labels. Development is a 10% sample stratified by area (seed 42). The split is not the published HGCLR split, so scores are not comparable with that paper.
+
 ## DBpedia and Amazon
 
 The [DBpedia](https://github.com/MingxuanXia/HiEPS/tree/41bf4bd4b39f23a8b28fb56323c1b68bf8926c06/data/dbpedia) and [Amazon](https://github.com/MingxuanXia/HiEPS/tree/41bf4bd4b39f23a8b28fb56323c1b68bf8926c06/data/amazon) adapters read the three labels and text from each original eval5k.csv record. Each exports test (5,000), pilot_100 and smoke_10 following the WOS sampling convention. Each dataset has its own ID namespace and label dictionary.
