@@ -53,6 +53,13 @@ class HGCLRTest(unittest.TestCase):
                               and 'position' not in n and 'token_type' not in n], [])
             self.assertTrue(0 < parts['kept'] <= 1)
 
+    def test_starts_at_training_frequencies(self):
+        import torch
+        model = self.model()
+        model.start_at_frequencies(torch.tensor([50., 25, 0, 99, 1]), 99)
+        expected = torch.tensor([.505, .255, .005, .995, .015])
+        self.assertTrue(torch.allclose(model.classifier.bias.sigmoid(), expected, atol=1e-5))
+
     def test_selection_keeps_or_zeroes(self):
         import torch
         model = self.model(gamma=0.3 * 5 / 141)

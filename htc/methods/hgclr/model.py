@@ -96,6 +96,12 @@ class HGCLR(nn.Module):
         self.dropout = nn.Dropout(0.1)
         self.classifier = nn.Linear(size, labels)
 
+    @torch.no_grad()
+    def start_at_frequencies(self, counts, documents):
+        """Let the classifier start at the training frequencies instead of 50% for every label."""
+        frequency = (counts + 0.5) / (documents + 1)
+        self.classifier.bias.copy_(torch.logit(frequency))
+
     def edge_bias(self):
         """Mean edge weight on the path between every two labels (c_ij in Eq. 4)."""
         root = self.ancestors @ self.edge
