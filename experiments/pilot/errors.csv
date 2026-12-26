@@ -1,0 +1,7 @@
+dataset,root,exact,absent,offered_lost,abstained,wrong_root,below_root
+wos,83,65,11,24,0,17,18
+dbpedia,94,86,8,6,0,6,8
+amazon,75,39,40,21,5,20,36
+interpress,54,37,33,30,0,46,17
+dergipark_tr,50,6,60,34,0,50,44
+dergipark_en,48,7,67,26,0,52,41

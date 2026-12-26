@@ -1,0 +1,601 @@
+dataset,index,gold,prediction,exact,offered,root,proposals,calls,seconds
+wos,0,civil engineering > construction management,civil engineering > construction management,1,1,1,9,10,14.30185676199983
+wos,1,electrical engineering > digital control,electrical engineering > digital control,1,1,1,9,10,6.241758977000018
+wos,2,electrical engineering > signal-flow graph,electrical engineering > signal-flow graph,1,1,1,10,10,6.074814991000153
+wos,3,psychology > person perception,psychology > person perception,1,1,1,8,10,5.491891315999965
+wos,4,medical science > children's health,medical science > children's health,1,1,1,8,10,6.934923519999984
+wos,5,biochemistry > polymerase chain reaction,medical science > cancer,0,0,0,6,10,5.723504380999884
+wos,6,computer science > machine learning,computer science > machine learning,1,1,1,12,10,6.951570074000188
+wos,7,computer science > computer programming,electrical engineering > electrical network,0,1,0,11,10,6.437797376999924
+wos,8,biochemistry > immunology,biochemistry > immunology,1,1,1,6,10,6.2819464910002125
+wos,9,medical science > diabetes,medical science > diabetes,1,1,1,10,10,5.639045483000132
+wos,10,computer science > cryptography,computer science > cryptography,1,1,1,6,10,5.587631839999972
+wos,11,biochemistry > molecular biology,computer science > bioinformatics,0,0,0,14,10,7.180894549999721
+wos,12,electrical engineering > state space representation,electrical engineering > state space representation,1,1,1,9,10,6.912619804999963
+wos,13,medical science > headache,medical science > headache,1,1,1,6,10,5.312484319999953
+wos,14,civil engineering > rainwater harvesting,civil engineering > rainwater harvesting,1,1,1,5,10,5.5606968590001316
+wos,15,electrical engineering > pid controller,electrical engineering > control engineering,0,1,1,12,10,7.9596856540000545
+wos,16,electrical engineering > system identification,electrical engineering > system identification,1,1,1,2,10,4.0215140809997365
+wos,17,medical science > parkinson's disease,medical science > parkinson's disease,1,1,1,1,10,4.632099519999883
+wos,18,electrical engineering > pid controller,electrical engineering > electrical circuits,0,0,1,9,10,6.103346353000006
+wos,19,psychology > false memories,psychology > false memories,1,1,1,12,10,7.237926323000124
+wos,20,computer science > computer vision,computer science > computer vision,1,1,1,9,10,6.6176982439998255
+wos,21,medical science > headache,medical science > lymphoma,0,1,1,11,10,7.4876337699998885
+wos,22,biochemistry > polymerase chain reaction,biochemistry > polymerase chain reaction,1,1,1,9,10,6.474667780000004
+wos,23,computer science > computer programming,medical science > cancer,0,0,0,5,10,5.528716633999579
+wos,24,civil engineering > construction management,civil engineering > construction management,1,1,1,5,10,5.872943928000041
+wos,25,computer science > symbolic computation,computer science > symbolic computation,1,1,1,5,10,5.212236851999933
+wos,26,computer science > algorithm design,electrical engineering > control engineering,0,1,0,10,10,6.273855498000216
+wos,27,computer science > parallel computing,computer science > distributed computing,0,1,1,8,10,6.905669483999873
+wos,28,psychology > person perception,psychology > person perception,1,1,1,7,10,6.539714705999927
+wos,29,medical science > atrial fibrillation,medical science > heart disease,0,1,1,7,10,7.276637831999778
+wos,30,medical science > sprains and strains,medical science > sprains and strains,1,1,1,6,10,5.905024616999981
+wos,31,biochemistry > cell biology,medical science > cancer,0,1,0,6,10,5.46132781200015
+wos,32,mechanical engineering > strength of materials,mechanical engineering > strength of materials,1,1,1,1,10,4.725533506000033
+wos,33,electrical engineering > pid controller,civil engineering > stealth technology,0,1,0,12,10,7.356933316999971
+wos,34,medical science > crohn's disease,medical science > digestive health,0,1,1,13,10,7.734648841000308
+wos,35,biochemistry > molecular biology,biochemistry > enzymology,0,1,1,10,10,6.491199510999991
+wos,36,mechanical engineering > computer-aided design,mechanical engineering > computer-aided design,1,1,1,12,10,7.336162773999945
+wos,37,psychology > schizophrenia,medical science > dementia,0,1,0,10,10,7.356951692999814
+wos,38,civil engineering > water pollution,civil engineering > water pollution,1,1,1,5,10,4.941336238999952
+wos,39,medical science > idiopathic pulmonary fibrosis,medical science > idiopathic pulmonary fibrosis,1,1,1,2,10,4.780866631000208
+wos,40,electrical engineering > system identification,electrical engineering > system identification,1,1,1,6,10,5.325389286000018
+wos,41,civil engineering > geotextile,civil engineering > suspension bridge,0,0,1,5,10,5.637469379000095
+wos,42,psychology > prejudice,medical science > sports injuries,0,1,0,12,8,5.5711215649999986
+wos,43,electrical engineering > signal-flow graph,electrical engineering > electrical circuits,0,1,1,8,10,6.4192834460000086
+wos,44,computer science > software engineering,computer science > software engineering,1,1,1,6,10,5.218249026999729
+wos,45,mechanical engineering > thermodynamics,mechanical engineering > materials engineering,0,0,1,3,8,3.925911736000103
+wos,46,medical science > polycythemia vera,medical science > polycythemia vera,1,1,1,8,10,6.494227174000116
+wos,47,mechanical engineering > manufacturing engineering,mechanical engineering > manufacturing engineering,1,1,1,5,10,5.1361266510000405
+wos,48,medical science > bipolar disorder,psychology > prenatal development,0,1,0,16,10,7.6719543789997715
+wos,49,mechanical engineering > materials engineering,mechanical engineering > materials engineering,1,1,1,1,8,3.4404744070001243
+wos,50,psychology > prejudice,psychology > prejudice,1,1,1,5,10,5.1943606619998945
+wos,51,medical science > autism,medical science > mental health,0,1,1,11,10,7.374543442000004
+wos,52,biochemistry > molecular biology,electrical engineering > microcontroller,0,0,0,10,9,5.7441863629998124
+wos,53,medical science > kidney health,medical science > kidney health,1,1,1,6,10,6.285510017999854
+wos,54,medical science > weight loss,mechanical engineering > manufacturing engineering,0,0,0,6,10,5.322042257000135
+wos,55,psychology > problem-solving,psychology > problem-solving,1,1,1,10,9,5.516625772999987
+wos,56,computer science > bioinformatics,computer science > bioinformatics,1,1,1,8,10,6.11928510600012
+wos,57,medical science > asthma,medical science > asthma,1,1,1,14,10,7.7799137390002215
+wos,58,medical science > atopic dermatitis,medical science > atopic dermatitis,1,1,1,8,10,7.145275141999946
+wos,59,electrical engineering > electricity,electrical engineering > electricity,1,1,1,8,10,6.627497662999872
+wos,60,biochemistry > northern blotting,biochemistry > northern blotting,1,1,1,8,10,7.666017095999791
+wos,61,electrical engineering > system identification,electrical engineering > system identification,1,1,1,6,10,5.061821275999932
+wos,62,medical science > addiction,medical science > addiction,1,1,1,9,10,6.882240789000207
+wos,63,electrical engineering > electric motor,electrical engineering > electric motor,1,1,1,8,10,5.491674557999772
+wos,64,electrical engineering > microcontroller,electrical engineering > control engineering,0,1,1,9,10,6.371615124000186
+wos,65,biochemistry > genetics,biochemistry > genetics,1,1,1,14,10,7.5104047919999175
+wos,66,psychology > borderline personality disorder,psychology > borderline personality disorder,1,1,1,5,10,5.308159620000083
+wos,67,electrical engineering > digital control,electrical engineering > digital control,1,1,1,12,10,7.159609286999967
+wos,68,mechanical engineering > thermodynamics,biochemistry > cell biology,0,1,0,8,10,5.407620299000087
+wos,69,electrical engineering > electric motor,electrical engineering > electric motor,1,1,1,9,10,6.2240305599998464
+wos,70,psychology > seasonal affective disorder,psychology > seasonal affective disorder,1,1,1,9,10,6.699895437000237
+wos,71,civil engineering > smart material,biochemistry > genetics,0,0,0,9,10,6.592181526000218
+wos,72,medical science > menopause,medical science > cancer,0,1,1,2,10,4.6053277240000625
+wos,73,medical science > emergency contraception,medical science > birth control,0,1,1,13,10,6.999286437000023
+wos,74,medical science > hereditary angioedema,medical science > hereditary angioedema,1,1,1,1,10,4.845139270999653
+wos,75,electrical engineering > analog signal processing,electrical engineering > analog signal processing,1,1,1,7,10,6.5322957629998655
+wos,76,mechanical engineering > internal combustion engine,mechanical engineering > internal combustion engine,1,1,1,5,10,5.944330639999862
+wos,77,mechanical engineering > materials engineering,mechanical engineering > materials engineering,1,1,1,11,10,6.338474907000091
+wos,78,medical science > menopause,medical science > menopause,1,1,1,1,10,4.674491267000121
+wos,79,psychology > prejudice,psychology > prejudice,1,1,1,1,10,4.316463904000102
+wos,80,biochemistry > immunology,biochemistry > immunology,1,1,1,9,10,6.263404195999783
+wos,81,biochemistry > molecular biology,biochemistry > molecular biology,1,1,1,11,10,6.912394503000314
+wos,82,psychology > nonverbal communication,psychology > nonverbal communication,1,1,1,1,10,4.926681304999647
+wos,83,computer science > bioinformatics,biochemistry > genetics,0,1,0,10,10,6.876661819999981
+wos,84,computer science > image processing,computer science > image processing,1,1,1,9,10,6.253289539999969
+wos,85,medical science > hepatitis c,medical science > hepatitis c,1,1,1,2,10,4.433331979000059
+wos,86,psychology > depression,medical science > anxiety,0,0,0,13,10,7.826522837999846
+wos,87,biochemistry > northern blotting,biochemistry > southern blotting,0,1,1,12,10,7.939715681000052
+wos,88,biochemistry > southern blotting,biochemistry > genetics,0,1,1,12,10,7.721933361000765
+wos,89,civil engineering > water pollution,civil engineering > water pollution,1,1,1,14,10,7.738673990000507
+wos,90,psychology > gender roles,psychology > gender roles,1,1,1,7,10,5.254520378000052
+wos,91,biochemistry > northern blotting,biochemistry > northern blotting,1,1,1,8,10,6.768893028999855
+wos,92,medical science > mental health,medical science > mental health,1,1,1,8,10,5.271020401999749
+wos,93,electrical engineering > operational amplifier,electrical engineering > analog signal processing,0,1,1,8,10,6.336351639999748
+wos,94,mechanical engineering > machine design,computer science > parallel computing,0,0,0,11,10,7.4501212059997215
+wos,95,electrical engineering > electrical network,electrical engineering > electrical network,1,1,1,9,10,7.337421182999833
+wos,96,mechanical engineering > thermodynamics,mechanical engineering > materials engineering,0,1,1,8,10,6.34814602199981
+wos,97,medical science > parkinson's disease,medical science > parkinson's disease,1,1,1,1,10,4.595493153999541
+wos,98,computer science > computer graphics,computer science > computer graphics,1,1,1,7,10,5.668379223000329
+wos,99,civil engineering > smart material,civil engineering > smart material,1,1,1,2,10,4.246566665000046
+dbpedia,0,agent > person > religious,agent > person > religious,1,1,1,12,12,9.286729764000029
+dbpedia,1,agent > politician > congressman,agent > politician > congressman,1,1,1,3,12,6.122636234000083
+dbpedia,2,agent > athlete > martial artist,agent > athlete > martial artist,1,1,1,5,12,7.419499032000203
+dbpedia,3,work > musical work > album,work > musical work > artist discography,0,1,1,11,12,8.138764182999466
+dbpedia,4,species > animal > reptile,species > animal > reptile,1,1,1,1,12,6.171127395999974
+dbpedia,5,agent > sports team > hockey team,agent > sports team > hockey team,1,1,1,1,12,6.176196609999806
+dbpedia,6,sports season > sports team season > soccer club season,sports season > sports team season > soccer club season,1,1,1,7,12,7.871223156000269
+dbpedia,7,agent > gridiron football player > american football player,agent > gridiron football player > american football player,1,1,1,6,12,7.328624914999864
+dbpedia,8,place > stream > river,place > stream > river,1,1,1,1,12,6.821411509000427
+dbpedia,9,place > natural place > mountain range,place > natural place > mountain range,1,1,1,1,12,6.088575754000203
+dbpedia,10,agent > politician > president,agent > person > office holder,0,0,1,6,12,7.225674096000148
+dbpedia,11,agent > organisation > political party,event > societal event > election,0,1,0,3,12,6.653188992000196
+dbpedia,12,agent > cleric > saint,agent > cleric > saint,1,1,1,10,12,8.291017518999752
+dbpedia,13,agent > athlete > martial artist,agent > athlete > martial artist,1,1,1,6,12,7.251229283000612
+dbpedia,14,agent > person > architect,agent > person > architect,1,1,1,2,12,6.220084640999858
+dbpedia,15,event > societal event > convention,event > societal event > convention,1,1,1,6,12,6.121957224999278
+dbpedia,16,agent > artist > comics creator,work > comic > manga,0,0,0,4,12,6.029497087999744
+dbpedia,17,work > musical work > artist discography,work > musical work > artist discography,1,1,1,2,12,5.834323216000257
+dbpedia,18,event > societal event > military conflict,event > societal event > military conflict,1,1,1,2,12,6.753341350000483
+dbpedia,19,agent > group > band,agent > group > band,1,1,1,6,12,7.217019464999794
+dbpedia,20,work > software > video game,work > software > video game,1,1,1,6,12,7.444761197999696
+dbpedia,21,agent > person > model,agent > person > model,1,1,1,8,12,8.498471346000088
+dbpedia,22,work > comic > manga,work > comic > manga,1,1,1,6,12,7.879965848999518
+dbpedia,23,agent > politician > congressman,agent > person > judge,0,1,1,10,12,8.842430154999647
+dbpedia,24,work > musical work > artist discography,agent > group > band,0,1,0,7,12,7.640823740000087
+dbpedia,25,event > societal event > convention,event > societal event > military conflict,0,0,1,3,12,5.535603208000339
+dbpedia,26,agent > person > military person,agent > person > military person,1,1,1,4,12,6.296061964000046
+dbpedia,27,species > animal > bird,species > animal > bird,1,1,1,6,12,7.44706857599931
+dbpedia,28,agent > athlete > rugby player,agent > athlete > rugby player,1,1,1,10,12,8.382238315999984
+dbpedia,29,work > software > video game,work > software > video game,1,1,1,2,12,6.088540523999654
+dbpedia,30,work > musical work > album,work > musical work > album,1,1,1,5,12,7.120344031999821
+dbpedia,31,agent > athlete > gaelic games player,agent > athlete > gaelic games player,1,1,1,3,12,6.428260753000586
+dbpedia,32,agent > politician > governor,agent > organisation > legislature,0,0,1,3,12,6.197573069999635
+dbpedia,33,agent > winter sport player > ice hockey player,place > building > shopping mall,0,1,0,9,12,8.12071464399969
+dbpedia,34,agent > cleric > christian bishop,agent > cleric > christian bishop,1,1,1,8,12,8.668341330000203
+dbpedia,35,agent > athlete > badminton player,agent > athlete > badminton player,1,1,1,1,12,5.812303674999612
+dbpedia,36,agent > politician > governor,agent > politician > governor,1,1,1,14,12,9.276940815999978
+dbpedia,37,place > infrastructure > dam,place > infrastructure > dam,1,1,1,1,12,5.9140886909997334
+dbpedia,38,agent > cleric > christian bishop,agent > cleric > christian bishop,1,1,1,11,12,8.302872509999816
+dbpedia,39,event > sports event > football match,agent > person > engineer,0,0,0,8,12,6.952682719999757
+dbpedia,40,place > clerical administrative region > diocese,place > clerical administrative region > diocese,1,1,1,5,12,6.960903371000086
+dbpedia,41,agent > athlete > swimmer,agent > athlete > swimmer,1,1,1,6,12,9.131632383999886
+dbpedia,42,place > settlement > village,place > settlement > village,1,1,1,1,12,6.100354274000438
+dbpedia,43,species > eukaryote > fungus,species > eukaryote > fungus,1,1,1,1,12,6.179162937000228
+dbpedia,44,place > body of water > lake,place > body of water > lake,1,1,1,4,12,6.007798143000173
+dbpedia,45,agent > athlete > chess player,agent > athlete > chess player,1,1,1,1,12,6.964345271000184
+dbpedia,46,place > celestial body > planet,place > celestial body > planet,1,1,1,6,12,6.969643098999995
+dbpedia,47,work > periodical literature > magazine,work > periodical literature > magazine,1,1,1,9,12,8.39672147799979
+dbpedia,48,place > route of transportation > road,place > building > historic building,0,0,1,4,12,5.8494241979999515
+dbpedia,49,agent > person > judge,agent > person > judge,1,1,1,6,12,7.248833148000131
+dbpedia,50,unit of work > legal case > supreme court of the united states case,unit of work > legal case > supreme court of the united states case,1,1,1,1,12,6.1508001220001915
+dbpedia,51,species > animal > crustacean,species > animal > crustacean,1,1,1,1,12,5.903611812000236
+dbpedia,52,agent > educational institution > university,agent > organisation > public transit system,0,0,1,13,12,8.369293748000246
+dbpedia,53,agent > coach > college coach,agent > coach > college coach,1,1,1,3,12,6.872748699000567
+dbpedia,54,place > natural place > cave,place > natural place > cave,1,1,1,3,12,6.312500280999984
+dbpedia,55,event > societal event > film festival,event > societal event > film festival,1,1,1,10,12,8.381796448999921
+dbpedia,56,agent > athlete > golf player,agent > athlete > golf player,1,1,1,1,12,6.215757133000352
+dbpedia,57,agent > artist > comics creator,agent > artist > comics creator,1,1,1,7,12,7.625513466000257
+dbpedia,58,event > societal event > film festival,event > societal event > film festival,1,1,1,3,12,6.167972799000381
+dbpedia,59,place > clerical administrative region > diocese,place > clerical administrative region > diocese,1,1,1,2,12,6.304672890999882
+dbpedia,60,agent > sports team > hockey team,agent > sports team > hockey team,1,1,1,5,12,7.370228323999754
+dbpedia,61,agent > organisation > military unit,agent > organisation > military unit,1,1,1,6,12,7.2586543439992965
+dbpedia,62,work > software > video game,work > software > video game,1,1,1,1,12,6.102044877999788
+dbpedia,63,agent > athlete > darts player,agent > athlete > darts player,1,1,1,2,12,6.9254852640001445
+dbpedia,64,agent > person > military person,agent > person > military person,1,1,1,7,12,7.334847402999685
+dbpedia,65,species > animal > amphibian,species > animal > amphibian,1,1,1,5,12,7.18069986699993
+dbpedia,66,place > celestial body > planet,place > celestial body > planet,1,1,1,2,12,5.623585657000376
+dbpedia,67,sports season > football league season > national football league season,sports season > football league season > national football league season,1,1,1,2,12,6.4018456479996075
+dbpedia,68,place > clerical administrative region > diocese,place > clerical administrative region > diocese,1,1,1,2,12,6.376776361000111
+dbpedia,69,species > horse > race horse,species > horse > race horse,1,1,1,2,12,6.222454917000277
+dbpedia,70,agent > winter sport player > ice hockey player,agent > winter sport player > ice hockey player,1,1,1,2,12,7.120903039999803
+dbpedia,71,place > building > castle,place > building > castle,1,1,1,5,12,7.230655359999901
+dbpedia,72,place > stream > canal,place > stream > river,0,0,1,2,12,6.308550388000413
+dbpedia,73,event > societal event > military conflict,event > societal event > military conflict,1,1,1,1,12,6.780889892999767
+dbpedia,74,place > route of transportation > railway line,place > route of transportation > railway line,1,1,1,3,12,5.8606661830001485
+dbpedia,75,agent > person > model,agent > person > model,1,1,1,5,12,7.351847454999643
+dbpedia,76,place > amusement park attraction > roller coaster,place > amusement park attraction > roller coaster,1,1,1,2,12,6.0741306350003015
+dbpedia,77,agent > broadcaster > television station,agent > broadcaster > television station,1,1,1,1,12,5.810256930999913
+dbpedia,78,work > cartoon > hollywood cartoon,work > cartoon > hollywood cartoon,1,1,1,1,12,6.065896179999527
+dbpedia,79,agent > sports league > soccer league,agent > sports league > soccer league,1,1,1,1,12,6.299870514000077
+dbpedia,80,agent > cleric > christian bishop,agent > cleric > christian bishop,1,1,1,6,12,7.723637616999895
+dbpedia,81,sports season > sports team season > ncaateam season,sports season > sports team season > ncaateam season,1,1,1,7,12,8.815678018000199
+dbpedia,82,agent > athlete > cricketer,agent > athlete > cricketer,1,1,1,2,12,6.20350992900012
+dbpedia,83,agent > fictional character > soap character,agent > fictional character > soap character,1,1,1,1,12,6.604702923000332
+dbpedia,84,agent > sports team > hockey team,agent > sports team > hockey team,1,1,1,6,12,7.261330564000218
+dbpedia,85,event > societal event > military conflict,event > societal event > military conflict,1,1,1,1,12,6.073135588999776
+dbpedia,86,agent > company > record label,place > celestial body > planet,0,1,0,3,12,6.211865008000359
+dbpedia,87,agent > athlete > martial artist,agent > athlete > martial artist,1,1,1,6,12,7.354401268000402
+dbpedia,88,place > infrastructure > airport,place > infrastructure > airport,1,1,1,1,12,5.985040334999439
+dbpedia,89,species > animal > reptile,species > animal > reptile,1,1,1,1,12,5.85481860200025
+dbpedia,90,agent > person > beauty queen,agent > person > beauty queen,1,1,1,1,12,6.319544954000548
+dbpedia,91,species > eukaryote > fungus,species > eukaryote > fungus,1,1,1,1,12,6.016906927000036
+dbpedia,92,agent > athlete > australian rules football player,agent > athlete > australian rules football player,1,1,1,2,12,6.506698650000317
+dbpedia,93,agent > actor > adult actor,agent > actor > adult actor,1,1,1,5,12,7.976049097999294
+dbpedia,94,agent > cleric > christian bishop,agent > cleric > christian bishop,1,1,1,6,12,7.435186480999619
+dbpedia,95,agent > person > journalist,agent > person > journalist,1,1,1,3,12,6.247017566000068
+dbpedia,96,agent > athlete > golf player,agent > athlete > golf player,1,1,1,1,12,6.465809640999396
+dbpedia,97,work > periodical literature > newspaper,work > periodical literature > newspaper,1,1,1,2,12,6.585852328000101
+dbpedia,98,event > societal event > election,event > societal event > election,1,1,1,1,12,6.270859847999873
+dbpedia,99,agent > company > airline,agent > company > airline,1,1,1,1,12,6.158619222999732
+amazon,0,0-beauty > 1-hair care > 2-conditioners,0-beauty > 1-hair care > 2-styling products,0,1,1,12,16,14.921218515999726
+amazon,1,0-toys games > 1-stuffed animals plush > 2-animals figures,0-toys games > 1-stuffed animals plush > 2-teddy bears,0,1,1,17,16,17.657212480999533
+amazon,2,0-beauty > 1-fragrance > 2-men s,0-beauty > 1-fragrance > 2-men s,1,1,1,16,16,16.33088455100028
+amazon,3,0-health personal care > 1-personal care > 2-shaving hair removal,0-baby products > 1-bathing skin care > 2-skin care,0,0,0,16,16,16.15685359899976
+amazon,4,0-health personal care > 1-household supplies > 2-household cleaning,0-health personal care > 1-nutrition wellness > 2-sports supplements,0,0,1,6,11,11.899127090999627
+amazon,5,0-pet supplies > 1-dogs > 2-collars,0-pet supplies > 1-dogs > 2-collars,1,1,1,8,16,14.737167369999952
+amazon,6,0-pet supplies > 1-dogs > 2-grooming,0-health personal care > 1-nutrition wellness > 2-nutrition bars drinks,0,0,0,17,15,14.488117118000218
+amazon,7,0-health personal care > 1-medical supplies equipment > 2-mobility aids equipment,0-health personal care > 1-medical supplies equipment > 2-mobility aids equipment,1,1,1,6,16,14.558934000000363
+amazon,8,0-grocery gourmet food > 1-breads bakery > 2-fresh baked cookies,0-grocery gourmet food > 1-candy chocolate > 2-bars,0,0,1,14,16,17.987037287999556
+amazon,9,0-health personal care > 1-nutrition wellness > 2-nutrition bars drinks,0-health personal care > 1-nutrition wellness > 2-sports supplements,0,0,1,11,16,15.059929993000424
+amazon,10,0-toys games > 1-baby toddler toys > 2-shape sorters,0-baby products > 1-gear > 2-activity centers entertainers,0,0,0,15,16,16.19895329100018
+amazon,11,0-pet supplies > 1-cats > 2-litter housebreaking,(empty),0,0,0,0,11,10.112160576999031
+amazon,12,0-pet supplies > 1-dogs > 2-toys,0-pet supplies > 1-dogs > 2-toys,1,1,1,12,17,16.331308144000104
+amazon,13,0-health personal care > 1-nutrition wellness > 2-weight loss products,0-health personal care > 1-nutrition wellness > 2-sports supplements,0,0,1,5,15,13.31500654599904
+amazon,14,0-toys games > 1-building toys > 2-building sets,0-toys games > 1-puzzles > 2-jigsaw puzzles,0,1,1,15,17,17.24817077799935
+amazon,15,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0-health personal care > 1-health care > 2-stress reduction,0,1,1,3,15,12.732876579999811
+amazon,16,0-beauty > 1-skin care > 2-hands nails,0-health personal care > 1-health care > 2-therapeutic skin care,0,1,0,11,16,14.57628220000106
+amazon,17,0-pet supplies > 1-dogs > 2-carriers travel products,0-pet supplies > 1-dogs > 2-carriers travel products,1,1,1,8,16,14.292137648000335
+amazon,18,0-beauty > 1-fragrance > 2-women s,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0,0,0,10,15,14.48799089799968
+amazon,19,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,1,1,1,1,15,13.186130590001085
+amazon,20,0-grocery gourmet food > 1-beverages > 2-hot cocoa,0-grocery gourmet food > 1-candy chocolate > 2-mints,0,1,1,20,16,18.877491358000498
+amazon,21,0-baby products > 1-gear > 2-walkers,0-baby products > 1-gear > 2-walkers,1,1,1,8,16,14.459964120999302
+amazon,22,0-grocery gourmet food > 1-beverages > 2-juices,(empty),0,0,0,0,11,10.160834602999785
+amazon,23,0-toys games > 1-games > 2-card games,0-beauty > 1-skin care > 2-face,0,0,0,6,11,11.500910903000658
+amazon,24,0-health personal care > 1-health care > 2-foot care,0-health personal care > 1-health care > 2-foot care,1,1,1,7,16,14.281389498999488
+amazon,25,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,1,1,1,10,15,13.637428805000127
+amazon,26,0-beauty > 1-hair care > 2-hair scalp treatments,0-beauty > 1-hair care > 2-shampoos,0,0,1,18,16,16.42366643999867
+amazon,27,0-pet supplies > 1-cats > 2-health supplies,0-pet supplies > 1-cats > 2-health supplies,1,1,1,12,16,14.501016605998302
+amazon,28,0-pet supplies > 1-dogs > 2-collars,0-pet supplies > 1-dogs > 2-collars,1,1,1,25,16,17.818095586000254
+amazon,29,0-pet supplies > 1-dogs > 2-houses,0-pet supplies > 1-dogs > 2-carriers travel products,0,0,1,16,17,16.95086837200006
+amazon,30,0-health personal care > 1-household supplies > 2-household batteries,0-health personal care > 1-household supplies > 2-household batteries,1,1,1,6,11,12.124430022000524
+amazon,31,0-health personal care > 1-sexual wellness > 2-safer sex,(empty),0,0,0,0,11,10.153378741000779
+amazon,32,0-beauty > 1-fragrance > 2-men s,0-grocery gourmet food > 1-snack food > 2-salsas,0,0,0,1,11,10.307502949999616
+amazon,33,0-health personal care > 1-household supplies > 2-laundry,0-health personal care > 1-household supplies > 2-laundry,1,1,1,1,11,10.359344031000091
+amazon,34,0-pet supplies > 1-birds > 2-cages accessories,0-pet supplies > 1-small animals > 2-houses habitats,0,0,1,10,16,16.477708851999523
+amazon,35,0-pet supplies > 1-dogs > 2-grooming,0-pet supplies > 1-dogs > 2-grooming,1,1,1,14,16,15.407563218998803
+amazon,36,0-health personal care > 1-household supplies > 2-household cleaning,0-health personal care > 1-household supplies > 2-laundry,0,1,1,7,16,13.827117247999468
+amazon,37,0-beauty > 1-bath body > 2-cleansers,0-baby products > 1-bathing skin care > 2-soaps cleansers,0,1,0,13,16,15.306617123000706
+amazon,38,0-health personal care > 1-baby child care > 2-health care,0-toys games > 1-baby toddler toys > 2-music sound,0,0,0,7,16,14.328125601000465
+amazon,39,0-health personal care > 1-medical supplies equipment > 2-health monitors,0-health personal care > 1-health care > 2-thermometers,0,1,1,8,16,15.24280802100111
+amazon,40,0-health personal care > 1-personal care > 2-shaving hair removal,0-beauty > 1-hair care > 2-styling tools,0,0,0,11,16,13.874527319000208
+amazon,41,0-health personal care > 1-health care > 2-foot care,0-health personal care > 1-health care > 2-foot care,1,1,1,18,16,16.59248534399967
+amazon,42,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,1,1,1,11,14,14.105274001999533
+amazon,43,0-grocery gourmet food > 1-pantry staples > 2-cooking baking supplies,0-grocery gourmet food > 1-herbs > 2-spices seasonings,0,0,1,12,16,16.038609432000612
+amazon,44,0-pet supplies > 1-cats > 2-beds furniture,0-pet supplies > 1-cats > 2-toys,0,1,1,20,16,17.710552018000726
+amazon,45,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,1,1,1,2,16,13.287489741999252
+amazon,46,0-grocery gourmet food > 1-beverages > 2-tea,0-grocery gourmet food > 1-beverages > 2-tea,1,1,1,16,14,14.452512250999007
+amazon,47,0-grocery gourmet food > 1-candy chocolate > 2-chocolate bars,0-grocery gourmet food > 1-candy chocolate > 2-bars,0,1,1,21,16,18.90676565299964
+amazon,48,0-pet supplies > 1-cats > 2-toys,0-pet supplies > 1-cats > 2-toys,1,1,1,17,17,17.214646335999532
+amazon,49,0-beauty > 1-skin care > 2-face,(empty),0,0,0,0,11,10.173107099999015
+amazon,50,0-toys games > 1-grown up toys > 2-hobbies,0-toys games > 1-hobbies > 2-trains accessories,0,0,1,13,16,17.85163284499913
+amazon,51,0-pet supplies > 1-cats > 2-toys,0-pet supplies > 1-cats > 2-toys,1,1,1,22,17,19.295023126000615
+amazon,52,0-beauty > 1-hair care > 2-styling products,0-baby products > 1-safety > 2-sleep positioners,0,0,0,8,14,12.839124136000464
+amazon,53,0-health personal care > 1-medical supplies equipment > 2-health monitors,0-health personal care > 1-sexual wellness > 2-safer sex,0,0,1,13,17,16.964875934999327
+amazon,54,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0-health personal care > 1-health care > 2-allergy,0,1,1,7,16,14.592389373998685
+amazon,55,0-grocery gourmet food > 1-candy chocolate > 2-fruits,0-grocery gourmet food > 1-candy chocolate > 2-chocolate covered nuts,0,0,1,11,16,16.844340956999986
+amazon,56,0-pet supplies > 1-dogs > 2-toys,0-pet supplies > 1-dogs > 2-toys,1,1,1,11,17,14.969593310998789
+amazon,57,0-health personal care > 1-medical supplies equipment > 2-health monitors,0-health personal care > 1-health care > 2-therapeutic skin care,0,0,1,14,15,16.17746383400072
+amazon,58,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,1,1,1,7,16,14.373410613000488
+amazon,59,0-baby products > 1-nursery > 2-furniture,0-baby products > 1-nursery > 2-furniture,1,1,1,12,16,15.223784581999098
+amazon,60,0-health personal care > 1-health care > 2-alternative medicine,0-health personal care > 1-health care > 2-alternative medicine,1,1,1,18,16,16.893587794999803
+amazon,61,0-baby products > 1-bathing skin care > 2-grooming healthcare kits,0-grocery gourmet food > 1-baby food > 2-baby formula,0,0,0,7,16,14.02840557899799
+amazon,62,0-pet supplies > 1-fish aquatic pets > 2-pumps filters,0-health personal care > 1-household supplies > 2-laundry,0,0,0,1,11,10.410556684000767
+amazon,63,0-beauty > 1-skin care > 2-face,0-health personal care > 1-health care > 2-therapeutic skin care,0,1,0,8,16,13.822302395999031
+amazon,64,0-health personal care > 1-sexual wellness > 2-adult toys games,0-health personal care > 1-sexual wellness > 2-safer sex,0,0,1,8,16,14.541813054999693
+amazon,65,0-toys games > 1-learning education > 2-science,0-toys games > 1-learning education > 2-science,1,1,1,7,17,15.768217409001409
+amazon,66,0-health personal care > 1-personal care > 2-body art,0-health personal care > 1-health care > 2-therapeutic skin care,0,1,1,14,16,15.034303119000015
+amazon,67,0-grocery gourmet food > 1-candy chocolate > 2-hard candies,0-grocery gourmet food > 1-candy chocolate > 2-bars,0,1,1,17,16,17.891477405998558
+amazon,68,0-beauty > 1-skin care > 2-face,0-beauty > 1-skin care > 2-face,1,1,1,7,16,13.039236984000581
+amazon,69,0-beauty > 1-makeup > 2-nails,0-grocery gourmet food > 1-gourmet gifts > 2-dessert gifts,0,0,0,9,13,12.138631067000915
+amazon,70,0-beauty > 1-makeup > 2-eyes,0-beauty > 1-skin care > 2-face,0,0,1,4,16,12.934586250999473
+amazon,71,0-health personal care > 1-nutrition wellness > 2-nutrition bars drinks,0-health personal care > 1-nutrition wellness > 2-sports supplements,0,0,1,6,16,14.054158694999387
+amazon,72,0-beauty > 1-skin care > 2-face,0-beauty > 1-skin care > 2-face,1,1,1,10,16,14.21159895100027
+amazon,73,0-health personal care > 1-household supplies > 2-household batteries,(empty),0,0,0,0,11,10.15462328700005
+amazon,74,0-health personal care > 1-health care > 2-pill cases splitters,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0,1,1,6,16,14.131334078998862
+amazon,75,0-beauty > 1-fragrance > 2-men s,0-beauty > 1-fragrance > 2-men s,1,1,1,19,16,16.216066035001404
+amazon,76,0-grocery gourmet food > 1-beverages > 2-coffee,0-grocery gourmet food > 1-beverages > 2-coffee,1,1,1,11,16,15.790956596000342
+amazon,77,0-health personal care > 1-personal care > 2-shaving hair removal,0-health personal care > 1-health care > 2-therapeutic skin care,0,0,1,15,16,14.898996681999506
+amazon,78,0-toys games > 1-games > 2-floor games,0-toys games > 1-puzzles > 2-puzzle play mats,0,0,1,15,16,17.256306148000476
+amazon,79,0-beauty > 1-makeup > 2-face,0-beauty > 1-makeup > 2-face,1,1,1,11,16,14.850052044000222
+amazon,80,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,1,1,1,13,16,15.367810331000328
+amazon,81,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,1,1,1,10,16,15.393190990000221
+amazon,82,0-beauty > 1-hair care > 2-hair color,0-beauty > 1-hair care > 2-hair color,1,1,1,12,16,15.793401267999798
+amazon,83,0-grocery gourmet food > 1-pantry staples > 2-canned jarred food,0-grocery gourmet food > 1-pantry staples > 2-packaged meals side dishes,0,0,1,13,16,15.423681230000057
+amazon,84,0-toys games > 1-novelty gag toys > 2-gag toys practical jokes,0-toys games > 1-dress up pretend play > 2-hair nails,0,0,1,17,16,17.267243231000066
+amazon,85,0-baby products > 1-diapering > 2-disposable diapers,0-health personal care > 1-health care > 2-massage relaxation,0,1,0,14,16,15.324726434998865
+amazon,86,0-beauty > 1-makeup > 2-nails,0-beauty > 1-makeup > 2-nails,1,1,1,6,16,14.62819275899983
+amazon,87,0-grocery gourmet food > 1-beverages > 2-tea,0-grocery gourmet food > 1-beverages > 2-tea,1,1,1,7,16,14.204847632998735
+amazon,88,0-beauty > 1-bath body > 2-cleansers,0-baby products > 1-bathing skin care > 2-soaps cleansers,0,1,0,19,16,17.28338161199963
+amazon,89,0-toys games > 1-action toy figures > 2-figures,0-toys games > 1-action toy figures > 2-figures,1,1,1,20,17,17.905745030998787
+amazon,90,0-health personal care > 1-personal care > 2-shaving hair removal,0-beauty > 1-hair care > 2-styling tools,0,0,0,6,16,13.897611139999299
+amazon,91,0-baby products > 1-gear > 2-playards,0-baby products > 1-gear > 2-playards,1,1,1,10,16,14.666879555000378
+amazon,92,0-toys games > 1-stuffed animals plush > 2-animals figures,0-toys games > 1-stuffed animals plush > 2-teddy bears,0,1,1,17,16,16.746036924999316
+amazon,93,0-health personal care > 1-personal care > 2-shaving hair removal,0-health personal care > 1-personal care > 2-ear care,0,0,1,15,16,15.003389405000235
+amazon,94,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,1,1,1,5,16,14.364145100999849
+amazon,95,0-pet supplies > 1-fish aquatic pets > 2-aquarium d cor,0-pet supplies > 1-fish aquatic pets > 2-aquarium d cor,1,1,1,17,16,16.662937594999676
+amazon,96,0-health personal care > 1-medical supplies equipment > 2-health monitors,0-health personal care > 1-health care > 2-thermometers,0,1,1,12,16,14.969766284999878
+amazon,97,0-toys games > 1-games > 2-board games,0-toys games > 1-games > 2-dice gaming dice,0,1,1,19,16,17.340474770001038
+amazon,98,0-health personal care > 1-nutrition wellness > 2-nutrition bars drinks,0-grocery gourmet food > 1-candy chocolate > 2-bars,0,0,0,11,16,15.325955327000429
+amazon,99,0-health personal care > 1-health care > 2-massage relaxation,0-beauty > 1-skin care > 2-face,0,0,0,14,16,14.97834886900091
+interpress,0,Bilim ve Teknoloji > Bilişim,Bilim ve Teknoloji > Teknoloji,0,1,1,2,10,10.141566156001772
+interpress,1,Bilim ve Teknoloji > Bilişim,Bilim ve Teknoloji > Teknoloji,0,1,1,3,10,4.323369534999983
+interpress,2,"Ekonomi, İş Dünyası ve Finans > Ekonomi",Spor > Spor,0,0,0,1,10,3.943987011999525
+interpress,3,Siyaset > Savunma,Siyaset > Savunma,1,1,1,6,10,5.824601559000712
+interpress,4,"Ekonomi, İş Dünyası ve Finans > İletişim","Ekonomi, İş Dünyası ve Finans > Ekonomi",0,0,1,5,10,5.836849059999622
+interpress,5,Spor > Spor,Spor > Spor,1,1,1,1,10,3.39703911999959
+interpress,6,Sağlık > Sağlık,Sağlık > Sağlık,1,1,1,1,10,4.530737827000394
+interpress,7,"Ekonomi, İş Dünyası ve Finans > Ticaret",Bilim ve Teknoloji > Teknoloji,0,1,0,7,10,6.064520471000378
+interpress,8,"Ekonomi, İş Dünyası ve Finans > Ticaret",Sağlık > Sağlık,0,0,0,1,10,3.7064522120003858
+interpress,9,Bilim ve Teknoloji > Bilişim,Bilim ve Teknoloji > Bilişim,1,1,1,6,10,7.5523265260007975
+interpress,10,Bilim ve Teknoloji > Bilişim,Bilim ve Teknoloji > Bilişim,1,1,1,5,10,6.8024073579995274
+interpress,11,"Ekonomi, İş Dünyası ve Finans > İletişim",Yaşam Tarzı ve Boş Zaman > Yaşam,0,1,0,8,10,6.506361947001096
+interpress,12,Siyaset > Siyasi,Eğitim > Eğitim,0,0,0,1,10,3.63833817700106
+interpress,13,Sağlık > Sağlık,Sağlık > Sağlık,1,1,1,6,10,5.6428170389990555
+interpress,14,Sağlık > Sağlık,Sağlık > Sağlık,1,1,1,1,10,3.969620583000051
+interpress,15,Bilim ve Teknoloji > Bilişim,Bilim ve Teknoloji > Teknoloji,0,1,1,6,10,4.89772421699945
+interpress,16,"Ekonomi, İş Dünyası ve Finans > Ekonomi",Spor > Spor,0,0,0,1,10,3.743687656000475
+interpress,17,"Ekonomi, İş Dünyası ve Finans > Ekonomi","Ekonomi, İş Dünyası ve Finans > Ticaret",0,1,1,3,10,3.9088425320005626
+interpress,18,"Ekonomi, İş Dünyası ve Finans > Ticaret","Ekonomi, İş Dünyası ve Finans > Ekonomi",0,1,1,7,10,7.684817670000939
+interpress,19,İnsani İlgi Haberleri > Aktüel,Siyaset > Siyasi,0,1,0,7,10,6.8170430090012815
+interpress,20,Yaşam Tarzı ve Boş Zaman > Yaşam,"Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",0,0,0,4,10,3.5977792489998137
+interpress,21,Bilim ve Teknoloji > Teknoloji,Eğitim > Eğitim,0,0,0,5,10,5.716689578000569
+interpress,22,Yaşam Tarzı ve Boş Zaman > Yaşam,"Ekonomi, İş Dünyası ve Finans > Ticaret",0,1,0,5,10,4.8361390609998125
+interpress,23,İnsani İlgi Haberleri > Aktüel,Spor > Spor,0,1,0,3,10,3.288361158999578
+interpress,24,Spor > Spor,Spor > Spor,1,1,1,1,10,3.9601597050000237
+interpress,25,"Sanat, Kültür, Eğlence ve Medya > Magazin",Siyaset > Siyasi,0,1,0,7,10,6.328882979001264
+interpress,26,"Ekonomi, İş Dünyası ve Finans > Ticaret","Ekonomi, İş Dünyası ve Finans > Ticaret",1,1,1,2,10,5.065546899998935
+interpress,27,Eğitim > Eğitim,İnsani İlgi Haberleri > Aktüel,0,0,0,6,10,4.247004244999971
+interpress,28,Spor > Spor,Spor > Spor,1,1,1,1,10,3.3736627690000205
+interpress,29,Sağlık > Sağlık,Sağlık > Sağlık,1,1,1,2,10,3.1774140960005752
+interpress,30,Bilim ve Teknoloji > Bilişim,Bilim ve Teknoloji > Teknoloji,0,1,1,2,10,4.136923400000342
+interpress,31,Siyaset > Siyasi,"Ekonomi, İş Dünyası ve Finans > Ticaret",0,0,0,7,10,5.7224071359992195
+interpress,32,"Ekonomi, İş Dünyası ve Finans > Ticaret",Siyaset > Siyasi,0,1,0,5,10,6.34661138499996
+interpress,33,"Sanat, Kültür, Eğlence ve Medya > Magazin","Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",0,0,1,2,10,3.4128681330007566
+interpress,34,Sağlık > Sağlık,Sağlık > Sağlık,1,1,1,1,10,6.730280002999734
+interpress,35,"Ekonomi, İş Dünyası ve Finans > Ekonomi","Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",0,0,0,7,10,4.921764199000336
+interpress,36,Yaşam Tarzı ve Boş Zaman > Gıda,Yaşam Tarzı ve Boş Zaman > Gıda,1,1,1,8,10,6.014589482999327
+interpress,37,"Ekonomi, İş Dünyası ve Finans > Ekonomi",Bilim ve Teknoloji > Teknoloji,0,1,0,8,10,7.1026025859987385
+interpress,38,"Sanat, Kültür, Eğlence ve Medya > Magazin",Yaşam Tarzı ve Boş Zaman > Gıda,0,0,0,5,10,4.26943365399984
+interpress,39,"Ekonomi, İş Dünyası ve Finans > Ticaret","Ekonomi, İş Dünyası ve Finans > Ticaret",1,1,1,8,10,5.168831238999701
+interpress,40,Bilim ve Teknoloji > Teknoloji,Bilim ve Teknoloji > Bilişim,0,1,1,8,10,6.1758786790005615
+interpress,41,Bilim ve Teknoloji > Bilişim,"Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",0,1,0,5,10,5.463778252000793
+interpress,42,İnsani İlgi Haberleri > Aktüel,Yaşam Tarzı ve Boş Zaman > Gıda,0,0,0,6,10,5.848913088001154
+interpress,43,Siyaset > Siyasi,Eğitim > Eğitim,0,0,0,1,10,3.9249986139998327
+interpress,44,Yaşam Tarzı ve Boş Zaman > Seyahat,Yaşam Tarzı ve Boş Zaman > Turizm,0,1,1,7,10,5.878890693000358
+interpress,45,Sağlık > Sağlık,Sağlık > Sağlık,1,1,1,6,10,6.785602875000677
+interpress,46,Yaşam Tarzı ve Boş Zaman > Yaşam,Siyaset > Siyasi,0,0,0,1,10,4.647210306999568
+interpress,47,Spor > Spor,Spor > Spor,1,1,1,1,10,3.974550602000363
+interpress,48,Yaşam Tarzı ve Boş Zaman > Gıda,Yaşam Tarzı ve Boş Zaman > Gıda,1,1,1,3,10,5.7173265600004015
+interpress,49,Yaşam Tarzı ve Boş Zaman > Turizm,Yaşam Tarzı ve Boş Zaman > Turizm,1,1,1,8,10,4.699104602999796
+interpress,50,Yaşam Tarzı ve Boş Zaman > Seyahat,Yaşam Tarzı ve Boş Zaman > Seyahat,1,1,1,7,10,9.228113220999603
+interpress,51,"Ekonomi, İş Dünyası ve Finans > Ticaret",Yaşam Tarzı ve Boş Zaman > Yaşam,0,1,0,6,10,5.2766308039999785
+interpress,52,"Ekonomi, İş Dünyası ve Finans > Ticaret","Ekonomi, İş Dünyası ve Finans > Ticaret",1,1,1,5,10,5.334250027000053
+interpress,53,"Ekonomi, İş Dünyası ve Finans > Ekonomi",Eğitim > Eğitim,0,0,0,1,10,4.105622525999479
+interpress,54,Yaşam Tarzı ve Boş Zaman > Yaşam,Spor > Spor,0,0,0,1,10,3.2892750179998984
+interpress,55,"Ekonomi, İş Dünyası ve Finans > Ticaret",İnsani İlgi Haberleri > Aktüel,0,0,0,7,10,4.760273527999743
+interpress,56,"Sanat, Kültür, Eğlence ve Medya > Magazin","Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",0,1,1,2,10,3.4856953560001784
+interpress,57,"Ekonomi, İş Dünyası ve Finans > İletişim","Ekonomi, İş Dünyası ve Finans > İletişim",1,1,1,8,10,8.291973904000315
+interpress,58,Yaşam Tarzı ve Boş Zaman > Yaşam,Sağlık > Sağlık,0,1,0,8,10,6.822873578998951
+interpress,59,Spor > Spor,Spor > Spor,1,1,1,1,10,3.286781724999855
+interpress,60,Yaşam Tarzı ve Boş Zaman > Gıda,"Ekonomi, İş Dünyası ve Finans > Ticaret",0,0,0,8,10,4.95215458200073
+interpress,61,Bilim ve Teknoloji > Bilişim,Eğitim > Eğitim,0,0,0,5,10,4.234068093999667
+interpress,62,"Ekonomi, İş Dünyası ve Finans > Ticaret","Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",0,1,0,5,10,4.337100589000784
+interpress,63,Siyaset > Siyasi,Eğitim > Eğitim,0,1,0,7,10,10.48906662699983
+interpress,64,Sağlık > Sağlık,Sağlık > Sağlık,1,1,1,1,10,3.3204761719994167
+interpress,65,Bilim ve Teknoloji > Teknoloji,Bilim ve Teknoloji > Teknoloji,1,1,1,5,10,4.118247050999344
+interpress,66,Yaşam Tarzı ve Boş Zaman > Yaşam,Yaşam Tarzı ve Boş Zaman > Turizm,0,0,1,5,10,5.055370154999764
+interpress,67,"Ekonomi, İş Dünyası ve Finans > Ticaret",Sağlık > Sağlık,0,0,0,1,10,3.7117835089998152
+interpress,68,"Ekonomi, İş Dünyası ve Finans > İletişim","Ekonomi, İş Dünyası ve Finans > Ekonomi",0,0,1,5,10,5.796404415999859
+interpress,69,Eğitim > Eğitim,Eğitim > Eğitim,1,1,1,5,9,3.4822412309995343
+interpress,70,Siyaset > Siyasi,Bilim ve Teknoloji > Teknoloji,0,0,0,8,10,7.485814415999812
+interpress,71,"Ekonomi, İş Dünyası ve Finans > Ticaret",Sağlık > Sağlık,0,0,0,5,10,4.94723331799878
+interpress,72,Sağlık > Sağlık,Sağlık > Sağlık,1,1,1,1,10,3.3894438100001025
+interpress,73,Spor > Spor,Spor > Spor,1,1,1,1,10,3.4664509609997367
+interpress,74,Spor > Spor,"Ekonomi, İş Dünyası ve Finans > Ekonomi",0,0,0,10,10,7.970066576000136
+interpress,75,Yaşam Tarzı ve Boş Zaman > Gıda,Yaşam Tarzı ve Boş Zaman > Gıda,1,1,1,2,10,3.691282585999488
+interpress,76,İnsani İlgi Haberleri > Aktüel,Siyaset > Siyasi,0,0,0,1,10,4.105542506999427
+interpress,77,İnsani İlgi Haberleri > Aktüel,"Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",0,1,0,7,10,10.465922454000065
+interpress,78,Yaşam Tarzı ve Boş Zaman > Turizm,Yaşam Tarzı ve Boş Zaman > Yaşam,0,0,1,4,10,4.64332523999974
+interpress,79,Bilim ve Teknoloji > Teknoloji,Bilim ve Teknoloji > Bilişim,0,1,1,7,10,6.042731326000194
+interpress,80,Eğitim > Eğitim,Eğitim > Eğitim,1,1,1,1,10,3.3746697039996434
+interpress,81,Eğitim > Eğitim,Eğitim > Eğitim,1,1,1,3,10,3.2096944440004336
+interpress,82,Siyaset > Siyasi,Sağlık > Sağlık,0,0,0,5,10,5.749589480999475
+interpress,83,Bilim ve Teknoloji > Teknoloji,Bilim ve Teknoloji > Teknoloji,1,1,1,5,10,4.647226495000723
+interpress,84,"Sanat, Kültür, Eğlence ve Medya > Magazin","Sanat, Kültür, Eğlence ve Medya > Magazin",1,1,1,5,10,4.143162001000746
+interpress,85,"Ekonomi, İş Dünyası ve Finans > Ticaret",Yaşam Tarzı ve Boş Zaman > Turizm,0,1,0,7,10,5.756096497999806
+interpress,86,Yaşam Tarzı ve Boş Zaman > Gıda,Yaşam Tarzı ve Boş Zaman > Gıda,1,1,1,2,10,4.948013373998947
+interpress,87,Eğitim > Eğitim,Eğitim > Eğitim,1,1,1,6,10,8.538475970999116
+interpress,88,Eğitim > Eğitim,Yaşam Tarzı ve Boş Zaman > Turizm,0,0,0,8,10,6.0581687159992725
+interpress,89,Eğitim > Eğitim,"Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",0,0,0,3,10,3.8374473079998097
+interpress,90,"Sanat, Kültür, Eğlence ve Medya > Magazin",Yaşam Tarzı ve Boş Zaman > Turizm,0,1,0,6,10,6.809910236000633
+interpress,91,Sağlık > Sağlık,Spor > Spor,0,1,0,5,10,5.682566798999687
+interpress,92,Yaşam Tarzı ve Boş Zaman > Turizm,Yaşam Tarzı ve Boş Zaman > Seyahat,0,1,1,7,10,7.985732110000299
+interpress,93,Eğitim > Eğitim,Eğitim > Eğitim,1,1,1,1,10,3.728421570999217
+interpress,94,İnsani İlgi Haberleri > Aktüel,İnsani İlgi Haberleri > Aktüel,1,1,1,9,10,6.46210845700034
+interpress,95,Yaşam Tarzı ve Boş Zaman > Turizm,"Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",0,0,0,5,10,8.395716889000141
+interpress,96,Bilim ve Teknoloji > Teknoloji,Bilim ve Teknoloji > Bilişim,0,1,1,5,10,5.000083577000169
+interpress,97,Yaşam Tarzı ve Boş Zaman > Turizm,Yaşam Tarzı ve Boş Zaman > Turizm,1,1,1,7,10,6.115716405999592
+interpress,98,İnsani İlgi Haberleri > Aktüel,Siyaset > Siyasi,0,0,0,1,10,3.8994837159998497
+interpress,99,Yaşam Tarzı ve Boş Zaman > Gıda,"Ekonomi, İş Dünyası ve Finans > Ticaret",0,1,0,7,10,5.455469998999433
+dergipark_tr,0,"Tarih, Miras ve Arkeoloji > Ortaçağ Tarihi > İslam Tarihi ve Medeniyeti","Tarih, Miras ve Arkeoloji > Osmanlı Kurumları ve Medeniyeti > Osmanlı Sosyoekonomik Tarihi",0,0,1,73,101,110.13857141199833
+dergipark_tr,1,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Biyomedikal ve Klinik Bilimler > Göz Hastalıkları ve Göz Ölçümleri > Göz Hastalıkları,0,0,0,64,99,101.56182047299626
+dergipark_tr,2,Psikoloji > Uygulamalı ve Gelişimsel Psikoloji > Eğitim Psikolojisi,Eğitim > Özel Eğitim ve Engelli Eğitimi > Özel Eğitim ve Engelli Eğitimi (Diğer),0,1,0,101,107,122.54967106000004
+dergipark_tr,3,"Ziraat, Veterinerlik ve Gıda Bilimleri > Veteriner Bilimleri > Veteriner Cerrahi","Ziraat, Veterinerlik ve Gıda Bilimleri > Hayvansal Üretim > Hayvan Üreme ve Islahı",0,0,1,89,112,124.87741031000314
+dergipark_tr,4,"Ticaret, Yönetim, Turizm ve Hizmetler > Strateji, Yönetim ve Örgütsel Davranış > Organizasyon",Sosyal ve Beşeri Bilimler > Sosyoloji > Kent Sosyolojisi ve Toplum Çalışmaları,0,1,0,99,109,122.45734422299938
+dergipark_tr,5,"Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları > İletişim ve Medya Çalışmaları (Diğer)","Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları > Sosyal Medya Uygulamaları ve Analizi",0,0,1,92,108,123.91091856499679
+dergipark_tr,6,Din Araştırmaları > İslam Araştırmaları > Hadis,Din Araştırmaları > İslam Araştırmaları > Hadis,1,1,1,92,109,128.68970521399842
+dergipark_tr,7,Sağlık Bilimleri > Hemşirelik > Yaşlı Bakımı Hemşireliği,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Geriatri ve Gerontoloji,0,0,0,80,105,112.96103167299952
+dergipark_tr,8,Mühendislik,"Ziraat, Veterinerlik ve Gıda Bilimleri > Bitki Koruma > Tarımda Entomoloji",0,0,0,90,98,108.29783001200212
+dergipark_tr,9,Biyomedikal ve Klinik Bilimler > Cerrahi > Genel Cerrahi,Hukuk ve Yasal Çalışmalar > Hukuk > Tıbbi ve Sağlık Hukuku,0,0,0,57,97,98.63746111299224
+dergipark_tr,10,"Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları","Ticaret, Yönetim, Turizm ve Hizmetler > Pazarlama > Tüketici Odaklı Ürün veya Hizmet Geliştirme",0,0,0,109,109,124.87782105899896
+dergipark_tr,11,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Sağlık Bilimleri > Epidemiyoloji > Adli Epidemiyoloji,0,0,1,76,104,109.88683435299936
+dergipark_tr,12,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Ekonomi > Uygulamalı Ekonomi > Sağlık Ekonomisi,0,0,0,91,107,117.00467044300422
+dergipark_tr,13,Din Araştırmaları > İslam Araştırmaları > İslam Araştırmaları (Diğer),Felsefe > Sistematik Felsefe > İslam Felsefesi,0,0,0,79,103,112.41149119200145
+dergipark_tr,14,Mühendislik,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Ortopedi,0,0,0,87,101,115.25786379099736
+dergipark_tr,15,"Ziraat, Veterinerlik ve Gıda Bilimleri > Veteriner Bilimleri > Veteriner Cerrahi",Biyomedikal ve Klinik Bilimler > Göz Hastalıkları ve Göz Ölçümleri > Göz Hastalıkları,0,0,0,92,109,121.80060861599941
+dergipark_tr,16,Hukuk ve Yasal Çalışmalar > Hukuk,Bilgi ve Bilgi İşleme Bilimleri > Siber Güvenlik ve Gizlilik > Adli Bilişim,0,0,0,86,100,107.23727513899667
+dergipark_tr,17,Sosyal ve Beşeri Bilimler > Politika ve Yönetim > Kentleşme Politikaları,Sosyal ve Beşeri Bilimler > Beşeri Coğrafya > Şehir ve Bölge Planlama Eğitimi,0,0,1,87,103,115.62382035200608
+dergipark_tr,18,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Biyomedikal ve Klinik Bilimler > Cerrahi > Gastroenteroloji Cerrahisi,0,0,0,84,107,119.71986640500018
+dergipark_tr,19,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Patoloji,0,0,0,56,98,101.68790073800119
+dergipark_tr,20,Bilgi ve Bilgi İşleme Bilimleri > Yazılım Mühendisliği > Bilgisayar Yazılımı,Mühendislik > Uzay Mühendisliği > Uçak Performansı ve Uçuş Kontrol Sistemleri,0,0,0,98,104,119.42291311900408
+dergipark_tr,21,Sağlık Bilimleri > Hemşirelik > Hemşirelik Esasları,Sağlık Bilimleri > Hemşirelik > Hemşirelik Eğitimi,0,1,1,91,106,118.36497607399724
+dergipark_tr,22,"Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları",Bilgi ve Bilgi İşleme Bilimleri > Siber Güvenlik ve Gizlilik > Sistem ve Ağ Güvenliği,0,0,0,85,99,105.48302746499849
+dergipark_tr,23,Mühendislik,Mühendislik > Çevre Mühendisliği,0,0,1,93,109,120.1073524420035
+dergipark_tr,24,Sosyal ve Beşeri Bilimler > Demografi > Demografi (Diğer),"Ticaret, Yönetim, Turizm ve Hizmetler > Pazarlama > Pazarlama Teknolojisi",0,0,0,99,108,126.89995459499823
+dergipark_tr,25,Biyomedikal ve Klinik Bilimler > Eczacılık ve İlaç Bilimleri > Eczacılık Biyokimyası,Biyomedikal ve Klinik Bilimler > Kardiyovasküler Tıp ve Hematoloji > Hematoloji,0,0,1,77,102,110.04735256399817
+dergipark_tr,26,Psikoloji,Psikoloji > Bilişsel ve Hesaplamalı Psikoloji > Hafıza ve Dikkat,0,1,1,92,100,113.78762095999718
+dergipark_tr,27,Felsefe,Felsefe > Sistematik Felsefe > Mantık,0,1,1,55,99,105.64070831600384
+dergipark_tr,28,Mühendislik > Çevre Mühendisliği > Çevre Kirliliği ve Önlenmesi,Sosyal ve Beşeri Bilimler > Beşeri Coğrafya > Beşeri Coğrafyada Kent,0,0,0,98,107,119.38069343701136
+dergipark_tr,29,"Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları","Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları > Kitle İletişimi",0,1,1,98,107,120.98755318400345
+dergipark_tr,30,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Ortopedi,0,0,0,80,97,105.30681086800269
+dergipark_tr,31,Eğitim > Eğitim Üzerine Çalışmalar,Eğitim > Temel Eğitim > Okul Öncesi Eğitim,0,0,1,80,98,109.44037221299732
+dergipark_tr,32,Mühendislik > İnşaat Mühendisliği > Ulaştırma Mühendisliği,Mühendislik > İnşaat Mühendisliği > İnşaat Geoteknik Mühendisliği,0,1,1,61,100,106.7926168730055
+dergipark_tr,33,Mühendislik,Mühendislik > Enerji Sistemleri Mühendisliği > Rüzgar Enerjisi Sistemleri,0,1,1,96,109,124.26505613399695
+dergipark_tr,34,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Eğitim > Yükseköğretim Çalışmaları > Yükseköğretim Çalışmaları (Diğer),0,0,0,96,110,123.78232279499207
+dergipark_tr,35,Din Araştırmaları > İslam Araştırmaları > Kelam,Din Araştırmaları > İslam Araştırmaları > Kelam,1,1,1,63,108,127.57391804001054
+dergipark_tr,36,"Din Araştırmaları > Din, Toplum ve Kültür Araştırmaları > Hrıstiyanlık Araştırmaları","Tarih, Miras ve Arkeoloji > Ortaçağ Tarihi",0,1,0,62,97,101.41803820300993
+dergipark_tr,37,"Ticaret, Yönetim, Turizm ve Hizmetler > İş Sistemleri > İşletme","Ticaret, Yönetim, Turizm ve Hizmetler > Finans ve Yatırım > Finansal Piyasalar ve Kurumlar",0,0,1,97,106,121.22757831900344
+dergipark_tr,38,Din Araştırmaları,"Din Araştırmaları > Din, Toplum ve Kültür Araştırmaları",0,0,1,101,110,137.99959784099883
+dergipark_tr,39,Eğitim > Eğitim Üzerine Çalışmalar,Eğitim > Temel Eğitim > Sınıf Eğitimi,0,0,1,95,102,115.04035828900123
+dergipark_tr,40,Sağlık Bilimleri > Yardımcı Sağlık ve Rehabilitasyon Bilimi > Rehabilitasyon,Sağlık Bilimleri > Yardımcı Sağlık ve Rehabilitasyon Bilimi > Fiziksel Tıp ve Rehabilitasyon,0,1,1,77,103,108.02893016700182
+dergipark_tr,41,"Ticaret, Yönetim, Turizm ve Hizmetler > Ticari Hizmetler > Ticari Hizmetler (Diğer)","Ticaret, Yönetim, Turizm ve Hizmetler",0,1,1,101,111,129.2399672179945
+dergipark_tr,42,"Ticaret, Yönetim, Turizm ve Hizmetler > Finans ve Yatırım > Finans",Ekonomi > Makro İktisat > Sermaye Piyasaları,0,1,0,89,107,117.37611335000292
+dergipark_tr,43,Sosyal ve Beşeri Bilimler > Beşeri Coğrafya > Türkiye Fiziki Coğrafyası,Yer Bilimleri > Fiziksel Coğrafya ve Çevre Jeolojisi,0,1,0,98,110,125.53359953800464
+dergipark_tr,44,"Dil, İletişim ve Kültür > Edebi Çalışmalar > Edebi Çalışmalar (Diğer)","Dil, İletişim ve Kültür > Dil Çalışmaları > Dil Edinimi",0,1,1,73,105,124.71882708800513
+dergipark_tr,45,"Dil, İletişim ve Kültür > Türk Halk Bilimi > Alevilik Bektaşilik Araştırmaları",Eğitim > Eğitim Programları ve Öğretim > Değerler Eğitimi,0,1,0,100,110,122.98272136699052
+dergipark_tr,46,Mühendislik > Orman Endüstri Mühendisliği,"Ziraat, Veterinerlik ve Gıda Bilimleri > Ormancılık > Orman Yetiştirme",0,1,0,88,111,125.2160886879974
+dergipark_tr,47,"Ticaret, Yönetim, Turizm ve Hizmetler > İş Sistemleri > İşletme",Ekonomi > Ekonometri > Zaman Serileri Analizi,0,0,0,96,104,117.56354321599429
+dergipark_tr,48,Mühendislik,Matematik > Temel Matematik > Kısmi Diferansiyel Denklemler,0,1,0,73,92,100.9551365219977
+dergipark_tr,49,Din Araştırmaları > İslam Araştırmaları > Arap Dili ve Belagatı,Din Araştırmaları > İslam Araştırmaları > İslam Araştırmaları (Diğer),0,0,1,55,97,100.11961224400329
+dergipark_tr,50,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Patoloji,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Patoloji,1,1,1,59,94,98.38265499399495
+dergipark_tr,51,Eğitim > Eğitim Üzerine Çalışmalar,Eğitim > Alan Eğitimleri > Çevre Eğitimi ve Programlarının Geliştirilmesi,0,0,1,113,109,124.03803049999806
+dergipark_tr,52,Eğitim > Fen ve Matematik Alanları Eğitimi > Matematik Eğitimi,Eğitim > Fen ve Matematik Alanları Eğitimi > Matematik Eğitimi,1,1,1,80,99,109.2627159349995
+dergipark_tr,53,Mühendislik,Mühendislik > İnşaat Mühendisliği > Yapı Malzemeleri,0,1,1,65,94,99.57954925499689
+dergipark_tr,54,Mühendislik,Mühendislik > Mühendislik Uygulaması ve Eğitim > Mühendislik Uygulaması,0,1,1,85,99,108.47611877399686
+dergipark_tr,55,Sosyal ve Beşeri Bilimler > Beşeri Coğrafya > Siyasi Coğrafya,Sosyal ve Beşeri Bilimler > Politika ve Yönetim > Turizm Politikası,0,1,1,87,102,113.5075233710104
+dergipark_tr,56,Mühendislik,Mimari ve Tasarım > Kent ve Bölge Planlama > Kentsel Analiz ve Geliştirme,0,0,0,101,108,122.43917993500327
+dergipark_tr,57,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Anesteziyoloji,Biyomedikal ve Klinik Bilimler > Kardiyovasküler Tıp ve Hematoloji > Solunum Hastalıkları,0,1,1,93,111,121.98767164800483
+dergipark_tr,58,Mühendislik,Matematik > Temel Matematik > Cebirsel ve Diferansiyel Geometri,0,0,0,69,87,97.45584501000303
+dergipark_tr,59,"Ziraat, Veterinerlik ve Gıda Bilimleri > Veteriner Bilimleri > Veteriner Cerrahi",Biyomedikal ve Klinik Bilimler > Çocuk Sağlığı ve Hastalıkları > Yenidoğan,0,0,0,92,105,115.57968750300279
+dergipark_tr,60,Din Araştırmaları > İslam Araştırmaları > İslam Hukuku,Din Araştırmaları > İslam Araştırmaları > İslam Hukuku,1,1,1,77,108,122.42791402397961
+dergipark_tr,61,"Ticaret, Yönetim, Turizm ve Hizmetler > İş Sistemleri > İşletme","Ticaret, Yönetim, Turizm ve Hizmetler > İnsan Kaynakları ve Endüstriyel İlişkiler > İnsan Kaynakları ve Endüstriyel İlişkiler (Diğer)",0,1,1,94,107,118.08759690700754
+dergipark_tr,62,Psikoloji,Psikoloji > Klinik ve Sağlık Psikolojisi > Sağlık Psikolojisi,0,1,1,77,101,114.99036161399272
+dergipark_tr,63,Matematik > İstatistik,"Ticaret, Yönetim, Turizm ve Hizmetler > İş Sistemleri > E-Ticaret",0,0,0,88,104,118.42685662999429
+dergipark_tr,64,Eğitim > Eğitim Üzerine Çalışmalar,Eğitim > Fen ve Matematik Alanları Eğitimi > Matematik Eğitimi,0,0,1,74,98,107.90859478100083
+dergipark_tr,65,Mühendislik > Malzeme Mühendisliği > Fonksiyonel Malzemeler,Mühendislik > Nanoteknoloji > Nanomalzemeler,0,0,1,97,109,124.1619676979999
+dergipark_tr,66,Eğitim > Eğitim Üzerine Çalışmalar,Psikoloji,0,0,0,80,97,107.91477250799744
+dergipark_tr,67,Sanat ve Edebiyat,"Dil, İletişim ve Kültür > Edebi Çalışmalar > Karşılaştırmalı ve Ulusötesi Edebiyat",0,1,0,56,93,96.45244325099611
+dergipark_tr,68,Mühendislik,Mühendislik > Malzeme Mühendisliği,0,1,1,81,93,105.63858135999908
+dergipark_tr,69,Ekonomi,Ekonomi > Ekonometri > Panel Veri Analizi,0,0,1,80,101,112.06302416800008
+dergipark_tr,70,Mühendislik,Matematik > Temel Matematik > Operatör Cebirleri ve Fonksiyonel Analiz,0,0,0,74,83,97.23044426101478
+dergipark_tr,71,Mühendislik,Mühendislik > Orman Endüstri Mühendisliği > Lif ve Kağıt Teknolojisi,0,1,1,78,105,113.03003664000062
+dergipark_tr,72,Din Araştırmaları > İslam Araştırmaları > İslam Mezhepleri,"Tarih, Miras ve Arkeoloji > Çağdaş Dünya Tarihi > Çağdaş Balkan Tarihi",0,1,0,83,108,124.17883037600586
+dergipark_tr,73,"Ziraat, Veterinerlik ve Gıda Bilimleri > Veteriner Bilimleri > Veteriner Cerrahi","Ziraat, Veterinerlik ve Gıda Bilimleri > Hayvansal Üretim > Hayvan Yetiştirme",0,0,1,90,112,127.59220406299755
+dergipark_tr,74,Mühendislik > Makine Mühendisliği > Makine Mühendisliğinde Sayısal Yöntemler,Bilgi ve Bilgi İşleme Bilimleri > Makine Öğrenme > Makine Öğrenmesi Algoritmaları,0,0,0,75,112,122.47997464699802
+dergipark_tr,75,Hukuk ve Yasal Çalışmalar > Hukuk > Bilişim ve Teknoloji Hukuku,Hukuk ve Yasal Çalışmalar > Hukuk > Bilişim ve Teknoloji Hukuku,1,1,1,90,99,112.69831598200108
+dergipark_tr,76,"Ticaret, Yönetim, Turizm ve Hizmetler > İş Sistemleri > İşletme",Ekonomi > Makro İktisat > İstihdam,0,0,0,90,102,113.67538015599894
+dergipark_tr,77,Ekonomi,"Ticaret, Yönetim, Turizm ve Hizmetler > Ulaşım, Lojistik ve Tedarik Zincirleri > Lojistik",0,0,0,76,100,108.13067726199006
+dergipark_tr,78,Hukuk ve Yasal Çalışmalar > Hukuk > Turizm Hukuku,"Ticaret, Yönetim, Turizm ve Hizmetler > Gastronomi > Yiyecek ve İçecek",0,0,0,105,112,126.97891046898076
+dergipark_tr,79,Mühendislik,Bilgi ve Bilgi İşleme Bilimleri > Bilgisayar Görüşü ve Çoklu Ortam Hesaplama > Görüntü İşleme,0,0,0,83,102,116.0291059880019
+dergipark_tr,80,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Biyomedikal ve Klinik Bilimler > Cerrahi > Gastroenteroloji Cerrahisi,0,0,0,76,103,114.11858728900006
+dergipark_tr,81,"Ticaret, Yönetim, Turizm ve Hizmetler > Pazarlama > Pazarlama (Diğer)","Ticaret, Yönetim, Turizm ve Hizmetler > Strateji, Yönetim ve Örgütsel Davranış > Sürdürülebilir Operasyon Yönetimi",0,0,1,92,105,117.82751796200318
+dergipark_tr,82,Mühendislik,Mühendislik > Nanoteknoloji > Nanomalzemeler,0,1,1,81,104,118.47283750000315
+dergipark_tr,83,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Sağlık Bilimleri > Hemşirelik > Hemşirelik Eğitimi,0,0,1,87,109,120.97965661501257
+dergipark_tr,84,Sağlık Bilimleri > Egzersiz ve Spor Bilimleri > Spor ve Rekreasyon,Sosyal ve Beşeri Bilimler > Sosyoloji > Spor Sosyolojisi,0,1,0,80,103,117.528512804005
+dergipark_tr,85,Din Araştırmaları,Din Araştırmaları > İslam Araştırmaları > İslam Mezhepleri,0,1,1,83,103,113.05809781999415
+dergipark_tr,86,Ekonomi,"Ticaret, Yönetim, Turizm ve Hizmetler > Muhasebe, Denetim ve Mali Sorumluluk > Muhasebe Teorisi ve Standartları",0,1,0,77,95,107.12363588101289
+dergipark_tr,87,Bilgi ve Bilgi İşleme Bilimleri > Bilgi Sistemleri > Karar Desteği ve Grup Destek Sistemleri,Bilgi ve Bilgi İşleme Bilimleri > Bilgisayar Görüşü ve Çoklu Ortam Hesaplama > Örüntü Tanıma,0,0,1,87,103,113.31050570400475
+dergipark_tr,88,Mühendislik,"Ziraat, Veterinerlik ve Gıda Bilimleri > Gıda Bilimleri > Gıda Mikrobiyolojisi",0,0,0,90,106,117.31019017300241
+dergipark_tr,89,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Klinik Tıp Bilimleri (Diğer),Biyomedikal ve Klinik Bilimler > Onkoloji ve Karsinogenez > Kanser Tedavisi (Kemoterapi ve Radyoterapi hariç),0,0,1,93,103,116.90511261299616
+dergipark_tr,90,Psikoloji > Uygulamalı ve Gelişimsel Psikoloji > Spor ve Egzersiz Psikolojisi,Sağlık Bilimleri > Egzersiz ve Spor Bilimleri > Egzersiz ve Spor Psikolojisi,0,1,0,84,101,110.75620724099826
+dergipark_tr,91,Mühendislik,Mühendislik > Otomotiv Mühendisliği > Hibrit ve Elektrikli Araçlar ve Güç Aktarma Organları,0,0,1,86,100,115.16546264000499
+dergipark_tr,92,"Tarih, Miras ve Arkeoloji > Osmanlı Kurumları ve Medeniyeti > Osmanlı Kurumları ve Medeniyeti (Diğer)","Tarih, Miras ve Arkeoloji > Osmanlı Kurumları ve Medeniyeti > Osmanlı Merkez Teşkilatı",0,1,1,71,98,107.81967028900544
+dergipark_tr,93,Sosyal ve Beşeri Bilimler > Politika ve Yönetim > Politika ve Yönetim (Diğer),"Ticaret, Yönetim, Turizm ve Hizmetler > Strateji, Yönetim ve Örgütsel Davranış > Afet ve Acil Durum Yönetimi",0,0,0,87,104,114.35501239099904
+dergipark_tr,94,Din Araştırmaları,Din Araştırmaları > İslam Araştırmaları > Tasavvuf,0,0,1,80,110,133.98533284400582
+dergipark_tr,95,"Ticaret, Yönetim, Turizm ve Hizmetler > İnsan Kaynakları ve Endüstriyel İlişkiler > Halkla İlişkiler",Eğitim > Yükseköğretim Çalışmaları > Yükseköğretim Çalışmaları (Diğer),0,0,0,90,99,111.92589216599663
+dergipark_tr,96,Ekonomi > Ekonometri > Panel Veri Analizi,Mühendislik > Enerji Sistemleri Mühendisliği > Yenilenebilir Enerji Sistemleri,0,1,0,104,112,127.88618228700398
+dergipark_tr,97,"Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları > İletişim ve Medya Çalışmaları (Diğer)","Tarih, Miras ve Arkeoloji > Kültürel Miras, Arşiv ve Müze Çalışmaları > Dijital Miras",0,0,0,91,106,119.2014328740097
+dergipark_tr,98,Eğitim > Alan Eğitimleri,Eğitim > Eğitim Programları ve Öğretim > Öğretim Teknolojileri,0,0,1,80,92,104.75903435100372
+dergipark_tr,99,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Eğitim > Özel Eğitim ve Engelli Eğitimi > Otizm ve Spekrum Bozukluğu Eğitimi,0,0,0,88,104,117.80664024898942
+dergipark_en,0,"History, Heritage and Archaeology > Medieval History > Political and Civilization History of Islam","History, Heritage and Archaeology > Ottoman Institutions and Civilization > History of Ottoman Socio-Economy",0,0,1,41,55,61.77156399700107
+dergipark_en,1,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Ophthalmology and Optometry > Ophthalmology,0,0,0,28,51,52.10887000300136
+dergipark_en,2,Psychology > Applied and Developmental Psychology > Educational Psychology,Education > Special Education and Disabled Education,0,1,0,43,55,62.439938685001835
+dergipark_en,3,"Agricultural, Veterinary and Food Sciences > Veterinary Sciences > Veterinary Surgery","Agricultural, Veterinary and Food Sciences > Zootechny > Animal Reproduction and Breeding",0,0,1,37,58,64.61862085999928
+dergipark_en,4,"Commerce, Management, Tourism and Services > Strategy, Management and Organisational Behaviour > Organizasyon",Built Environment and Design > Urban and Regional Planning > Urban History,0,0,0,51,56,66.48572479300492
+dergipark_en,5,"Language, Communication and Culture > Communication and Media Studies > Communication and Media Studies (Other)","Language, Communication and Culture > Communication and Media Studies > Social Media Applications and Analysis",0,1,1,55,60,69.77820680499099
+dergipark_en,6,Religious Studies > Islamic Studies > Hadith,Religious Studies > Islamic Studies > Hadith,1,1,1,21,54,59.54404278700349
+dergipark_en,7,Health Sciences > Nursing > Aged Care Nursing,Biomedical and Clinical Sciences > Clinical Sciences > Geriatrics and Gerontology,0,0,0,40,53,58.22438912800135
+dergipark_en,8,Engineering,"Agricultural, Veterinary and Food Sciences > Plant Protection > Entomology in Agriculture",0,0,0,38,55,59.16737146200103
+dergipark_en,9,Biomedical and Clinical Sciences > Surgery > General Surgery,Biomedical and Clinical Sciences > Surgery > Surgery (Other),0,1,1,35,49,52.34210735099259
+dergipark_en,10,"Language, Communication and Culture > Communication and Media Studies","Commerce, Management, Tourism and Services > Gastronomy",0,0,0,45,54,63.217308493005476
+dergipark_en,11,Health Sciences > Health Services and Systems > Health Care Administration,Health Sciences > Epidemiology,0,0,1,51,57,64.94006341399472
+dergipark_en,12,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Cardiovascular Medicine and Haematology > Haematology,0,0,0,49,57,62.10223749800207
+dergipark_en,13,Religious Studies > Islamic Studies > Islamic Studies (Other),Religious Studies > Islamic Studies,0,1,1,34,52,58.466035483996166
+dergipark_en,14,Engineering,Biomedical and Clinical Sciences > Clinical Sciences > Orthopaedics,0,0,0,25,53,52.84671907099619
+dergipark_en,15,"Agricultural, Veterinary and Food Sciences > Veterinary Sciences > Veterinary Surgery",Biomedical and Clinical Sciences > Ophthalmology and Optometry > Ophthalmology,0,0,0,43,56,61.13228199799596
+dergipark_en,16,Law and Legal Studies > Law in Context,Information and Computing Sciences > Cybersecurity and Privacy > Computer Forensics,0,1,0,35,53,56.41020701900379
+dergipark_en,17,Social and Humanities Sciences > Policy and Administration > Urbanization Policies,Built Environment and Design > Urban and Regional Planning > Urban Analysis and Development,0,0,0,48,55,64.51823254900228
+dergipark_en,18,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Clinical Sciences > Gastroenterology and Hepatology,0,0,0,31,50,53.45744149900929
+dergipark_en,19,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Reproductive Medicine > Obstetrics and Gynaecology,0,0,0,25,53,54.0253424029961
+dergipark_en,20,Information and Computing Sciences > Software Engineering > Computer Software,Engineering > Civil Engineering > Fire Safety Engineering,0,0,0,48,57,65.94155570100338
+dergipark_en,21,Health Sciences > Nursing > Fundamentals of Nursing,Health Sciences > Nursing > Nurse Education,0,1,1,42,54,59.13816896699245
+dergipark_en,22,"Language, Communication and Culture > Communication and Media Studies",Information and Computing Sciences > Cybersecurity and Privacy,0,0,0,27,49,49.08642844800488
+dergipark_en,23,Engineering,Engineering > Environmental Engineering > Environmental Engineering (Other),0,0,1,55,55,65.25089579800624
+dergipark_en,24,Social and Humanities Sciences > Demography > Demography (Other),"Commerce, Management, Tourism and Services > Marketing > Marketing Technology",0,0,0,44,56,62.98938581399125
+dergipark_en,25,Biomedical and Clinical Sciences > Pharmacology and Pharmaceutical Sciences > Pharmaceutical Biochemistry,Biomedical and Clinical Sciences > Cardiovascular Medicine and Haematology > Haematology,0,0,1,32,50,53.46504561099573
+dergipark_en,26,Psychology,Psychology > Cognitive and Computational Psychology > Memory and Attention,0,0,1,31,54,57.338827092995416
+dergipark_en,27,Philosophy,Philosophy > Systematic Philosophy > Logic,0,1,1,26,48,52.317052345000775
+dergipark_en,28,Engineering > Environmental Engineering > Environmental Pollution and Prevention,Education > Studies on Education > Education Policy,0,0,0,52,55,64.22729899000478
+dergipark_en,29,"Language, Communication and Culture > Communication and Media Studies","Language, Communication and Culture > Communication and Media Studies > Mass Media",0,1,1,57,58,68.91656159499507
+dergipark_en,30,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Clinical Sciences > Clinimetrics,0,0,0,26,54,53.37508465399878
+dergipark_en,31,Education > Studies on Education,Education > Other Fields of Education > Child Development Education,0,0,1,33,52,57.402576398004385
+dergipark_en,32,Engineering > Civil Engineering > Transportation Engineering,Engineering > Civil Engineering > Structural Engineering,0,1,1,36,49,56.144438503002675
+dergipark_en,33,Engineering,Engineering > Energy Systems Engineering > Wind Energy Systems,0,0,1,45,53,61.74028454299514
+dergipark_en,34,Health Sciences > Health Services and Systems > Health Care Administration,Information and Computing Sciences > Library and Information Studies > Organisation of Information and Knowledge Resources,0,0,0,43,53,61.021952342003715
+dergipark_en,35,Religious Studies > Islamic Studies > Kalam,Religious Studies > Islamic Studies > Kalam,1,1,1,34,53,62.89593206000245
+dergipark_en,36,"Religious Studies > Religion, Society and Culture Studies > Christian Studies","Religious Studies > Religion, Society and Culture Studies > Christian Studies",1,1,1,26,54,53.932923751008275
+dergipark_en,37,"Commerce, Management, Tourism and Services > Business Systems in Context > Business Administration","Commerce, Management, Tourism and Services > Finance and Investment > Financial Markets and Institutions",0,0,1,53,59,69.32433862000289
+dergipark_en,38,Religious Studies,"Religious Studies > Religion, Society and Culture Studies > Religious Studies (Other)",0,0,1,36,54,65.08414085499317
+dergipark_en,39,Education > Studies on Education,Education,0,1,1,41,52,57.35432768800092
+dergipark_en,40,Health Sciences > Allied Health and Rehabilitation Science > Rehabilitation,Biomedical and Clinical Sciences > Clinical Sciences > ​Internal Diseases,0,0,0,44,54,58.04406159000064
+dergipark_en,41,"Commerce, Management, Tourism and Services > Commercial Services > Commercial Services (Other)","Commerce, Management, Tourism and Services > Tourism > Tourism (Other)",0,0,1,39,56,64.43870918199536
+dergipark_en,42,"Commerce, Management, Tourism and Services > Finance and Investment > Finance",Economics > Econometrics > Econometrics (Other),0,1,0,43,57,62.54164073199536
+dergipark_en,43,Social and Humanities Sciences > Human Geography > Türkiye Physical Geography,Earth Sciences > Physical Geography and Environmental Geology > Geomorphology and Earth Surface Processes,0,1,0,43,55,63.53681581800265
+dergipark_en,44,"Language, Communication and Culture > Literary Studies > Literary Studies (Other)","Language, Communication and Culture > Linguistics > Cognitive Linguistics",0,0,1,32,54,62.535942444998
+dergipark_en,45,"Language, Communication and Culture > Turkish Folklore > Alawism Bektashism Studies",Education > Curriculum and Instration > Values ​​education,0,1,0,52,57,65.88793305399304
+dergipark_en,46,Engineering > Forest Industry Engineering,Biological Sciences > Botany > Plant Physiology,0,0,0,45,56,63.20527638899148
+dergipark_en,47,"Commerce, Management, Tourism and Services > Business Systems in Context > Business Administration",Economics > Econometrics > Time-Series Analysis,0,0,0,38,52,57.772266909012615
+dergipark_en,48,Engineering,Mathematical Sciences > Applied Mathematics > Mathematical Methods and Special Functions,0,0,0,31,49,54.49406916600856
+dergipark_en,49,Religious Studies > Islamic Studies > Arabic Language and Rhetoric,Religious Studies > Islamic Studies > Tafsir,0,1,1,32,54,56.48085804099901
+dergipark_en,50,Biomedical and Clinical Sciences > Clinical Sciences > Pathology,Biomedical and Clinical Sciences > Reproductive Medicine > Obstetrics and Gynaecology,0,1,1,22,52,51.03097443099796
+dergipark_en,51,Education > Studies on Education,Education > Other Fields of Education > Development of Environmental Education and Programs,0,0,1,56,54,65.703257459003
+dergipark_en,52,Education > Science and Mathematics Education > Mathematics Education,Education > Science and Mathematics Education > Mathematics Education,1,1,1,31,51,52.38845641100488
+dergipark_en,53,Engineering,Engineering > Civil Engineering > Structural Engineering,0,0,1,25,49,54.47872455000106
+dergipark_en,54,Engineering,Engineering > Mechanical Engineering > Mechanical Engineering (Other),0,0,1,33,49,51.601234642001145
+dergipark_en,55,Social and Humanities Sciences > Human Geography > Political Geography,"Commerce, Management, Tourism and Services > Tourism > Impacts of Tourism",0,1,0,39,55,61.983747343005234
+dergipark_en,56,Engineering,Education > Vocational Education and Instraction,0,0,0,45,53,64.70498586400208
+dergipark_en,57,Biomedical and Clinical Sciences > Clinical Sciences > Anaesthesiology,Biomedical and Clinical Sciences > Cardiovascular Medicine and Haematology > Respiratory Diseases,0,1,1,45,55,60.48141460799161
+dergipark_en,58,Engineering,Mathematical Sciences > Pure Mathematics > Pure Mathematics (Other),0,0,0,15,47,49.62439758400615
+dergipark_en,59,"Agricultural, Veterinary and Food Sciences > Veterinary Sciences > Veterinary Surgery","Agricultural, Veterinary and Food Sciences > Zootechny > Animal Protection",0,0,1,51,56,64.74696737699742
+dergipark_en,60,Religious Studies > Islamic Studies > Islamic Law,Religious Studies > Islamic Studies > Islamic Law,1,1,1,23,54,62.49287951600127
+dergipark_en,61,"Commerce, Management, Tourism and Services > Business Systems in Context > Business Administration",Information and Computing Sciences > Information Systems > Information Systems Organisation and Management,0,0,0,41,55,61.39743336498759
+dergipark_en,62,Psychology,Psychology > Clinical and Health Psychology > Clinical and Health Psychology (Other),0,1,1,39,52,57.59636534200217
+dergipark_en,63,Mathematical Sciences > Statistics,"Commerce, Management, Tourism and Services > Business Systems in Context > E-Trade",0,0,0,43,57,63.1049973369918
+dergipark_en,64,Education > Studies on Education,Education > Science and Mathematics Education > Mathematics Education,0,0,1,31,53,55.75642719199641
+dergipark_en,65,Engineering > Materials Engineering > Functional Materials,Chemical Sciences > Physical Chemistry > Electrochemistry,0,0,0,32,52,57.98519442299221
+dergipark_en,66,Education > Studies on Education,Education > Studies on Education > Specialist Studies in Education (Other),0,1,1,38,52,58.47692349600038
+dergipark_en,67,Creative Arts and Writing,"Language, Communication and Culture > Literary Studies > Literary Studies (Other)",0,0,0,20,50,51.64568486799726
+dergipark_en,68,Engineering,Engineering > Manufacturing and Industrial Engineering > Manufacturing Processes and Technologies (Excl. Textiles),0,0,1,45,53,61.68394996099778
+dergipark_en,69,Economics,Economics > Econometrics > Panel Data Analysis,0,0,1,40,56,62.87220166599218
+dergipark_en,70,Engineering,Mathematical Sciences > Pure Mathematics > Operator Algebras and Functional Analysis,0,0,0,12,48,47.23977269700117
+dergipark_en,71,Engineering,Engineering > Forest Industry Engineering > Fiber and Paper Technology,0,0,1,34,52,58.4569311689811
+dergipark_en,72,Religious Studies > Islamic Studies > Islamic Sects,"Language, Communication and Culture > Turkish Folklore > Alawism Bektashism Studies",0,1,0,43,55,65.42076799897768
+dergipark_en,73,"Agricultural, Veterinary and Food Sciences > Veterinary Sciences > Veterinary Surgery","Agricultural, Veterinary and Food Sciences > Veterinary Sciences > Veterinary Parasitology",0,0,1,47,58,64.72557221800889
+dergipark_en,74,Engineering > Mechanical Engineering > Numerical Methods in Mechanical Engineering,Information and Computing Sciences > Machine Learning,0,0,0,39,54,59.92894685598367
+dergipark_en,75,Law and Legal Studies > Law in Context > Information and Technology Law,Law and Legal Studies > Law in Context > Information and Technology Law,1,1,1,40,53,60.77237350300493
+dergipark_en,76,"Commerce, Management, Tourism and Services > Business Systems in Context > Business Administration",Economics > Macroeconomics > Employment,0,0,0,29,51,54.33020782800304
+dergipark_en,77,Economics,"Commerce, Management, Tourism and Services > Transportation, Logistics and Supply Chains > Logistics",0,0,0,45,57,64.39106375099436
+dergipark_en,78,Law and Legal Studies > Law in Context > Tourism Law,"Commerce, Management, Tourism and Services > Commercial Services > Food and Hospitality Services",0,0,0,36,53,59.23373381000056
+dergipark_en,79,Engineering,Information and Computing Sciences > Computer Vision and Multimedia Computation > Image Processing,0,0,0,35,54,58.48540548900564
+dergipark_en,80,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Cardiovascular Medicine and Haematology > Cardiovascular Medicine and Haematology (Other),0,0,0,24,50,52.35190347401658
+dergipark_en,81,"Commerce, Management, Tourism and Services > Marketing > Marketing (Other)",Information and Computing Sciences > Information Systems > Information Systems For Sustainable Development and The Public Good,0,0,0,50,56,64.73987334797857
+dergipark_en,82,Engineering,Built Environment and Design > Architecture > Materials and Technology in Architecture,0,1,0,43,53,65.00579377999384
+dergipark_en,83,Health Sciences > Health Services and Systems > Health Care Administration,Health Sciences > Nursing > Nurse Education,0,0,1,42,54,60.4469873020098
+dergipark_en,84,Health Sciences > Sports Science and Exercise > Sports and Recreation,Social and Humanities Sciences > Sociology > Sociology of Sports,0,1,0,37,55,61.521648357011145
+dergipark_en,85,Religious Studies,Religious Studies > Islamic Studies > Islamic Sects,0,1,1,23,54,56.312261587994726
+dergipark_en,86,Economics,"Commerce, Management, Tourism and Services > Accounting, Auditing and Accountability > Accounting Theory and Standards",0,1,0,45,54,61.16716096201708
+dergipark_en,87,Information and Computing Sciences > Information Systems > Decision Support and Group Support Systems,Information and Computing Sciences > Computer Vision and Multimedia Computation > Computer Vision,0,0,1,38,56,60.27528428698861
+dergipark_en,88,Engineering,Biological Sciences > Microbiology,0,0,0,50,55,60.5799828519921
+dergipark_en,89,Biomedical and Clinical Sciences > Clinical Sciences > Clinical Sciences (Other),Biomedical and Clinical Sciences > Oncology and Carcinogenesis > Solid Tumours,0,0,1,34,54,56.224537672016595
+dergipark_en,90,Psychology > Applied and Developmental Psychology > Sport and Exercise Psychology,Education > Other Fields of Education > Development of Physical Education and Education Programs,0,1,0,48,56,62.23774791700271
+dergipark_en,91,Engineering,Information and Computing Sciences > Information Systems > Information Systems For Sustainable Development and The Public Good,0,0,0,42,56,62.32576276599502
+dergipark_en,92,"History, Heritage and Archaeology > Ottoman Institutions and Civilization > Ottoman Institutions and Civilization (Other)","History, Heritage and Archaeology > Ottoman Institutions and Civilization > Ottoman Central Organization",0,1,1,37,54,59.75954022499718
+dergipark_en,93,Social and Humanities Sciences > Policy and Administration > Policy and Administration (Other),Education > Studies on Education > Inclusive Education,0,0,0,57,59,67.94384241101943
+dergipark_en,94,Religious Studies,Religious Studies > Islamic Studies > Sufism,0,0,1,38,55,63.73870023600466
+dergipark_en,95,"Commerce, Management, Tourism and Services > Human Resources and Industrial Relations > Public Relations",Education > Higher Education Studies > Higher Education Studies (Other),0,0,0,42,54,60.359219252986804
+dergipark_en,96,Economics > Econometrics > Panel Data Analysis,Economics > Econometrics > Panel Data Analysis,1,1,1,51,55,65.45711871900858
+dergipark_en,97,"Language, Communication and Culture > Communication and Media Studies > Communication and Media Studies (Other)","History, Heritage and Archaeology > Heritage, Archive and Museum Studies > Digital Heritage",0,0,0,41,57,62.103381945002184
+dergipark_en,98,Education > Other Fields of Education,Education > Studies on Education > Educational Technology and Computing,0,0,1,35,54,57.39269488500577
+dergipark_en,99,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Nutrition and Dietetics > Eating Behaviours,0,0,0,46,57,63.22486700501031

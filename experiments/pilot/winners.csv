@@ -1,0 +1,15 @@
+family,dataset,key,micro,seconds,exact
+static,wos,110,0.755,383.66622988899917,65
+progressive,wos,Progressive dfs_single bfs_single flatten_single path_single parent_single,0.75,231.38878331699982,65
+static,dbpedia,216,0.9166666666666666,346.9043669720004,86
+progressive,dbpedia,Progressive dfs_single flatten_single parent_single path_single bfs_single,0.9,224.75896764600247,86
+static,amazon,198,0.6076388888888888,821.0779925269892,40
+progressive,amazon,Progressive path_single parent_single bfs_single dfs_single flatten_single,0.5914529914529915,1004.9329813769975,40
+static,interpress,228,0.495,318.5676103220003,42
+progressive,interpress,Progressive flatten_single bfs_single parent_single path_single dfs_single,0.475,152.50747517700574,40
+static,dergipark_tr,196,0.29277566539923955,2976.6090643330276,8
+progressive,dergipark_tr,Progressive bfs_single parent_single path_single dfs_single flatten_single,0.2656546489563567,6346.580849759057,6
+static,dergipark_en,78,0.3176470588235294,3271.457610714984,10
+progressive,dergipark_en,Progressive dfs_single flatten_single path_single bfs_single parent_single,0.2813688212927757,3911.064331649988,8
+static,mean,214,0.5447151499613395,12635.20937153303,247
+progressive,mean,Progressive flatten_single parent_single bfs_single path_single dfs_single,0.5378365148099493,12677.495650244056,242

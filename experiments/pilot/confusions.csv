@@ -1,0 +1,339 @@
+dataset,gold,prediction,n
+wos,mechanical engineering > thermodynamics,mechanical engineering > materials engineering,2
+wos,biochemistry > polymerase chain reaction,medical science > cancer,1
+wos,computer science > computer programming,electrical engineering > electrical network,1
+wos,biochemistry > molecular biology,computer science > bioinformatics,1
+wos,electrical engineering > pid controller,electrical engineering > control engineering,1
+wos,electrical engineering > pid controller,electrical engineering > electrical circuits,1
+wos,medical science > headache,medical science > lymphoma,1
+wos,computer science > computer programming,medical science > cancer,1
+wos,computer science > algorithm design,electrical engineering > control engineering,1
+wos,computer science > parallel computing,computer science > distributed computing,1
+wos,medical science > atrial fibrillation,medical science > heart disease,1
+wos,biochemistry > cell biology,medical science > cancer,1
+wos,electrical engineering > pid controller,civil engineering > stealth technology,1
+wos,medical science > crohn's disease,medical science > digestive health,1
+wos,biochemistry > molecular biology,biochemistry > enzymology,1
+wos,psychology > schizophrenia,medical science > dementia,1
+wos,civil engineering > geotextile,civil engineering > suspension bridge,1
+wos,psychology > prejudice,medical science > sports injuries,1
+wos,electrical engineering > signal-flow graph,electrical engineering > electrical circuits,1
+wos,medical science > bipolar disorder,psychology > prenatal development,1
+wos,medical science > autism,medical science > mental health,1
+wos,biochemistry > molecular biology,electrical engineering > microcontroller,1
+wos,medical science > weight loss,mechanical engineering > manufacturing engineering,1
+wos,electrical engineering > microcontroller,electrical engineering > control engineering,1
+wos,mechanical engineering > thermodynamics,biochemistry > cell biology,1
+wos,civil engineering > smart material,biochemistry > genetics,1
+wos,medical science > menopause,medical science > cancer,1
+wos,medical science > emergency contraception,medical science > birth control,1
+wos,computer science > bioinformatics,biochemistry > genetics,1
+wos,psychology > depression,medical science > anxiety,1
+wos,biochemistry > northern blotting,biochemistry > southern blotting,1
+wos,biochemistry > southern blotting,biochemistry > genetics,1
+wos,electrical engineering > operational amplifier,electrical engineering > analog signal processing,1
+wos,mechanical engineering > machine design,computer science > parallel computing,1
+dbpedia,work > musical work > album,work > musical work > artist discography,1
+dbpedia,agent > politician > president,agent > person > office holder,1
+dbpedia,agent > organisation > political party,event > societal event > election,1
+dbpedia,agent > artist > comics creator,work > comic > manga,1
+dbpedia,agent > politician > congressman,agent > person > judge,1
+dbpedia,work > musical work > artist discography,agent > group > band,1
+dbpedia,event > societal event > convention,event > societal event > military conflict,1
+dbpedia,agent > politician > governor,agent > organisation > legislature,1
+dbpedia,agent > winter sport player > ice hockey player,place > building > shopping mall,1
+dbpedia,event > sports event > football match,agent > person > engineer,1
+dbpedia,place > route of transportation > road,place > building > historic building,1
+dbpedia,agent > educational institution > university,agent > organisation > public transit system,1
+dbpedia,place > stream > canal,place > stream > river,1
+dbpedia,agent > company > record label,place > celestial body > planet,1
+amazon,0-toys games > 1-stuffed animals plush > 2-animals figures,0-toys games > 1-stuffed animals plush > 2-teddy bears,2
+amazon,0-health personal care > 1-nutrition wellness > 2-nutrition bars drinks,0-health personal care > 1-nutrition wellness > 2-sports supplements,2
+amazon,0-beauty > 1-bath body > 2-cleansers,0-baby products > 1-bathing skin care > 2-soaps cleansers,2
+amazon,0-health personal care > 1-medical supplies equipment > 2-health monitors,0-health personal care > 1-health care > 2-thermometers,2
+amazon,0-health personal care > 1-personal care > 2-shaving hair removal,0-beauty > 1-hair care > 2-styling tools,2
+amazon,0-beauty > 1-hair care > 2-conditioners,0-beauty > 1-hair care > 2-styling products,1
+amazon,0-health personal care > 1-personal care > 2-shaving hair removal,0-baby products > 1-bathing skin care > 2-skin care,1
+amazon,0-health personal care > 1-household supplies > 2-household cleaning,0-health personal care > 1-nutrition wellness > 2-sports supplements,1
+amazon,0-pet supplies > 1-dogs > 2-grooming,0-health personal care > 1-nutrition wellness > 2-nutrition bars drinks,1
+amazon,0-grocery gourmet food > 1-breads bakery > 2-fresh baked cookies,0-grocery gourmet food > 1-candy chocolate > 2-bars,1
+amazon,0-toys games > 1-baby toddler toys > 2-shape sorters,0-baby products > 1-gear > 2-activity centers entertainers,1
+amazon,0-pet supplies > 1-cats > 2-litter housebreaking,(empty),1
+amazon,0-health personal care > 1-nutrition wellness > 2-weight loss products,0-health personal care > 1-nutrition wellness > 2-sports supplements,1
+amazon,0-toys games > 1-building toys > 2-building sets,0-toys games > 1-puzzles > 2-jigsaw puzzles,1
+amazon,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0-health personal care > 1-health care > 2-stress reduction,1
+amazon,0-beauty > 1-skin care > 2-hands nails,0-health personal care > 1-health care > 2-therapeutic skin care,1
+amazon,0-beauty > 1-fragrance > 2-women s,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,1
+amazon,0-grocery gourmet food > 1-beverages > 2-hot cocoa,0-grocery gourmet food > 1-candy chocolate > 2-mints,1
+amazon,0-grocery gourmet food > 1-beverages > 2-juices,(empty),1
+amazon,0-toys games > 1-games > 2-card games,0-beauty > 1-skin care > 2-face,1
+amazon,0-beauty > 1-hair care > 2-hair scalp treatments,0-beauty > 1-hair care > 2-shampoos,1
+amazon,0-pet supplies > 1-dogs > 2-houses,0-pet supplies > 1-dogs > 2-carriers travel products,1
+amazon,0-health personal care > 1-sexual wellness > 2-safer sex,(empty),1
+amazon,0-beauty > 1-fragrance > 2-men s,0-grocery gourmet food > 1-snack food > 2-salsas,1
+amazon,0-pet supplies > 1-birds > 2-cages accessories,0-pet supplies > 1-small animals > 2-houses habitats,1
+amazon,0-health personal care > 1-household supplies > 2-household cleaning,0-health personal care > 1-household supplies > 2-laundry,1
+amazon,0-health personal care > 1-baby child care > 2-health care,0-toys games > 1-baby toddler toys > 2-music sound,1
+amazon,0-grocery gourmet food > 1-pantry staples > 2-cooking baking supplies,0-grocery gourmet food > 1-herbs > 2-spices seasonings,1
+amazon,0-pet supplies > 1-cats > 2-beds furniture,0-pet supplies > 1-cats > 2-toys,1
+amazon,0-grocery gourmet food > 1-candy chocolate > 2-chocolate bars,0-grocery gourmet food > 1-candy chocolate > 2-bars,1
+amazon,0-beauty > 1-skin care > 2-face,(empty),1
+amazon,0-toys games > 1-grown up toys > 2-hobbies,0-toys games > 1-hobbies > 2-trains accessories,1
+amazon,0-beauty > 1-hair care > 2-styling products,0-baby products > 1-safety > 2-sleep positioners,1
+amazon,0-health personal care > 1-medical supplies equipment > 2-health monitors,0-health personal care > 1-sexual wellness > 2-safer sex,1
+amazon,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,0-health personal care > 1-health care > 2-allergy,1
+amazon,0-grocery gourmet food > 1-candy chocolate > 2-fruits,0-grocery gourmet food > 1-candy chocolate > 2-chocolate covered nuts,1
+amazon,0-health personal care > 1-medical supplies equipment > 2-health monitors,0-health personal care > 1-health care > 2-therapeutic skin care,1
+amazon,0-baby products > 1-bathing skin care > 2-grooming healthcare kits,0-grocery gourmet food > 1-baby food > 2-baby formula,1
+amazon,0-pet supplies > 1-fish aquatic pets > 2-pumps filters,0-health personal care > 1-household supplies > 2-laundry,1
+amazon,0-beauty > 1-skin care > 2-face,0-health personal care > 1-health care > 2-therapeutic skin care,1
+amazon,0-health personal care > 1-sexual wellness > 2-adult toys games,0-health personal care > 1-sexual wellness > 2-safer sex,1
+amazon,0-health personal care > 1-personal care > 2-body art,0-health personal care > 1-health care > 2-therapeutic skin care,1
+amazon,0-grocery gourmet food > 1-candy chocolate > 2-hard candies,0-grocery gourmet food > 1-candy chocolate > 2-bars,1
+amazon,0-beauty > 1-makeup > 2-nails,0-grocery gourmet food > 1-gourmet gifts > 2-dessert gifts,1
+amazon,0-beauty > 1-makeup > 2-eyes,0-beauty > 1-skin care > 2-face,1
+amazon,0-health personal care > 1-household supplies > 2-household batteries,(empty),1
+amazon,0-health personal care > 1-health care > 2-pill cases splitters,0-health personal care > 1-nutrition wellness > 2-vitamins supplements,1
+amazon,0-health personal care > 1-personal care > 2-shaving hair removal,0-health personal care > 1-health care > 2-therapeutic skin care,1
+amazon,0-toys games > 1-games > 2-floor games,0-toys games > 1-puzzles > 2-puzzle play mats,1
+amazon,0-grocery gourmet food > 1-pantry staples > 2-canned jarred food,0-grocery gourmet food > 1-pantry staples > 2-packaged meals side dishes,1
+amazon,0-toys games > 1-novelty gag toys > 2-gag toys practical jokes,0-toys games > 1-dress up pretend play > 2-hair nails,1
+amazon,0-baby products > 1-diapering > 2-disposable diapers,0-health personal care > 1-health care > 2-massage relaxation,1
+amazon,0-health personal care > 1-personal care > 2-shaving hair removal,0-health personal care > 1-personal care > 2-ear care,1
+amazon,0-toys games > 1-games > 2-board games,0-toys games > 1-games > 2-dice gaming dice,1
+amazon,0-health personal care > 1-nutrition wellness > 2-nutrition bars drinks,0-grocery gourmet food > 1-candy chocolate > 2-bars,1
+amazon,0-health personal care > 1-health care > 2-massage relaxation,0-beauty > 1-skin care > 2-face,1
+interpress,Bilim ve Teknoloji > Bilişim,Bilim ve Teknoloji > Teknoloji,4
+interpress,"Ekonomi, İş Dünyası ve Finans > Ticaret",Sağlık > Sağlık,3
+interpress,Siyaset > Siyasi,Eğitim > Eğitim,3
+interpress,İnsani İlgi Haberleri > Aktüel,Siyaset > Siyasi,3
+interpress,Bilim ve Teknoloji > Teknoloji,Bilim ve Teknoloji > Bilişim,3
+interpress,"Ekonomi, İş Dünyası ve Finans > Ekonomi",Spor > Spor,2
+interpress,"Ekonomi, İş Dünyası ve Finans > İletişim","Ekonomi, İş Dünyası ve Finans > Ekonomi",2
+interpress,"Sanat, Kültür, Eğlence ve Medya > Magazin","Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",2
+interpress,Yaşam Tarzı ve Boş Zaman > Gıda,"Ekonomi, İş Dünyası ve Finans > Ticaret",2
+interpress,"Ekonomi, İş Dünyası ve Finans > Ticaret",Bilim ve Teknoloji > Teknoloji,1
+interpress,"Ekonomi, İş Dünyası ve Finans > İletişim",Yaşam Tarzı ve Boş Zaman > Yaşam,1
+interpress,"Ekonomi, İş Dünyası ve Finans > Ekonomi","Ekonomi, İş Dünyası ve Finans > Ticaret",1
+interpress,"Ekonomi, İş Dünyası ve Finans > Ticaret","Ekonomi, İş Dünyası ve Finans > Ekonomi",1
+interpress,Yaşam Tarzı ve Boş Zaman > Yaşam,"Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",1
+interpress,Bilim ve Teknoloji > Teknoloji,Eğitim > Eğitim,1
+interpress,Yaşam Tarzı ve Boş Zaman > Yaşam,"Ekonomi, İş Dünyası ve Finans > Ticaret",1
+interpress,İnsani İlgi Haberleri > Aktüel,Spor > Spor,1
+interpress,"Sanat, Kültür, Eğlence ve Medya > Magazin",Siyaset > Siyasi,1
+interpress,Eğitim > Eğitim,İnsani İlgi Haberleri > Aktüel,1
+interpress,Siyaset > Siyasi,"Ekonomi, İş Dünyası ve Finans > Ticaret",1
+interpress,"Ekonomi, İş Dünyası ve Finans > Ticaret",Siyaset > Siyasi,1
+interpress,"Ekonomi, İş Dünyası ve Finans > Ekonomi","Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",1
+interpress,"Ekonomi, İş Dünyası ve Finans > Ekonomi",Bilim ve Teknoloji > Teknoloji,1
+interpress,"Sanat, Kültür, Eğlence ve Medya > Magazin",Yaşam Tarzı ve Boş Zaman > Gıda,1
+interpress,Bilim ve Teknoloji > Bilişim,"Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",1
+interpress,İnsani İlgi Haberleri > Aktüel,Yaşam Tarzı ve Boş Zaman > Gıda,1
+interpress,Yaşam Tarzı ve Boş Zaman > Seyahat,Yaşam Tarzı ve Boş Zaman > Turizm,1
+interpress,Yaşam Tarzı ve Boş Zaman > Yaşam,Siyaset > Siyasi,1
+interpress,"Ekonomi, İş Dünyası ve Finans > Ticaret",Yaşam Tarzı ve Boş Zaman > Yaşam,1
+interpress,"Ekonomi, İş Dünyası ve Finans > Ekonomi",Eğitim > Eğitim,1
+interpress,Yaşam Tarzı ve Boş Zaman > Yaşam,Spor > Spor,1
+interpress,"Ekonomi, İş Dünyası ve Finans > Ticaret",İnsani İlgi Haberleri > Aktüel,1
+interpress,Yaşam Tarzı ve Boş Zaman > Yaşam,Sağlık > Sağlık,1
+interpress,Bilim ve Teknoloji > Bilişim,Eğitim > Eğitim,1
+interpress,"Ekonomi, İş Dünyası ve Finans > Ticaret","Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",1
+interpress,Yaşam Tarzı ve Boş Zaman > Yaşam,Yaşam Tarzı ve Boş Zaman > Turizm,1
+interpress,Siyaset > Siyasi,Bilim ve Teknoloji > Teknoloji,1
+interpress,Spor > Spor,"Ekonomi, İş Dünyası ve Finans > Ekonomi",1
+interpress,İnsani İlgi Haberleri > Aktüel,"Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",1
+interpress,Yaşam Tarzı ve Boş Zaman > Turizm,Yaşam Tarzı ve Boş Zaman > Yaşam,1
+interpress,Siyaset > Siyasi,Sağlık > Sağlık,1
+interpress,"Ekonomi, İş Dünyası ve Finans > Ticaret",Yaşam Tarzı ve Boş Zaman > Turizm,1
+interpress,Eğitim > Eğitim,Yaşam Tarzı ve Boş Zaman > Turizm,1
+interpress,Eğitim > Eğitim,"Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",1
+interpress,"Sanat, Kültür, Eğlence ve Medya > Magazin",Yaşam Tarzı ve Boş Zaman > Turizm,1
+interpress,Sağlık > Sağlık,Spor > Spor,1
+interpress,Yaşam Tarzı ve Boş Zaman > Turizm,Yaşam Tarzı ve Boş Zaman > Seyahat,1
+interpress,Yaşam Tarzı ve Boş Zaman > Turizm,"Sanat, Kültür, Eğlence ve Medya > Kültür Sanat",1
+dergipark_tr,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Biyomedikal ve Klinik Bilimler > Cerrahi > Gastroenteroloji Cerrahisi,2
+dergipark_tr,"Tarih, Miras ve Arkeoloji > Ortaçağ Tarihi > İslam Tarihi ve Medeniyeti","Tarih, Miras ve Arkeoloji > Osmanlı Kurumları ve Medeniyeti > Osmanlı Sosyoekonomik Tarihi",1
+dergipark_tr,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Biyomedikal ve Klinik Bilimler > Göz Hastalıkları ve Göz Ölçümleri > Göz Hastalıkları,1
+dergipark_tr,Psikoloji > Uygulamalı ve Gelişimsel Psikoloji > Eğitim Psikolojisi,Eğitim > Özel Eğitim ve Engelli Eğitimi > Özel Eğitim ve Engelli Eğitimi (Diğer),1
+dergipark_tr,"Ziraat, Veterinerlik ve Gıda Bilimleri > Veteriner Bilimleri > Veteriner Cerrahi","Ziraat, Veterinerlik ve Gıda Bilimleri > Hayvansal Üretim > Hayvan Üreme ve Islahı",1
+dergipark_tr,"Ticaret, Yönetim, Turizm ve Hizmetler > Strateji, Yönetim ve Örgütsel Davranış > Organizasyon",Sosyal ve Beşeri Bilimler > Sosyoloji > Kent Sosyolojisi ve Toplum Çalışmaları,1
+dergipark_tr,"Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları > İletişim ve Medya Çalışmaları (Diğer)","Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları > Sosyal Medya Uygulamaları ve Analizi",1
+dergipark_tr,Sağlık Bilimleri > Hemşirelik > Yaşlı Bakımı Hemşireliği,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Geriatri ve Gerontoloji,1
+dergipark_tr,Mühendislik,"Ziraat, Veterinerlik ve Gıda Bilimleri > Bitki Koruma > Tarımda Entomoloji",1
+dergipark_tr,Biyomedikal ve Klinik Bilimler > Cerrahi > Genel Cerrahi,Hukuk ve Yasal Çalışmalar > Hukuk > Tıbbi ve Sağlık Hukuku,1
+dergipark_tr,"Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları","Ticaret, Yönetim, Turizm ve Hizmetler > Pazarlama > Tüketici Odaklı Ürün veya Hizmet Geliştirme",1
+dergipark_tr,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Sağlık Bilimleri > Epidemiyoloji > Adli Epidemiyoloji,1
+dergipark_tr,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Ekonomi > Uygulamalı Ekonomi > Sağlık Ekonomisi,1
+dergipark_tr,Din Araştırmaları > İslam Araştırmaları > İslam Araştırmaları (Diğer),Felsefe > Sistematik Felsefe > İslam Felsefesi,1
+dergipark_tr,Mühendislik,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Ortopedi,1
+dergipark_tr,"Ziraat, Veterinerlik ve Gıda Bilimleri > Veteriner Bilimleri > Veteriner Cerrahi",Biyomedikal ve Klinik Bilimler > Göz Hastalıkları ve Göz Ölçümleri > Göz Hastalıkları,1
+dergipark_tr,Hukuk ve Yasal Çalışmalar > Hukuk,Bilgi ve Bilgi İşleme Bilimleri > Siber Güvenlik ve Gizlilik > Adli Bilişim,1
+dergipark_tr,Sosyal ve Beşeri Bilimler > Politika ve Yönetim > Kentleşme Politikaları,Sosyal ve Beşeri Bilimler > Beşeri Coğrafya > Şehir ve Bölge Planlama Eğitimi,1
+dergipark_tr,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Patoloji,1
+dergipark_tr,Bilgi ve Bilgi İşleme Bilimleri > Yazılım Mühendisliği > Bilgisayar Yazılımı,Mühendislik > Uzay Mühendisliği > Uçak Performansı ve Uçuş Kontrol Sistemleri,1
+dergipark_tr,Sağlık Bilimleri > Hemşirelik > Hemşirelik Esasları,Sağlık Bilimleri > Hemşirelik > Hemşirelik Eğitimi,1
+dergipark_tr,"Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları",Bilgi ve Bilgi İşleme Bilimleri > Siber Güvenlik ve Gizlilik > Sistem ve Ağ Güvenliği,1
+dergipark_tr,Mühendislik,Mühendislik > Çevre Mühendisliği,1
+dergipark_tr,Sosyal ve Beşeri Bilimler > Demografi > Demografi (Diğer),"Ticaret, Yönetim, Turizm ve Hizmetler > Pazarlama > Pazarlama Teknolojisi",1
+dergipark_tr,Biyomedikal ve Klinik Bilimler > Eczacılık ve İlaç Bilimleri > Eczacılık Biyokimyası,Biyomedikal ve Klinik Bilimler > Kardiyovasküler Tıp ve Hematoloji > Hematoloji,1
+dergipark_tr,Psikoloji,Psikoloji > Bilişsel ve Hesaplamalı Psikoloji > Hafıza ve Dikkat,1
+dergipark_tr,Felsefe,Felsefe > Sistematik Felsefe > Mantık,1
+dergipark_tr,Mühendislik > Çevre Mühendisliği > Çevre Kirliliği ve Önlenmesi,Sosyal ve Beşeri Bilimler > Beşeri Coğrafya > Beşeri Coğrafyada Kent,1
+dergipark_tr,"Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları","Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları > Kitle İletişimi",1
+dergipark_tr,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Ortopedi,1
+dergipark_tr,Eğitim > Eğitim Üzerine Çalışmalar,Eğitim > Temel Eğitim > Okul Öncesi Eğitim,1
+dergipark_tr,Mühendislik > İnşaat Mühendisliği > Ulaştırma Mühendisliği,Mühendislik > İnşaat Mühendisliği > İnşaat Geoteknik Mühendisliği,1
+dergipark_tr,Mühendislik,Mühendislik > Enerji Sistemleri Mühendisliği > Rüzgar Enerjisi Sistemleri,1
+dergipark_tr,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Eğitim > Yükseköğretim Çalışmaları > Yükseköğretim Çalışmaları (Diğer),1
+dergipark_tr,"Din Araştırmaları > Din, Toplum ve Kültür Araştırmaları > Hrıstiyanlık Araştırmaları","Tarih, Miras ve Arkeoloji > Ortaçağ Tarihi",1
+dergipark_tr,"Ticaret, Yönetim, Turizm ve Hizmetler > İş Sistemleri > İşletme","Ticaret, Yönetim, Turizm ve Hizmetler > Finans ve Yatırım > Finansal Piyasalar ve Kurumlar",1
+dergipark_tr,Din Araştırmaları,"Din Araştırmaları > Din, Toplum ve Kültür Araştırmaları",1
+dergipark_tr,Eğitim > Eğitim Üzerine Çalışmalar,Eğitim > Temel Eğitim > Sınıf Eğitimi,1
+dergipark_tr,Sağlık Bilimleri > Yardımcı Sağlık ve Rehabilitasyon Bilimi > Rehabilitasyon,Sağlık Bilimleri > Yardımcı Sağlık ve Rehabilitasyon Bilimi > Fiziksel Tıp ve Rehabilitasyon,1
+dergipark_tr,"Ticaret, Yönetim, Turizm ve Hizmetler > Ticari Hizmetler > Ticari Hizmetler (Diğer)","Ticaret, Yönetim, Turizm ve Hizmetler",1
+dergipark_tr,"Ticaret, Yönetim, Turizm ve Hizmetler > Finans ve Yatırım > Finans",Ekonomi > Makro İktisat > Sermaye Piyasaları,1
+dergipark_tr,Sosyal ve Beşeri Bilimler > Beşeri Coğrafya > Türkiye Fiziki Coğrafyası,Yer Bilimleri > Fiziksel Coğrafya ve Çevre Jeolojisi,1
+dergipark_tr,"Dil, İletişim ve Kültür > Edebi Çalışmalar > Edebi Çalışmalar (Diğer)","Dil, İletişim ve Kültür > Dil Çalışmaları > Dil Edinimi",1
+dergipark_tr,"Dil, İletişim ve Kültür > Türk Halk Bilimi > Alevilik Bektaşilik Araştırmaları",Eğitim > Eğitim Programları ve Öğretim > Değerler Eğitimi,1
+dergipark_tr,Mühendislik > Orman Endüstri Mühendisliği,"Ziraat, Veterinerlik ve Gıda Bilimleri > Ormancılık > Orman Yetiştirme",1
+dergipark_tr,"Ticaret, Yönetim, Turizm ve Hizmetler > İş Sistemleri > İşletme",Ekonomi > Ekonometri > Zaman Serileri Analizi,1
+dergipark_tr,Mühendislik,Matematik > Temel Matematik > Kısmi Diferansiyel Denklemler,1
+dergipark_tr,Din Araştırmaları > İslam Araştırmaları > Arap Dili ve Belagatı,Din Araştırmaları > İslam Araştırmaları > İslam Araştırmaları (Diğer),1
+dergipark_tr,Eğitim > Eğitim Üzerine Çalışmalar,Eğitim > Alan Eğitimleri > Çevre Eğitimi ve Programlarının Geliştirilmesi,1
+dergipark_tr,Mühendislik,Mühendislik > İnşaat Mühendisliği > Yapı Malzemeleri,1
+dergipark_tr,Mühendislik,Mühendislik > Mühendislik Uygulaması ve Eğitim > Mühendislik Uygulaması,1
+dergipark_tr,Sosyal ve Beşeri Bilimler > Beşeri Coğrafya > Siyasi Coğrafya,Sosyal ve Beşeri Bilimler > Politika ve Yönetim > Turizm Politikası,1
+dergipark_tr,Mühendislik,Mimari ve Tasarım > Kent ve Bölge Planlama > Kentsel Analiz ve Geliştirme,1
+dergipark_tr,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Anesteziyoloji,Biyomedikal ve Klinik Bilimler > Kardiyovasküler Tıp ve Hematoloji > Solunum Hastalıkları,1
+dergipark_tr,Mühendislik,Matematik > Temel Matematik > Cebirsel ve Diferansiyel Geometri,1
+dergipark_tr,"Ziraat, Veterinerlik ve Gıda Bilimleri > Veteriner Bilimleri > Veteriner Cerrahi",Biyomedikal ve Klinik Bilimler > Çocuk Sağlığı ve Hastalıkları > Yenidoğan,1
+dergipark_tr,"Ticaret, Yönetim, Turizm ve Hizmetler > İş Sistemleri > İşletme","Ticaret, Yönetim, Turizm ve Hizmetler > İnsan Kaynakları ve Endüstriyel İlişkiler > İnsan Kaynakları ve Endüstriyel İlişkiler (Diğer)",1
+dergipark_tr,Psikoloji,Psikoloji > Klinik ve Sağlık Psikolojisi > Sağlık Psikolojisi,1
+dergipark_tr,Matematik > İstatistik,"Ticaret, Yönetim, Turizm ve Hizmetler > İş Sistemleri > E-Ticaret",1
+dergipark_tr,Eğitim > Eğitim Üzerine Çalışmalar,Eğitim > Fen ve Matematik Alanları Eğitimi > Matematik Eğitimi,1
+dergipark_tr,Mühendislik > Malzeme Mühendisliği > Fonksiyonel Malzemeler,Mühendislik > Nanoteknoloji > Nanomalzemeler,1
+dergipark_tr,Eğitim > Eğitim Üzerine Çalışmalar,Psikoloji,1
+dergipark_tr,Sanat ve Edebiyat,"Dil, İletişim ve Kültür > Edebi Çalışmalar > Karşılaştırmalı ve Ulusötesi Edebiyat",1
+dergipark_tr,Mühendislik,Mühendislik > Malzeme Mühendisliği,1
+dergipark_tr,Ekonomi,Ekonomi > Ekonometri > Panel Veri Analizi,1
+dergipark_tr,Mühendislik,Matematik > Temel Matematik > Operatör Cebirleri ve Fonksiyonel Analiz,1
+dergipark_tr,Mühendislik,Mühendislik > Orman Endüstri Mühendisliği > Lif ve Kağıt Teknolojisi,1
+dergipark_tr,Din Araştırmaları > İslam Araştırmaları > İslam Mezhepleri,"Tarih, Miras ve Arkeoloji > Çağdaş Dünya Tarihi > Çağdaş Balkan Tarihi",1
+dergipark_tr,"Ziraat, Veterinerlik ve Gıda Bilimleri > Veteriner Bilimleri > Veteriner Cerrahi","Ziraat, Veterinerlik ve Gıda Bilimleri > Hayvansal Üretim > Hayvan Yetiştirme",1
+dergipark_tr,Mühendislik > Makine Mühendisliği > Makine Mühendisliğinde Sayısal Yöntemler,Bilgi ve Bilgi İşleme Bilimleri > Makine Öğrenme > Makine Öğrenmesi Algoritmaları,1
+dergipark_tr,"Ticaret, Yönetim, Turizm ve Hizmetler > İş Sistemleri > İşletme",Ekonomi > Makro İktisat > İstihdam,1
+dergipark_tr,Ekonomi,"Ticaret, Yönetim, Turizm ve Hizmetler > Ulaşım, Lojistik ve Tedarik Zincirleri > Lojistik",1
+dergipark_tr,Hukuk ve Yasal Çalışmalar > Hukuk > Turizm Hukuku,"Ticaret, Yönetim, Turizm ve Hizmetler > Gastronomi > Yiyecek ve İçecek",1
+dergipark_tr,Mühendislik,Bilgi ve Bilgi İşleme Bilimleri > Bilgisayar Görüşü ve Çoklu Ortam Hesaplama > Görüntü İşleme,1
+dergipark_tr,"Ticaret, Yönetim, Turizm ve Hizmetler > Pazarlama > Pazarlama (Diğer)","Ticaret, Yönetim, Turizm ve Hizmetler > Strateji, Yönetim ve Örgütsel Davranış > Sürdürülebilir Operasyon Yönetimi",1
+dergipark_tr,Mühendislik,Mühendislik > Nanoteknoloji > Nanomalzemeler,1
+dergipark_tr,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Sağlık Bilimleri > Hemşirelik > Hemşirelik Eğitimi,1
+dergipark_tr,Sağlık Bilimleri > Egzersiz ve Spor Bilimleri > Spor ve Rekreasyon,Sosyal ve Beşeri Bilimler > Sosyoloji > Spor Sosyolojisi,1
+dergipark_tr,Din Araştırmaları,Din Araştırmaları > İslam Araştırmaları > İslam Mezhepleri,1
+dergipark_tr,Ekonomi,"Ticaret, Yönetim, Turizm ve Hizmetler > Muhasebe, Denetim ve Mali Sorumluluk > Muhasebe Teorisi ve Standartları",1
+dergipark_tr,Bilgi ve Bilgi İşleme Bilimleri > Bilgi Sistemleri > Karar Desteği ve Grup Destek Sistemleri,Bilgi ve Bilgi İşleme Bilimleri > Bilgisayar Görüşü ve Çoklu Ortam Hesaplama > Örüntü Tanıma,1
+dergipark_tr,Mühendislik,"Ziraat, Veterinerlik ve Gıda Bilimleri > Gıda Bilimleri > Gıda Mikrobiyolojisi",1
+dergipark_tr,Biyomedikal ve Klinik Bilimler > Klinik Tıp Bilimleri > Klinik Tıp Bilimleri (Diğer),Biyomedikal ve Klinik Bilimler > Onkoloji ve Karsinogenez > Kanser Tedavisi (Kemoterapi ve Radyoterapi hariç),1
+dergipark_tr,Psikoloji > Uygulamalı ve Gelişimsel Psikoloji > Spor ve Egzersiz Psikolojisi,Sağlık Bilimleri > Egzersiz ve Spor Bilimleri > Egzersiz ve Spor Psikolojisi,1
+dergipark_tr,Mühendislik,Mühendislik > Otomotiv Mühendisliği > Hibrit ve Elektrikli Araçlar ve Güç Aktarma Organları,1
+dergipark_tr,"Tarih, Miras ve Arkeoloji > Osmanlı Kurumları ve Medeniyeti > Osmanlı Kurumları ve Medeniyeti (Diğer)","Tarih, Miras ve Arkeoloji > Osmanlı Kurumları ve Medeniyeti > Osmanlı Merkez Teşkilatı",1
+dergipark_tr,Sosyal ve Beşeri Bilimler > Politika ve Yönetim > Politika ve Yönetim (Diğer),"Ticaret, Yönetim, Turizm ve Hizmetler > Strateji, Yönetim ve Örgütsel Davranış > Afet ve Acil Durum Yönetimi",1
+dergipark_tr,Din Araştırmaları,Din Araştırmaları > İslam Araştırmaları > Tasavvuf,1
+dergipark_tr,"Ticaret, Yönetim, Turizm ve Hizmetler > İnsan Kaynakları ve Endüstriyel İlişkiler > Halkla İlişkiler",Eğitim > Yükseköğretim Çalışmaları > Yükseköğretim Çalışmaları (Diğer),1
+dergipark_tr,Ekonomi > Ekonometri > Panel Veri Analizi,Mühendislik > Enerji Sistemleri Mühendisliği > Yenilenebilir Enerji Sistemleri,1
+dergipark_tr,"Dil, İletişim ve Kültür > İletişim ve Medya Çalışmaları > İletişim ve Medya Çalışmaları (Diğer)","Tarih, Miras ve Arkeoloji > Kültürel Miras, Arşiv ve Müze Çalışmaları > Dijital Miras",1
+dergipark_tr,Eğitim > Alan Eğitimleri,Eğitim > Eğitim Programları ve Öğretim > Öğretim Teknolojileri,1
+dergipark_tr,Sağlık Bilimleri > Sağlık Hizmetleri ve Sistemleri > Sağlık Kurumları Yönetimi,Eğitim > Özel Eğitim ve Engelli Eğitimi > Otizm ve Spekrum Bozukluğu Eğitimi,1
+dergipark_en,"History, Heritage and Archaeology > Medieval History > Political and Civilization History of Islam","History, Heritage and Archaeology > Ottoman Institutions and Civilization > History of Ottoman Socio-Economy",1
+dergipark_en,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Ophthalmology and Optometry > Ophthalmology,1
+dergipark_en,Psychology > Applied and Developmental Psychology > Educational Psychology,Education > Special Education and Disabled Education,1
+dergipark_en,"Agricultural, Veterinary and Food Sciences > Veterinary Sciences > Veterinary Surgery","Agricultural, Veterinary and Food Sciences > Zootechny > Animal Reproduction and Breeding",1
+dergipark_en,"Commerce, Management, Tourism and Services > Strategy, Management and Organisational Behaviour > Organizasyon",Built Environment and Design > Urban and Regional Planning > Urban History,1
+dergipark_en,"Language, Communication and Culture > Communication and Media Studies > Communication and Media Studies (Other)","Language, Communication and Culture > Communication and Media Studies > Social Media Applications and Analysis",1
+dergipark_en,Health Sciences > Nursing > Aged Care Nursing,Biomedical and Clinical Sciences > Clinical Sciences > Geriatrics and Gerontology,1
+dergipark_en,Engineering,"Agricultural, Veterinary and Food Sciences > Plant Protection > Entomology in Agriculture",1
+dergipark_en,Biomedical and Clinical Sciences > Surgery > General Surgery,Biomedical and Clinical Sciences > Surgery > Surgery (Other),1
+dergipark_en,"Language, Communication and Culture > Communication and Media Studies","Commerce, Management, Tourism and Services > Gastronomy",1
+dergipark_en,Health Sciences > Health Services and Systems > Health Care Administration,Health Sciences > Epidemiology,1
+dergipark_en,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Cardiovascular Medicine and Haematology > Haematology,1
+dergipark_en,Religious Studies > Islamic Studies > Islamic Studies (Other),Religious Studies > Islamic Studies,1
+dergipark_en,Engineering,Biomedical and Clinical Sciences > Clinical Sciences > Orthopaedics,1
+dergipark_en,"Agricultural, Veterinary and Food Sciences > Veterinary Sciences > Veterinary Surgery",Biomedical and Clinical Sciences > Ophthalmology and Optometry > Ophthalmology,1
+dergipark_en,Law and Legal Studies > Law in Context,Information and Computing Sciences > Cybersecurity and Privacy > Computer Forensics,1
+dergipark_en,Social and Humanities Sciences > Policy and Administration > Urbanization Policies,Built Environment and Design > Urban and Regional Planning > Urban Analysis and Development,1
+dergipark_en,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Clinical Sciences > Gastroenterology and Hepatology,1
+dergipark_en,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Reproductive Medicine > Obstetrics and Gynaecology,1
+dergipark_en,Information and Computing Sciences > Software Engineering > Computer Software,Engineering > Civil Engineering > Fire Safety Engineering,1
+dergipark_en,Health Sciences > Nursing > Fundamentals of Nursing,Health Sciences > Nursing > Nurse Education,1
+dergipark_en,"Language, Communication and Culture > Communication and Media Studies",Information and Computing Sciences > Cybersecurity and Privacy,1
+dergipark_en,Engineering,Engineering > Environmental Engineering > Environmental Engineering (Other),1
+dergipark_en,Social and Humanities Sciences > Demography > Demography (Other),"Commerce, Management, Tourism and Services > Marketing > Marketing Technology",1
+dergipark_en,Biomedical and Clinical Sciences > Pharmacology and Pharmaceutical Sciences > Pharmaceutical Biochemistry,Biomedical and Clinical Sciences > Cardiovascular Medicine and Haematology > Haematology,1
+dergipark_en,Psychology,Psychology > Cognitive and Computational Psychology > Memory and Attention,1
+dergipark_en,Philosophy,Philosophy > Systematic Philosophy > Logic,1
+dergipark_en,Engineering > Environmental Engineering > Environmental Pollution and Prevention,Education > Studies on Education > Education Policy,1
+dergipark_en,"Language, Communication and Culture > Communication and Media Studies","Language, Communication and Culture > Communication and Media Studies > Mass Media",1
+dergipark_en,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Clinical Sciences > Clinimetrics,1
+dergipark_en,Education > Studies on Education,Education > Other Fields of Education > Child Development Education,1
+dergipark_en,Engineering > Civil Engineering > Transportation Engineering,Engineering > Civil Engineering > Structural Engineering,1
+dergipark_en,Engineering,Engineering > Energy Systems Engineering > Wind Energy Systems,1
+dergipark_en,Health Sciences > Health Services and Systems > Health Care Administration,Information and Computing Sciences > Library and Information Studies > Organisation of Information and Knowledge Resources,1
+dergipark_en,"Commerce, Management, Tourism and Services > Business Systems in Context > Business Administration","Commerce, Management, Tourism and Services > Finance and Investment > Financial Markets and Institutions",1
+dergipark_en,Religious Studies,"Religious Studies > Religion, Society and Culture Studies > Religious Studies (Other)",1
+dergipark_en,Education > Studies on Education,Education,1
+dergipark_en,Health Sciences > Allied Health and Rehabilitation Science > Rehabilitation,Biomedical and Clinical Sciences > Clinical Sciences > ​Internal Diseases,1
+dergipark_en,"Commerce, Management, Tourism and Services > Commercial Services > Commercial Services (Other)","Commerce, Management, Tourism and Services > Tourism > Tourism (Other)",1
+dergipark_en,"Commerce, Management, Tourism and Services > Finance and Investment > Finance",Economics > Econometrics > Econometrics (Other),1
+dergipark_en,Social and Humanities Sciences > Human Geography > Türkiye Physical Geography,Earth Sciences > Physical Geography and Environmental Geology > Geomorphology and Earth Surface Processes,1
+dergipark_en,"Language, Communication and Culture > Literary Studies > Literary Studies (Other)","Language, Communication and Culture > Linguistics > Cognitive Linguistics",1
+dergipark_en,"Language, Communication and Culture > Turkish Folklore > Alawism Bektashism Studies",Education > Curriculum and Instration > Values ​​education,1
+dergipark_en,Engineering > Forest Industry Engineering,Biological Sciences > Botany > Plant Physiology,1
+dergipark_en,"Commerce, Management, Tourism and Services > Business Systems in Context > Business Administration",Economics > Econometrics > Time-Series Analysis,1
+dergipark_en,Engineering,Mathematical Sciences > Applied Mathematics > Mathematical Methods and Special Functions,1
+dergipark_en,Religious Studies > Islamic Studies > Arabic Language and Rhetoric,Religious Studies > Islamic Studies > Tafsir,1
+dergipark_en,Biomedical and Clinical Sciences > Clinical Sciences > Pathology,Biomedical and Clinical Sciences > Reproductive Medicine > Obstetrics and Gynaecology,1
+dergipark_en,Education > Studies on Education,Education > Other Fields of Education > Development of Environmental Education and Programs,1
+dergipark_en,Engineering,Engineering > Civil Engineering > Structural Engineering,1
+dergipark_en,Engineering,Engineering > Mechanical Engineering > Mechanical Engineering (Other),1
+dergipark_en,Social and Humanities Sciences > Human Geography > Political Geography,"Commerce, Management, Tourism and Services > Tourism > Impacts of Tourism",1
+dergipark_en,Engineering,Education > Vocational Education and Instraction,1
+dergipark_en,Biomedical and Clinical Sciences > Clinical Sciences > Anaesthesiology,Biomedical and Clinical Sciences > Cardiovascular Medicine and Haematology > Respiratory Diseases,1
+dergipark_en,Engineering,Mathematical Sciences > Pure Mathematics > Pure Mathematics (Other),1
+dergipark_en,"Agricultural, Veterinary and Food Sciences > Veterinary Sciences > Veterinary Surgery","Agricultural, Veterinary and Food Sciences > Zootechny > Animal Protection",1
+dergipark_en,"Commerce, Management, Tourism and Services > Business Systems in Context > Business Administration",Information and Computing Sciences > Information Systems > Information Systems Organisation and Management,1
+dergipark_en,Psychology,Psychology > Clinical and Health Psychology > Clinical and Health Psychology (Other),1
+dergipark_en,Mathematical Sciences > Statistics,"Commerce, Management, Tourism and Services > Business Systems in Context > E-Trade",1
+dergipark_en,Education > Studies on Education,Education > Science and Mathematics Education > Mathematics Education,1
+dergipark_en,Engineering > Materials Engineering > Functional Materials,Chemical Sciences > Physical Chemistry > Electrochemistry,1
+dergipark_en,Education > Studies on Education,Education > Studies on Education > Specialist Studies in Education (Other),1
+dergipark_en,Creative Arts and Writing,"Language, Communication and Culture > Literary Studies > Literary Studies (Other)",1
+dergipark_en,Engineering,Engineering > Manufacturing and Industrial Engineering > Manufacturing Processes and Technologies (Excl. Textiles),1
+dergipark_en,Economics,Economics > Econometrics > Panel Data Analysis,1
+dergipark_en,Engineering,Mathematical Sciences > Pure Mathematics > Operator Algebras and Functional Analysis,1
+dergipark_en,Engineering,Engineering > Forest Industry Engineering > Fiber and Paper Technology,1
+dergipark_en,Religious Studies > Islamic Studies > Islamic Sects,"Language, Communication and Culture > Turkish Folklore > Alawism Bektashism Studies",1
+dergipark_en,"Agricultural, Veterinary and Food Sciences > Veterinary Sciences > Veterinary Surgery","Agricultural, Veterinary and Food Sciences > Veterinary Sciences > Veterinary Parasitology",1
+dergipark_en,Engineering > Mechanical Engineering > Numerical Methods in Mechanical Engineering,Information and Computing Sciences > Machine Learning,1
+dergipark_en,"Commerce, Management, Tourism and Services > Business Systems in Context > Business Administration",Economics > Macroeconomics > Employment,1
+dergipark_en,Economics,"Commerce, Management, Tourism and Services > Transportation, Logistics and Supply Chains > Logistics",1
+dergipark_en,Law and Legal Studies > Law in Context > Tourism Law,"Commerce, Management, Tourism and Services > Commercial Services > Food and Hospitality Services",1
+dergipark_en,Engineering,Information and Computing Sciences > Computer Vision and Multimedia Computation > Image Processing,1
+dergipark_en,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Cardiovascular Medicine and Haematology > Cardiovascular Medicine and Haematology (Other),1
+dergipark_en,"Commerce, Management, Tourism and Services > Marketing > Marketing (Other)",Information and Computing Sciences > Information Systems > Information Systems For Sustainable Development and The Public Good,1
+dergipark_en,Engineering,Built Environment and Design > Architecture > Materials and Technology in Architecture,1
+dergipark_en,Health Sciences > Health Services and Systems > Health Care Administration,Health Sciences > Nursing > Nurse Education,1
+dergipark_en,Health Sciences > Sports Science and Exercise > Sports and Recreation,Social and Humanities Sciences > Sociology > Sociology of Sports,1
+dergipark_en,Religious Studies,Religious Studies > Islamic Studies > Islamic Sects,1
+dergipark_en,Economics,"Commerce, Management, Tourism and Services > Accounting, Auditing and Accountability > Accounting Theory and Standards",1
+dergipark_en,Information and Computing Sciences > Information Systems > Decision Support and Group Support Systems,Information and Computing Sciences > Computer Vision and Multimedia Computation > Computer Vision,1
+dergipark_en,Engineering,Biological Sciences > Microbiology,1
+dergipark_en,Biomedical and Clinical Sciences > Clinical Sciences > Clinical Sciences (Other),Biomedical and Clinical Sciences > Oncology and Carcinogenesis > Solid Tumours,1
+dergipark_en,Psychology > Applied and Developmental Psychology > Sport and Exercise Psychology,Education > Other Fields of Education > Development of Physical Education and Education Programs,1
+dergipark_en,Engineering,Information and Computing Sciences > Information Systems > Information Systems For Sustainable Development and The Public Good,1
+dergipark_en,"History, Heritage and Archaeology > Ottoman Institutions and Civilization > Ottoman Institutions and Civilization (Other)","History, Heritage and Archaeology > Ottoman Institutions and Civilization > Ottoman Central Organization",1
+dergipark_en,Social and Humanities Sciences > Policy and Administration > Policy and Administration (Other),Education > Studies on Education > Inclusive Education,1
+dergipark_en,Religious Studies,Religious Studies > Islamic Studies > Sufism,1
+dergipark_en,"Commerce, Management, Tourism and Services > Human Resources and Industrial Relations > Public Relations",Education > Higher Education Studies > Higher Education Studies (Other),1
+dergipark_en,"Language, Communication and Culture > Communication and Media Studies > Communication and Media Studies (Other)","History, Heritage and Archaeology > Heritage, Archive and Museum Studies > Digital Heritage",1
+dergipark_en,Education > Other Fields of Education,Education > Studies on Education > Educational Technology and Computing,1
+dergipark_en,Health Sciences > Health Services and Systems > Health Care Administration,Biomedical and Clinical Sciences > Nutrition and Dietetics > Eating Behaviours,1

@@ -57,3 +57,7 @@ DergiPark V4 proposed the full target on 3/10 TR and 4/10 EN documents and solve
 ## WOS30 controlled study completed
 
 [WOS30 audit](../experiments/wos100/controlled/README.md#wos30-completed--863e57305200) verified 360 calls and the 210/150 hardware transition. F0 matched 30/30 archived outputs. JSON instructions had the shortest average response but six trailing explanations. Masking names alone left 29/30 calls at the ceiling. Asking for five gave one more exact path than F0 but exceeded five fields on 22/30 documents. Keep hard count and uniqueness controls in V4. Mixed GPU timings and development sampling limit generalization.
+
+## V4 pilot analysis before independent evaluation
+
+[Analysis and reproducible tables](../experiments/pilot/README.md) cover 600 examples. Mask 214 retained WOS performance while 212 saved more time and lost three WOS points. DergiPark candidate coverage limits voting. Method selection remains open.
