@@ -55,7 +55,7 @@ class HGCLRTest(unittest.TestCase):
 
     def test_selection_keeps_or_zeroes(self):
         import torch
-        model = self.model(gamma=0.3)
+        model = self.model(gamma=0.3 * 5 / 141)
         embeddings = torch.randn(2, 9, 48)
         sample, kept = model.positive(embeddings, torch.ones(2, 9), torch.tensor([[1., 1, 0, 0, 0], [0, 0, 0, 1, 1]]))
         same = torch.isclose(sample, embeddings).all(-1)

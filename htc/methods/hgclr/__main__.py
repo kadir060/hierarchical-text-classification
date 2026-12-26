@@ -14,6 +14,7 @@ from htc.methods.hgclr.model import HGCLR
 
 BERTURK = 'dbmdz/bert-base-turkish-cased'
 REVISION = 'b6e1de16c983e0f2c70664591ea3f22810072608'
+PINNED = {BERTURK: REVISION, 'bert-base-uncased': '86b5e0934494bd15c9632b12f734a8a67f723594'}
 
 
 def to_paths(labels, taxonomy):
@@ -81,7 +82,7 @@ def main(args):
     data = load_dataset(args.dataset)
     taxonomy = data.taxonomy
     order = list(taxonomy.nodes)
-    revision = args.revision or (REVISION if args.encoder == BERTURK else None)
+    revision = args.revision or PINNED.get(args.encoder)
     tokenizer = AutoTokenizer.from_pretrained(args.encoder, revision=revision)
     encoder = AutoModel.from_pretrained(args.encoder, revision=revision, add_pooling_layer=False)
     if args.checkpointing:
@@ -155,10 +156,10 @@ if __name__ == '__main__':
     parser.add_argument('dataset', type=Path)
     parser.add_argument('--out', type=Path, required=True, help='New directory under results/hgclr')
     parser.add_argument('--encoder', default=BERTURK)
-    parser.add_argument('--revision', help='Pin another encoder. BERTurk is pinned by default')
+    parser.add_argument('--revision', help='Commit of another encoder. BERTurk and bert-base-uncased are pinned')
     parser.add_argument('--graph', choices=['bert', 'graphormer'], default='bert',
                         help='Start the graph encoder from the first encoder layer or at random as in the paper')
-    parser.add_argument('--gamma', type=float, default=0.02, help='Token selection threshold')
+    parser.add_argument('--gamma', type=float, default=0.02, help='Token selection threshold for 141 labels, scaled by 141/k')
     parser.add_argument('--contrast', type=float, default=0.1, help='Contrastive loss weight')
     parser.add_argument('--lr', type=float, default=3e-5)
     parser.add_argument('--batch', type=int, default=12)

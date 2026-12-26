@@ -6,6 +6,10 @@ import torch.nn.functional as F
 from torch import nn
 
 
+# The paper tuned its threshold and loss weight on WOS, which has 141 labels.
+REFERENCE_LABELS = 141
+
+
 def tree_structure(taxonomy):
     """Return the ancestor-or-self matrix and pairwise distances under a virtual root."""
     order = {key: i for i, key in enumerate(taxonomy.nodes)}
@@ -72,7 +76,9 @@ class HGCLR(nn.Module):
             raise ValueError(f'Unknown graph encoder {graph}')
         size, labels = encoder.config.hidden_size, len(taxonomy.nodes)
         self.encoder = encoder
-        self.gamma, self.weight, self.temperature = gamma, weight, temperature
+        # Label probabilities shrink as the taxonomy grows, so scale the threshold with 1/k.
+        self.gamma = gamma * REFERENCE_LABELS / labels
+        self.weight, self.temperature = weight, temperature
         ancestors, distance = tree_structure(taxonomy)
         for name, value in dict(ancestors=ancestors, distance=distance, name_ids=name_ids,
                                 name_mask=name_mask).items():
@@ -115,6 +121,12 @@ class HGCLR(nn.Module):
         kept = (keep * mask).sum() / mask.sum()
         return embeddings * gate.unsqueeze(-1), kept.detach()
 
+    @staticmethod
+    def classification_loss(logits, targets):
+        """Sum over labels (Eq. 18) in units that equal the label mean on WOS."""
+        total = F.binary_cross_entropy_with_logits(logits.float(), targets, reduction='sum')
+        return total / (len(targets) * REFERENCE_LABELS)
+
     def forward(self, input_ids, attention_mask, targets=None):
         embeddings = self.encoder.embeddings.word_embeddings(input_ids)
         hidden = self.encode(embeddings, attention_mask)
@@ -123,9 +135,8 @@ class HGCLR(nn.Module):
             return logits
         sample, kept = self.positive(embeddings, attention_mask, targets)
         positive = self.encode(sample, attention_mask)
-        loss = F.binary_cross_entropy_with_logits(logits.float(), targets)
-        positive_loss = F.binary_cross_entropy_with_logits(
-            self.classifier(self.dropout(positive)).float(), targets)
+        loss = self.classification_loss(logits, targets)
+        positive_loss = self.classification_loss(self.classifier(self.dropout(positive)), targets)
         contrast = nt_xent(self.project(hidden), self.project(positive), self.temperature)
         total = loss + positive_loss + self.weight * contrast
         return total, dict(classification=loss.detach(), positive=positive_loss.detach(),
