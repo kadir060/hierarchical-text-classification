@@ -25,6 +25,7 @@ with ZipFile(buf,'w') as z:
     for key in sorted(files):
         z.writestr(ZipInfo(key),files[key],compress_type=ZIP_DEFLATED)
 book = notebook(buf.getvalue())
+gpu_check = ''.join(book['cells'][1]['source'])
 cells = book['cells'][:9]
 def replace(i,src):
     if cells[i]['cell_type']=='code':
@@ -78,6 +79,40 @@ split = {split!r}
 tag += '-' + split + '-' + ARM
 print(tag)''').replace("'compare.py']","'compare.py','check',tag,split,ARM]"))
     replace(8,''.join(cells[8]['source']).replace('str(base),tag]', 'str(base),tag,split,ARM]').replace('==12 and pvv.outputs.sum()==960','==6 and pvv.outputs.sum()==4800'))
+if split == 'holdout_100':
+    for name in names:
+        if set(cohorts[name][split]) & set(cohorts[name]['pilot_100']):
+            raise ValueError(f'Pilot overlap in {name}')
+    replace(0,"""# HiEPS · Bağımsız test · V4 · 6 × 100 belge
+Özel veri içerir. Dosyayı paylaşma. Önce yalnızca ilk kod hücresini çalıştır ve Colab tüketim hızını kaydet.
+Sekiz strateji bir kez çalışır. Full, SS, iki AP sırası, 212 ve 214 aynı ZIP üzerinden yerelde değerlendirilecek.
+Kesintide aynı notebook, GPU modeli ve paket sürümleriyle devam et.""")
+    replace(1, 'ARM = "V4"\n' + gpu_check)
+    replace(4, ''.join(cells[4]['source']) + """
+assert ARM == 'V4' and split == 'holdout_100'
+""")
+    replace(6, ''.join(cells[6]['source']) + """
+folder = base / ('compare-' + tag)
+meta = folder / 'run.json'
+if meta.exists():
+    old = json.loads(meta.read_text())
+    print('Kayıtlı GPU', old['gpu'], 'Mevcut GPU', torch.cuda.get_device_name())
+    if old['gpu'] != torch.cuda.get_device_name():
+        raise RuntimeError('Kayıtlı GPU ile tekrar bağlan. Drive kayıtlarını değiştirme.')
+    print('Tamamlanan veri setleri', sorted(p.parent.name for p in folder.glob('*/predictions.json')))
+else:
+    print('Yeni bağımsız test')
+""")
+    replace(7,"""## 4 · Üretimi başlat veya sürdür
+Kayıtlı belgeler de ilerleme satırlarında görünür. Aynı anda tek oturum çalıştır.
+Bittiğinde Drive içindeki ZIP dosyasını indir.""")
+    replace(8, "assert ARM == 'V4' and split == 'holdout_100' and tag.endswith('-holdout_100-V4')\n" +
+            ''.join(cells[8]['source']) + """
+assert set(pvv.arm) == {'V4'} and pvv.dataset.nunique() == 6 and (pvv.outputs == 800).all()
+with ZipFile(base / ('compare-' + tag + '.zip')) as archive:
+    assert archive.testzip() is None and not json.loads(archive.read('errors.json'))
+print('ZIP doğrulandı. 600 belge ve 4800 strateji çıktısı hazır.')
+""")
 book['cells'] = cells
 out = ROOT/'results/HiEPS_V4_Hybrid_smoke_10.ipynb'
 if scale:
