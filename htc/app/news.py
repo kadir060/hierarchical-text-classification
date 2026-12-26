@@ -69,7 +69,7 @@ def entries(raw):
     found = [(i.findtext('link'), i.findtext('title'), i.findtext('description')) for i in root.iter('item')]
     found += [(i.findtext(atom + 'id'), i.findtext(atom + 'title'), i.findtext(atom + 'summary'))
               for i in root.iter(atom + 'entry')]
-    return [dict(url=squeeze(url), title=squeeze(title), text=squeeze(re.sub('<[^>]+>', ' ', text or '')))
+    return [dict(url=re.sub('^http:', 'https:', squeeze(url)), title=squeeze(title), text=squeeze(re.sub('<[^>]+>', ' ', text or '')))
             for url, title, text in found if url and title]
 
 

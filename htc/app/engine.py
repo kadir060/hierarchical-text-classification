@@ -31,6 +31,7 @@ def windows(ids, size, limit=WINDOWS):
 def summarize(text, count=3):
     """Extractive summary: the sentences whose words are most frequent, in reading order."""
     sentences = [s.strip() for s in re.split(r'(?<=[.!?…])\s+(?=[^\W\d_a-zçğıöşü]|["“])|\n+', text) if s.strip()]
+    sentences = list(dict.fromkeys(sentences))
     if len(sentences) <= count:
         return ' '.join(sentences)
     words = [[w for w in re.findall(r'\w+', s.casefold()) if len(w) > 3] for s in sentences]

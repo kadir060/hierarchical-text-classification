@@ -39,7 +39,7 @@ class EngineTest(unittest.TestCase):
         text = 'Galatasaray maçı kazandı. Hava güzeldi. Galatasaray maçı farklı kazandı. Taraftar Galatasaray maçı için geldi. Bitti.'
         summary = summarize(text)
         self.assertEqual(summary, 'Galatasaray maçı kazandı. Galatasaray maçı farklı kazandı. Taraftar Galatasaray maçı için geldi.')
-        self.assertEqual(summarize('Tek cümle.'), 'Tek cümle.')
+        self.assertEqual(summarize('Tek cümle. Tek cümle.'), 'Tek cümle.')
 
 
 class StoreTest(unittest.TestCase):
