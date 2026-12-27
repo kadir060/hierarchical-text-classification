@@ -133,6 +133,8 @@ function compare(){
 }
 function decisions(r){
  const box=div('')
+ const available=sequence.filter(k=>Object.hasOwn(r.methods,k))
+ const options=Object.fromEntries(available.map(k=>[k,methods[k]]))
  const path=p=>p.length?p.join(' › '):'Abstained'
  function draw(m){
    method=m
@@ -144,15 +146,15 @@ function decisions(r){
      if(values.length>1)line.append(el('details',{},el('summary',{textContent:'Show '+(values.length-1)+' more paths'}),...values.slice(1).map(p=>el('p',{textContent:path(p)}))))
      return line
    })
-   box.replaceChildren(card(h('All six predictions'),table(['Policy','Predicted path','Strategies',...(r.gold?['Exact']:[])],
-   sequence.map(key=>{
+   box.replaceChildren(card(h(available.length===1?'Prediction':'All six predictions'),table(['Policy','Predicted path','Strategies',...(r.gold?['Exact']:[])],
+   available.map(key=>{
      const t=methods[key]
      const v=r.methods[key]
      return [button(t,()=>draw(key),key===m?'pill':'link'),path(v.path),v.used.length+' / 8',...(r.gold?[v.exact?'Yes':'No']:[])]
-   }))),card(div('row between',h('Decision trace'),select(methods,m,draw,'Trace method')),
+   }))),card(div('row between',h('Decision trace'),select(options,m,draw,'Trace method')),
    note(result.used.length+' of 8 strategies used'+(m.startsWith('AP')&&result.used.length<8?' · Early exit':'')),...list))
  }
- draw(method);return box
+ draw(available.includes(method)?method:available[0]);return box
 }
 async function replay(){
  const id=++request, block=$('replay')
@@ -205,20 +207,30 @@ function hgclr(){
 function inference(){
  const live=$('engine').selectedIndex===1
  $('hglive').hidden=live;$('qwen').hidden=!live
- $('availability').textContent=live?(data.live?'Qwen2.5-14B · All eight strategies run before comparison':'Local CUDA inference disabled'):'Submitted text is saved in the local feedback database.'
+ const remote=typeof colab!=='undefined'&&colab.ready
+ $('availability').textContent=live?(remote?'Colab GPU · Submitted text goes to your notebook':data?.live?'Local CUDA':'Connect from the Colab notebook'):'Submitted text is saved in the local feedback database.'
  if(!live)return
- if(!data.live){
- $('qwen').replaceChildren(card(h('Recorded HiEPS predictions are available'),note('For new documents, enable HIEPS_LIVE on a CUDA host with the model dependencies.'),button('Explore prediction replay →',()=>go('replay'),'link')));return
+ if(!remote&&!data?.live){
+ $('qwen').replaceChildren(card(h('Connect a GPU'),note('Open the Strata Live notebook, load the model and use its pairing button. Use the new Strata tab it opens.'),button('Explore recorded predictions →',()=>go('replay'),'link')));return
  }
  const text=el('textarea',{placeholder:'Enter at least 20 characters',maxLength:40000,ariaLabel:'Document'})
  const out=div(''),pick=corpusPick(()=>out.replaceChildren())
+ const modes={'AP tuned':'AP Optimized · early exit',AP:'AP Original · early exit',Full:'Full HiEPS',SS:'HiEPS-SS','212':'Static 212','214':'Static 214',all:'Compare all · runs 8 strategies'}
+ const policy=select(modes,'AP tuned',()=>out.replaceChildren(),'Inference policy')
  const b=button('Run HiEPS',async()=>{
-    b.disabled=pick.disabled=true;out.replaceChildren(note('Running eight strategies…'))
-    try{out.replaceChildren(decisions(await api('/api/research/live/'+pick.value,{text:text.value})))}
-    catch(e){out.replaceChildren(card(e.message))}
-    finally{b.disabled=pick.disabled=false}
+    if(text.value.trim().length<20){out.replaceChildren(note('Enter at least 20 characters.'));return}
+    b.disabled=pick.disabled=policy.disabled=text.disabled=true
+    out.replaceChildren(note('Running '+modes[policy.value]+'…'))
+    try{
+      const r=remote?await colab.run(pick.value,text.value,policy.value):await api('/api/research/live/'+pick.value,{text:text.value,policy:policy.value})
+      const x=r.execution
+      out.replaceChildren(card(h(x.early?'Early exit after '+x.executed.length+' strategies':x.executed.length+' strategies executed'),
+        note(x.calls+' model calls · '+count(x.input_tokens)+' input tokens · '+count(x.output_tokens)+' output tokens · '+fixed(x.wall_seconds)+' s on host'),
+        div('step',x.executed.join(' → ')),x.policy==='all'?note('All eight ran. Early exits below are simulations.'):null),decisions(r))
+    }catch(e){out.replaceChildren(card(e.message))}
+    finally{b.disabled=pick.disabled=policy.disabled=text.disabled=false}
  },'primary')
- $('qwen').replaceChildren(card(pick,text,b),out)
+ $('qwen').replaceChildren(card(div('row',pick,policy),text,b),out)
 }
 $('engine').onchange=inference
 Object.assign(load,{overview,replay,compare,taxonomy,hgclr,classify:async()=>{await loadModels();inference()}})

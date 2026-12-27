@@ -41,7 +41,7 @@ python -m unittest discover -s tests -p test_app.py
 - Prediction replay uses the private files `results/HiEPS_holdout_100.ipynb` and `results/compare-262ca8712281-holdout_100-V4-recovered.zip` plus the processed taxonomies. It parses the notebook payload without executing cells. Keep these files private. WOS document 5 demonstrates a two-strategy exit. Reference labels are only used after prediction. Each row opens its decision trace.
 - Experiments compares any pair with the published paired bootstrap intervals. HGCLR shows its own test splits separately. These are not matched comparisons against the HiEPS holdout.
 - Taxonomy supports search and multiple parents. It uses `--data` and works without a trained checkpoint.
-- Classify supports the original HGCLR workflow. To enable live HiEPS, install the hieps extra and start with `HIEPS_LIVE=1 python -m htc.app --minutes 0` on a suitable CUDA machine. The first request loads Qwen2.5-14B-Instruct in BF16. All eight strategies run to permit comparison of six policies. This does not realize early-exit latency savings. New texts use the normal 8192-token context and are never silently truncated by HiEPS. HiEPS uses a temporary directory and does not write to HGCLR feedback storage.
+- Classify supports the original HGCLR workflow. To enable live HiEPS, install the hieps extra and start with `HIEPS_LIVE=1 python -m htc.app --minutes 0` on a suitable CUDA machine. The first request loads Qwen2.5-14B-Instruct in BF16. AP Optimized and AP Original now stop during generation. Compare all runs every strategy and simulates exit decisions. New texts use the normal 8192-token context and are never silently truncated by HiEPS. HiEPS uses a temporary directory and does not write to HGCLR feedback storage.
 - Bind only to localhost. The application serves document text in replay mode. Do not expose the private archive through a public server.
 
 ## Setup by feature
@@ -70,4 +70,16 @@ HIEPS_LIVE=1 python -m htc.app --minutes 0
 
 PowerShell users can set `$env:HIEPS_LIVE = "1"` before starting Python. Choose Classify, HiEPS V4 and a dataset, enter at least 20 characters and click Run HiEPS. Use WOS or Interpress for a short first request. The environment flag controls HiEPS, while --device applies to HGCLR.
 
-To use a remote GPU without exposing the private site, start the app on that host and run `ssh -N -L 8001:127.0.0.1:8000 user@gpu-host` on your laptop. Substitute your SSH account and host. Open http://127.0.0.1:8001. The current app does not automatically connect to Colab.
+To use a remote GPU without exposing the private site, start the app on that host and run `ssh -N -L 8001:127.0.0.1:8000 user@gpu-host` on your laptop. Substitute your SSH account and host. Open http://127.0.0.1:8001. For Colab use the interactive notebook workflow below.
+
+
+### Interactive Colab demo
+
+1. In the repo root run `python notebooks/build_live.py` with the six taxonomy files installed. The private `results/Strata_Live_HiEPS.ipynb` includes code, taxonomy files, aggregate CSVs and frozen choices. No holdout texts, checkpoints or API keys are bundled. Rebuild after changes.
+2. On the laptop run `python -m htc.app --minutes 0 --port 8000`. Leave this terminal open. The pairing button uses exactly http://127.0.0.1:8000. No CUDA or public tunnel is needed on the laptop.
+3. Upload that notebook to a paid Colab runtime with positive compute units. Follow [Colab usage rules](https://research.google.com/colaboratory/faq.html#limitations-and-restrictions). Use the GPU check first. Run setup, unpack, model load and the one-document test in order. The demo requires active notebook interaction.
+4. Run the pairing cell and press its button. In the new local tab enter the 16-character code shown in that notebook output within two minutes. Use only your own trusted notebook. The browser checks the opener and origin, then uses a dedicated MessageChannel. The pairing code stays in the browser. Each submitted text goes to Colab. No raw HTML responses or arbitrary command callbacks are supported.
+5. Select a dataset and AP Optimized. Check the executed strategy order, call count and host time. A strategy may use multiple calls. For a controlled comparison use the same input with Compare all. Early exit requires a strict majority over attempted single strategies at stages 2–5. Otherwise the three remaining strategies run once and PVV uses all eight. The API retains the comparison default for clients omitting policy.
+6. Keep both tabs open. If browser policy blocks pairing, use the optional embedded Strata cell or the notebook-only test. The embedded site runs on the Colab loopback interface via Google's notebook output. Use the same GPU without reloading. Disconnecting the paired tab does not cancel an active generation or release the runtime. Delete the runtime to stop billing.
+
+Offline verification with IPython, FastAPI and Uvicorn installed uses `python notebooks/check_live.py`. This mocks generation and Colab APIs. It does not validate real GPU speed, tokenization or hosted browser permissions.

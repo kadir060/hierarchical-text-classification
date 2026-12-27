@@ -61,7 +61,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 <section id="hgclr" hidden></section>
 <section id="classify" hidden>
 <div class="card"><div class="row"><label for="engine">Inference engine</label><select id="engine"><option>HGCLR</option><option>HiEPS V4</option></select><span class="muted" id="availability"></span></div></div>
-<div id="hglive">
+<div id="pair"></div><div id="hglive">
  <div class="card"><div class="row"><div><label for="model">Model</label><select id="model"></select></div><span class="muted" id="score"></span></div>
  <label for="text" style="margin-top:12px">Article or abstract</label><textarea id="text" style="margin-top:0" placeholder="Paste a news article or an academic abstract"></textarea>
  <div class="row"><button class="primary" id="go">Classify</button><span class="muted" id="words"></span><span class="err" id="error" role="alert"></span></div></div>
@@ -162,5 +162,6 @@ $('refresh').onclick=async()=>{const b=$('refresh');b.disabled=true;b.textConten
 setInterval(()=>{if(!document.hidden&&tab==='news')loadNews().catch(()=>{})},15000)
 </script>
 <script src="/static/lab.js"></script>
+<script src="/static/colab.js"></script>
 </body>
 </html>
