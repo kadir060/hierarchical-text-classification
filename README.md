@@ -2,6 +2,19 @@
 
 A shared Python interface for running different classifiers on the same documents, taxonomy and ordered splits. The first milestone covers dataset validation and a working method example. WOS, DBpedia, Amazon, Interpress and paired DergiPark conversion is available. See [pending news inputs](docs/datasets.md#rcv1-v2-and-trt-haber). [Eight-strategy HiEPS inference and WOS replay](docs/hieps.md) are available.
 
+## Strata web app
+
+From the repository root with Python 3.11 or 3.12, create a fresh environment.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[app]"
+python -m htc.app --minutes 0
+```
+
+Open [Strata](http://127.0.0.1:8000). On Windows PowerShell use `py -3.12 -m venv .venv` and `.\.venv\Scripts\Activate.ps1` for the first two lines. Dashboard and benchmark tables run without a GPU. See [private replay setup and live classification](docs/app.md#setup-by-feature).
+
 ## Run from a fresh clone
 
 Use Python 3.11 or later. The core uses the standard library. Run these commands in the repository root. No model weights, network access or sibling repositories are needed.

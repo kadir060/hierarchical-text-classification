@@ -43,3 +43,31 @@ python -m unittest discover -s tests -p test_app.py
 - Taxonomy supports search and multiple parents. It uses `--data` and works without a trained checkpoint.
 - Classify supports the original HGCLR workflow. To enable live HiEPS, install the hieps extra and start with `HIEPS_LIVE=1 python -m htc.app --minutes 0` on a suitable CUDA machine. The first request loads Qwen2.5-14B-Instruct in BF16. All eight strategies run to permit comparison of six policies. This does not realize early-exit latency savings. New texts use the normal 8192-token context and are never silently truncated by HiEPS. HiEPS uses a temporary directory and does not write to HGCLR feedback storage.
 - Bind only to localhost. The application serves document text in replay mode. Do not expose the private archive through a public server.
+
+## Setup by feature
+
+Run all commands from a checkout of main, with the virtual environment activated. Git contains the app, frozen policies and aggregate tables. The data, local SQLite history, model checkpoints and private experiment archives stay outside Git.
+
+| Feature | Required local files or setup |
+| --- | --- |
+| Overview, Experiments, HGCLR benchmarks | Only the app extra |
+| Taxonomy | data/processed/&lt;dataset&gt;/taxonomy.json |
+| Prediction replay | Six taxonomies and both private results files listed above |
+| Live HGCLR and provider classification | Install the app and hgclr extras. Put each trusted model.pt and metrics.json pair under results/hgclr/&lt;run&gt;/ with the corresponding processed taxonomy. WOS uses wos_supervised here. |
+| Live HiEPS | A matching taxonomy and a BF16-capable CUDA machine with enough free VRAM. The app uses the six HiEPS names, including wos. |
+
+The project owner can provide strata-taxonomies.zip for taxonomy and live HiEPS, or strata-replay-private.zip for all six taxonomies plus 600 local replay documents. Only share the replay bundle with authorized project participants. Extract one bundle into the repository root, keeping data/ and results/ in place. Avoid replacing existing taxonomies from another version. Restart the server and open Prediction replay. WOS document 5 should show two strategies for AP Optimized.
+
+### Live HiEPS
+
+Use an NVIDIA GPU host with a compatible CUDA build of PyTorch. The experiment used A100 GPUs and a 35 GiB free-memory preflight. The first request needs access to the pinned Qwen model or its local cache. Only install model extras on the inference host.
+
+```bash
+python -m pip install -e ".[app,hieps]"
+python -c "import torch; assert torch.cuda.is_available() and torch.cuda.is_bf16_supported(); print(torch.cuda.get_device_name(), round(torch.cuda.mem_get_info()[0]/2**30,1), 'GiB free')"
+HIEPS_LIVE=1 python -m htc.app --minutes 0
+```
+
+PowerShell users can set `$env:HIEPS_LIVE = "1"` before starting Python. Choose Classify, HiEPS V4 and a dataset, enter at least 20 characters and click Run HiEPS. Use WOS or Interpress for a short first request. The environment flag controls HiEPS, while --device applies to HGCLR.
+
+To use a remote GPU without exposing the private site, start the app on that host and run `ssh -N -L 8001:127.0.0.1:8000 user@gpu-host` on your laptop. Substitute your SSH account and host. Open http://127.0.0.1:8001. The current app does not automatically connect to Colab.
