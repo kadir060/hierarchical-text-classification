@@ -34,6 +34,12 @@ class Batches:
         self.rows, self.tokenizer, self.length, self.device = rows, tokenizer, length, device
         self.position = {key: i for i, key in enumerate(order)}
 
+    def label_counts(self):
+        counts = torch.zeros(len(self.position))
+        for row in self.rows:
+            counts[[self.position[key] for key in {key for path in row.paths for key in path}]] += 1
+        return counts
+
     def __call__(self, indices):
         rows = [self.rows[i] for i in indices]
         batch = self.tokenizer([r.features.text for r in rows], truncation=True, padding=True,
@@ -94,6 +100,7 @@ def main(args):
     splits = dict(train=args.train_limit, development=args.dev_limit, test=args.test_limit)
     make = {name: Batches(subset(data.select(name), limit, args.seed), tokenizer, order,
                           args.length, device) for name, limit in splits.items()}
+    model.start_at_frequencies(make['train'].label_counts().to(device), len(make['train'].rows))
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
     scaler = torch.amp.GradScaler(device, enabled=amp)
     args.out.mkdir(parents=True)

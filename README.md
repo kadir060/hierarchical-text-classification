@@ -72,6 +72,7 @@ To train a supervised method on WOS, use [the supervised release](docs/datasets.
 ## Web application
 
 Classify pasted text or live articles, correct mistakes and view statistics with [the application](docs/app.md).
+See [HGCLR in its original and Turkish versions](docs/hgclr.md) for supervised results on Interpress, DergiPark and WOS.
 
 ## Rebuild the benchmarks on another computer
 

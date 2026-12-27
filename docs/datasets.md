@@ -72,7 +72,7 @@ WOS_SOURCE=../HiEPS/data/wos WOS_WORKBOOK=data/raw/wos/Data.xlsx python -m unitt
 | development | 4,223 |
 | test | 4,698 |
 
-**Do not train on another WOS split and evaluate here.** All 4,698 evaluation abstracts come from the same 46,985 documents. A random 70/15/15 split of the workbook, as in the progress report, puts 3,286 of them (70%) in training. Texts are compared after removing case, spacing and punctuation, because 990 evaluation abstracts differ from the workbook in these. Eighteen of the remaining abstracts still have a TF-IDF cosine above 0.8 with an evaluation abstract. They are kept.
+**Do not train on another WOS split and evaluate here.** All 4,698 evaluation abstracts come from the same 46,985 documents. A random 70/15/15 split of the workbook puts 3,286 of them (70%) in training. Texts are compared after removing case, spacing and punctuation, because 990 evaluation abstracts differ from the workbook in these. Eighteen of the remaining abstracts still have a TF-IDF cosine above 0.8 with an evaluation abstract. They are kept.
 
 **Labels follow HiEPS, not the workbook.** HiEPS has 134 areas and merges five workbook areas into others: highway network system into geotextile, electrical generator into analog signal processing, satellite radio into electric motor, and, under medicine only, depression into atrial fibrillation and schizophrenia into bipolar disorder. Some of these look like upstream errors. We apply the same merges to the training data so that both methods share one label space. The mapping was inferred from the evaluation labels and reproduces 4,697 of 4,698. The exception is the only test document labeled electrical generator, which therefore has no training examples.
 

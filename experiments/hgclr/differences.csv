@@ -1,0 +1,5 @@
+dataset,turkish_minus_original_micro_f1,low,high
+interpress,+0.2201,+0.2159,+0.2242
+dergipark_tr,+0.1011,+0.0938,+0.1090
+wos_supervised,-0.0902,-0.0995,-0.0810
+dergipark_en,-0.0387,-0.0455,-0.0322
