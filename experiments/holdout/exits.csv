@@ -1,0 +1,13 @@
+dataset,method,stage_2,stage_3,stage_4,stage_5,stage_8
+wos,AP,40,28,0,12,20
+wos,AP tuned,41,31,0,5,23
+dbpedia,AP,63,22,0,8,7
+dbpedia,AP tuned,67,21,0,4,8
+amazon,AP,13,11,0,10,66
+amazon,AP tuned,14,19,0,5,62
+interpress,AP,70,19,0,4,7
+interpress,AP tuned,63,27,0,2,8
+dergipark_tr,AP,27,23,0,8,42
+dergipark_tr,AP tuned,9,33,0,5,53
+dergipark_en,AP,14,27,0,4,55
+dergipark_en,AP tuned,12,31,0,7,50

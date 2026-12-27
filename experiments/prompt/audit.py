@@ -54,7 +54,7 @@ def match(actual,expected):
         require(ok,'Mismatch in '+key)
 
 
-def check_row(row,uid,arm,tree,read,cache):
+def check_row(row,uid,arm,tree,read,cache,context=CONTEXT):
     require(row['document_id']==uid and set(row['strategies'])==set(STRATEGIES),uid)
     ids = []
     for key in STRATEGIES:
@@ -75,7 +75,7 @@ def check_row(row,uid,arm,tree,read,cache):
             require(strict or version=='V3','Malformed V4')
             require((rec['malformed'],rec['empty'],rec['none'])==(not strict,not accepted,none),
                     'Wrong parser flags')
-            require(0<rec['input_tokens']<=CONTEXT-BUDGET and 0<rec['output_tokens']<=BUDGET
+            require(0<rec['input_tokens']<=context-BUDGET and 0<rec['output_tokens']<=BUDGET
                     and rec['limit']==int(rec['output_tokens']==BUDGET)
                     and math.isfinite(rec['seconds']) and rec['seconds']>=0,'Bad resource count')
     require(ids==row['call_ids'],'Call order')
@@ -113,6 +113,13 @@ def audit(archive,out,book=None,sweep=False,plan=None,ss_plan=None):
             mask,order = validate_plan(plan,arms[0])
         require(ss_plan is None or split=='holdout_100','Frozen HiEPS-SS is holdout only')
         study = Study(meta,ss_plan) if split=='pilot_100' or ss_plan is not None else None
+        override = {}
+        if roots[0]+'context_override.json' in names:
+            override = read('context_override.json')
+            require(meta['tag']=='262ca8712281-holdout_100-V4' and override==dict(
+                uid='interpress:303595006', context=32768,
+                source_sha256='4338a26263a1f4764a5dc27d50c38d1cfa7dedbba5e6a6d97c4a2779b7a25391'),
+                'Unknown context exception')
         baseline = {}
         if split=='smoke_10':
             with (ROOT/'experiments/smoke/six/ensemble.csv').open() as f:
@@ -133,7 +140,8 @@ def audit(archive,out,book=None,sweep=False,plan=None,ss_plan=None):
                 require(set(p)==set(arms),'Arm mismatch')
                 for a in arms:
                     r = p[a]
-                    check_row(r,uid,a,data.taxonomy,lambda k:read(prefix+k+'.json'),cache)
+                    check_row(r,uid,a,data.taxonomy,lambda k:read(prefix+k+'.json'),cache,
+                              override['context'] if name=='interpress' and uid==override.get('uid') else CONTEXT)
                     records = [cache[k] for k in r['call_ids']]
                     by_arm[a].extend(records)
                     per_doc[a].append({k:cost([c for c in records if c['strategy']==k])

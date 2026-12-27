@@ -71,3 +71,7 @@ for mask in 212 214; do
   python -m experiments.prompt.audit results/compare-262ca8712281-holdout_100-V4.zip --frozen experiments/pilot/frozen_${mask}.json --ss-plan experiments/pilot/ss_plan.json --out results/holdout_v4_${mask}
 done
 ```
+
+## Independent V4 evaluation complete
+
+[Report notes, figure and tables](../experiments/holdout/README.md) cover both frozen audits, Interpress recovery and the A100 change. Tuned AP saved 36.02% of replay time with a +0.13 point mean Micro-F1 difference vs Full (paired 95% interval −0.75 to +1.02). Static 212 saved 63.29% and lost 1.91 points. No test-set tuning or new model generation was used in the analysis.
