@@ -1,0 +1,17 @@
+dataset,version,split,documents,micro_f1,macro_f1,exact_rate,valid_rate,empty_rate,train_documents,best_epoch,train_minutes
+interpress,original,test,54479,0.4378,0.3664,0.2539,0.6923,0.2963,18000,5,65
+interpress,original,pilot_100,100,0.4065,0.2904,0.2200,0.6700,0.3100,18000,5,65
+interpress,turkish,test,54479,0.6579,0.6389,0.5546,0.9037,0.0773,18000,5,65
+interpress,turkish,pilot_100,100,0.6579,0.6201,0.5300,0.9100,0.0700,18000,5,65
+dergipark_tr,original,test,9936,0.3654,0.0059,0.1495,0.7820,0.2074,18000,5,75
+dergipark_tr,original,pilot_100,100,0.4223,0.0053,0.2400,0.7500,0.2400,18000,5,75
+dergipark_tr,turkish,test,9936,0.4665,0.0148,0.2066,0.8786,0.1003,18000,4,76
+dergipark_tr,turkish,pilot_100,100,0.4987,0.0090,0.2100,0.8800,0.1200,18000,4,76
+wos_supervised,original,test,4698,0.8304,0.7330,0.7054,0.9730,0.0155,18000,5,65
+wos_supervised,original,pilot_100,100,0.8355,0.4167,0.7200,0.9800,0.0100,18000,5,65
+wos_supervised,turkish,test,4698,0.7402,0.5675,0.5202,0.9606,0.0309,18000,5,65
+wos_supervised,turkish,pilot_100,100,0.7014,0.3091,0.4900,0.9600,0.0400,18000,5,65
+dergipark_en,original,test,9936,0.4598,0.0135,0.2321,0.9000,0.0879,18000,5,75
+dergipark_en,original,pilot_100,100,0.5344,0.0098,0.3100,0.9200,0.0800,18000,5,75
+dergipark_en,turkish,test,9936,0.4211,0.0087,0.2047,0.8460,0.1257,18000,5,76
+dergipark_en,turkish,pilot_100,100,0.5215,0.0075,0.3400,0.8200,0.1600,18000,5,76

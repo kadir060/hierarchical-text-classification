@@ -69,6 +69,8 @@ Use `data.taxonomy.get_labels_by_level(2)` for flattened WOS candidates. See [ta
 
 To train a supervised method on WOS, use [the supervised release](docs/datasets.md#wos-supervised-release). It adds training data that does not overlap the evaluation documents.
 
+See [HGCLR in its original and Turkish versions](docs/hgclr.md) for supervised results on Interpress, DergiPark and WOS.
+
 ## Rebuild the benchmarks on another computer
 
 Clone the framework first. From its root, with the virtual environment active, run the following in bash or zsh. The first two commands are only needed if the sibling HiEPS checkout does not already exist.
