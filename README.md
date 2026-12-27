@@ -67,12 +67,22 @@ for row in data.select("pilot_100"):
 
 Use `data.taxonomy.get_labels_by_level(2)` for flattened WOS candidates. See [taxonomy queries and split definitions](docs/datasets.md#taxonomy-manager).
 
+To train a supervised method on WOS, use [the supervised release](docs/datasets.md#wos-supervised-release). It adds training data that does not overlap the evaluation documents.
+
+The [project report](docs/report.md) summarizes the supervised experiments and the web application.
+
+See [HGCLR in its original and Turkish versions](docs/hgclr.md) for supervised results on Interpress, DergiPark and WOS.
+
+## Web application
+
+Classify pasted text or live articles, correct mistakes and view statistics with [the application](docs/app.md).
+
 ## Rebuild the benchmarks on another computer
 
 Clone the framework first. From its root, with the virtual environment active, run the following in bash or zsh. The first two commands are only needed if the sibling HiEPS checkout does not already exist.
 
 ```bash
-git clone https://github.com/MingxuanXia/HiEPS.git ../HiEPS
+git clone -c core.autocrlf=false https://github.com/MingxuanXia/HiEPS.git ../HiEPS
 git -C ../HiEPS checkout --detach 41bf4bd4b39f23a8b28fb56323c1b68bf8926c06
 
 for dataset in wos dbpedia amazon; do
@@ -84,7 +94,7 @@ done
 HIEPS_DATA=../HiEPS/data WOS_SOURCE=../HiEPS/data/wos python -m unittest discover -s tests -v
 ```
 
-Each adapter checks the source release and verifies the converted output. The data directories stay local. Use [the dataset guide](docs/datasets.md) for split definitions, Amazon label conventions and the separate Interpress audit.
+Each adapter checks the source release and verifies the converted output. The clone option keeps Git for Windows from changing line endings, which would fail the checksums. The data directories stay local. Use [the dataset guide](docs/datasets.md) for split definitions, Amazon label conventions and the separate Interpress audit.
 
 ## Interpress Turkish news
 
