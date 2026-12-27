@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hierarchical text classification</title>
+<title>Strata · Hierarchical text classification</title>
 <style>
 :root{color-scheme:light;--page:#f6f6f4;--surface:#fff;--ink:#191919;--muted:#666;--line:#dededa;--accent:#257de0;--accent-ink:#1b64be;--track:#e9eef5;--good:#006c10;--bad:#b32425}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#111;--surface:#191919;--ink:#efefef;--muted:#9c9c9c;--line:#333;--accent:#338ced;--accent-ink:#84b9f3;--track:#2a2f36;--good:#0aac23;--bad:#eb6263}}
@@ -43,16 +43,29 @@ a{color:var(--accent-ink)}.news h3{margin:0 0 4px;font-size:15px}
 .chart .opt{grid-template-columns:minmax(0,190px) 1fr 74px}.chart .opt:hover{background:var(--track)}.chart .opt>:first-child{overflow-wrap:anywhere}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
 </style>
-</head>
+<link rel="stylesheet" href="/static/lab.css"></head>
 <body>
-<header><div><h1>Hierarchical text classification</h1>
-<nav role="tablist"><button role="tab" data-tab="classify" aria-selected="true">Classify</button><button role="tab" data-tab="news" aria-selected="false">News</button><button role="tab" data-tab="analytics" aria-selected="false">Analytics</button></nav></div></header>
+<aside>
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#6848ef"/><path d="m5 12 11-6 11 6-11 6z" fill="white"/><path d="m6 17 10 5 10-5M6 21l10 5 10-5" stroke="white" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>Strata</div>
+<nav aria-label="Workspace"></nav>
+<div class="sidefoot"><b>HiEPS V4</b><br>Qwen2.5 · 14B Instruct</div>
+</aside>
 <main>
-<section id="classify">
+<div class="top row"><button id="menu" aria-label="Toggle navigation">☰</button><span class="muted">Workspace</span><span class="muted">/</span><b id="crumb"></b><button id="theme" aria-label="Toggle theme"></button></div>
+<div class="wrap">
+<div class="heading row"><div><h1 id="title"></h1><div id="subtitle" class="muted"></div></div><div id="tools" class="row"></div></div>
+<section id="overview"></section>
+<section id="replay" hidden></section>
+<section id="compare" hidden></section>
+<section id="taxonomy" hidden></section>
+<section id="hgclr" hidden></section>
+<section id="classify" hidden>
+<div class="card"><div class="row"><label for="engine">Inference engine</label><select id="engine"><option>HGCLR</option><option>HiEPS V4</option></select><span class="muted" id="availability"></span></div></div>
+<div id="hglive">
  <div class="card"><div class="row"><div><label for="model">Model</label><select id="model"></select></div><span class="muted" id="score"></span></div>
  <label for="text" style="margin-top:12px">Article or abstract</label><textarea id="text" style="margin-top:0" placeholder="Paste a news article or an academic abstract"></textarea>
  <div class="row"><button class="primary" id="go">Classify</button><span class="muted" id="words"></span><span class="err" id="error" role="alert"></span></div></div>
- <div id="result" aria-live="polite"></div>
+ <div id="result" aria-live="polite"></div></div><div id="qwen" hidden></div>
 </section>
 <section id="news" hidden>
  <div class="card"><div class="row" style="justify-content:space-between"><div id="providers" class="muted"></div><button id="refresh">Check for new articles</button></div></div>
@@ -65,7 +78,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
  <a id="export" style="margin-left:auto" href="/api/export.csv">Download CSV report</a></div>
  <div id="stats"></div>
 </section>
-</main>
+</div></main>
 <script>
 const $=id=>document.getElementById(id), pct=x=>x==null?'–':Math.round(100*x)+'%'
 function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null));return e}
@@ -116,7 +129,7 @@ async function loadModels(){
   if(models.some(m=>m.name===keep))$('model').value=keep;if(f)$('f-model').value=f
   for(const p of providers)if(![...$('f-source').options].some(o=>o.value===p.key))$('f-source').append(el('option',{value:p.key,textContent:p.name}))
   $('go').disabled=!models.length;score()}
-function score(){const m=models.find(m=>m.name===$('model').value);$('score').textContent=m?`Test Micro-F1 ${pct(m.micro_f1)}, Macro-F1 ${pct(m.macro_f1)}`:'No trained model found. Finish a training run first.'}
+function score(){const m=models.find(m=>m.name===$('model').value);$('score').textContent=m?`Test Micro-F1 ${pct(m.micro_f1)}, Macro-F1 ${pct(m.macro_f1)}`:'No trained model found. Add a trained HGCLR checkpoint or explore recorded HiEPS predictions.'}
 
 let shown=''
 async function loadNews(){
@@ -141,15 +154,13 @@ async function loadStats(){
     el('div',{className:'card'},el('h2',{textContent:'Reported mistakes'}),s.confusion.length?el('table',{},el('tr',{},el('th',{textContent:'Predicted'}),el('th',{textContent:'Should be'}),el('th',{textContent:'Times'})),...s.confusion.map(c=>el('tr',{},el('td',{textContent:c.predicted}),el('td',{textContent:c.corrected}),el('td',{textContent:c.count})))):el('div',{className:'muted',textContent:'No corrections yet.'}))))}
 
 const load={classify:loadModels,news:loadNews,analytics:async()=>{await loadModels();await loadStats()}}
-let tab='classify'
-function open(name){tab=name;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===name));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==name);load[name]().catch(console.error)}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>open(b.dataset.tab))
+let tab='overview'
 $('model').onchange=score;$('go').onclick=classify
 $('text').oninput=()=>{const n=$('text').value.trim().split(/\s+/).filter(Boolean).length;$('words').textContent=n?n+' words':''}
 for(const id of['f-source','f-model','f-days'])$(id).onchange=()=>loadStats().catch(console.error)
 $('refresh').onclick=async()=>{const b=$('refresh');b.disabled=true;b.textContent='Checking…';try{await api('/api/news/refresh',{});await loadNews()}catch(e){console.error(e)}finally{b.disabled=false;b.textContent='Check for new articles'}}
 setInterval(()=>{if(!document.hidden&&tab==='news')loadNews().catch(()=>{})},15000)
-open('classify')
 </script>
+<script src="/static/lab.js"></script>
 </body>
 </html>

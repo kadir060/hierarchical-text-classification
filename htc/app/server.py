@@ -74,6 +74,11 @@ class Poller:
 def create_app(engine, store, poller):
     app = FastAPI(title='Hierarchical text classification')
 
+    from fastapi.staticfiles import StaticFiles
+    from htc.app.research import research
+    app.include_router(research(engine.data))
+    app.mount('/static', StaticFiles(directory=STATIC), name='static')
+
     def dataset_of(model):
         found = engine.available().get(model)
         if not found:

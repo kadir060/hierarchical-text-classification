@@ -1,13 +1,13 @@
 # Web application
 
-A local page that classifies long documents into the shared hierarchies with trained [HGCLR runs](hgclr.md).
+Strata combines the [HiEPS holdout](../experiments/holdout/README.md) with the existing [HGCLR service](hgclr.md). Run from the repository root. The overview and research tables use committed aggregates. No weights are required to view these pages.
 
 ```bash
 python -m pip install -e ".[app,hgclr]"
-python -m htc.app --runs results/hgclr --data data/processed
+python -m htc.app --runs results/hgclr --data data/processed --minutes 0
 ```
 
-Open http://localhost:8000. `--runs` must contain at least one finished run (a folder with metrics.json and model.pt). New runs appear without a restart. Use `--device cuda` for a GPU and `--minutes 0` to turn off automatic provider checks.
+Open http://localhost:8000. For live HGCLR, `--runs` must contain at least one finished run (a folder with metrics.json and model.pt). New runs appear without a restart. Use `--device cuda` for a GPU and `--minutes 0` to turn off automatic provider checks.
 
 | Project requirement | Where |
 | --- | --- |
@@ -33,3 +33,13 @@ Open http://localhost:8000. `--runs` must contain at least one finished run (a f
 python -m pip install httpx
 python -m unittest discover -s tests -p test_app.py
 ```
+
+
+## HiEPS workspace
+
+- Overview filters the pilot and independent test by dataset. Export CSV downloads the current result rows. The early exit selector switches between both orders.
+- Prediction replay uses the private files `results/HiEPS_holdout_100.ipynb` and `results/compare-262ca8712281-holdout_100-V4-recovered.zip` plus the processed taxonomies. It parses the notebook payload without executing cells. Keep these files private. WOS document 5 demonstrates a two-strategy exit. Reference labels are only used after prediction. Each row opens its decision trace.
+- Experiments compares any pair with the published paired bootstrap intervals. HGCLR shows its own test splits separately. These are not matched comparisons against the HiEPS holdout.
+- Taxonomy supports search and multiple parents. It uses `--data` and works without a trained checkpoint.
+- Classify supports the original HGCLR workflow. To enable live HiEPS, install the hieps extra and start with `HIEPS_LIVE=1 python -m htc.app --minutes 0` on a suitable CUDA machine. The first request loads Qwen2.5-14B-Instruct in BF16. All eight strategies run to permit comparison of six policies. This does not realize early-exit latency savings. New texts use the normal 8192-token context and are never silently truncated by HiEPS. HiEPS uses a temporary directory and does not write to HGCLR feedback storage.
+- Bind only to localhost. The application serves document text in replay mode. Do not expose the private archive through a public server.
