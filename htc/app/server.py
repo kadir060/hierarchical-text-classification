@@ -1,26 +1,36 @@
 """HTTP API and page. Run python -m htc.app --help."""
+import base64
 import csv
+import hmac
 import io
 import json
 import threading
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
+from htc.app import llm
 from htc.app.engine import read_taxonomy, summarize
 from htc.app.news import PROVIDERS, Client, fresh
 from htc.app.store import analytics
 
 STATIC = Path(__file__).parent/'static'
+LLM_CHARACTERS = 40_000
+HIEPS = 'hieps-'
 
 
 class Text(BaseModel):
     text: str = Field(min_length=20, max_length=200_000)
     model: str
     title: str | None = Field(None, max_length=500)
+
+
+class Document(BaseModel):
+    text: str = Field(min_length=20, max_length=LLM_CHARACTERS)
 
 
 class Rating(BaseModel):
@@ -71,15 +81,51 @@ class Poller:
             self.stop.wait(60 * minutes)
 
 
-def create_app(engine, store, poller):
-    app = FastAPI(title='Hierarchical text classification')
+def protect(app, password):
+    """Ask for the password on every request. Any user name is accepted."""
+    failures = {}  # visitor: times of wrong passwords in the last minute
+
+    @app.middleware('http')
+    async def check(request: Request, proceed):
+        kind, _, value = request.headers.get('authorization', '').partition(' ')
+        now = time.monotonic()
+        visitor = request.headers.get('cf-connecting-ip') or (request.client.host if request.client else '')
+        recent = [t for t in failures.pop(visitor, []) if now - t < 60]
+        if recent:
+            failures[visitor] = recent
+        if value and len(recent) >= 20:
+            return PlainTextResponse('Too many wrong passwords. Wait a minute.', 429)
+        try:
+            given = base64.b64decode(value).partition(b':')[2] if kind.lower() == 'basic' else b''
+        except ValueError:
+            given = b''
+        if not hmac.compare_digest(given, password.encode()):
+            if value:
+                failures[visitor] = [*recent, now]
+            return PlainTextResponse('Password required', 401, {'WWW-Authenticate': 'Basic realm="Strata", charset="UTF-8"'})
+        return await proceed(request)
+
+
+def create_app(engine, store, poller, client=None, daily=llm.DAILY_CALLS, password=None, public=False):
+    """client is an llm.Client. public hides the private test documents and the API documentation."""
+    if public and not password:
+        raise ValueError('A public site needs a password')
+    app = FastAPI(title='Hierarchical text classification', **(dict(docs_url=None, redoc_url=None, openapi_url=None)
+                                                               if public else {}))
+    if password:
+        protect(app, password)
+    if client:
+        client.allow = lambda: store.take_call(daily)
 
     from fastapi.staticfiles import StaticFiles
     from htc.app.research import research
-    app.include_router(research(engine.data))
+    app.include_router(research(engine.data, public))
     app.mount('/static', StaticFiles(directory=STATIC), name='static')
 
     def dataset_of(model):
+        if model.startswith(HIEPS) and (engine.data/model[len(HIEPS):]/'taxonomy.json').is_file() \
+                and model[len(HIEPS):] in {r['dataset'] for r in engine.available().values()}:
+            return model[len(HIEPS):]
         found = engine.available().get(model)
         if not found:
             raise HTTPException(404, 'Unknown model')
@@ -97,7 +143,8 @@ def create_app(engine, store, poller):
     def models():
         return dict(models=list(engine.available().values()),
                     providers=[dict(key=p.key, name=p.name, dataset=p.dataset, **poller.status[p.key])
-                               for p in PROVIDERS.values()])
+                               for p in PROVIDERS.values()],
+                    llm=dict(name=client.model, used=store.calls_today(), limit=daily) if client else None)
 
     @app.get('/api/taxonomy/{model}')
     def taxonomy(model: str):
@@ -110,6 +157,29 @@ def create_app(engine, store, poller):
         text = item.text.strip()
         result = engine.classify(item.model, text)
         return dict(result, id=store.add(result, dataset, text, title=item.title), summary=summarize(text))
+
+    def ask(work):
+        if not client:
+            raise HTTPException(503, 'No language model is set up. Add an API key to .env.')
+        try:
+            return work()
+        except llm.LLMError as error:
+            raise HTTPException(503, str(error)) from error
+
+    @app.post('/api/hieps')
+    def hieps(item: Text):
+        dataset = dataset_of(item.model)
+        text = item.text.strip()
+        if len(text) > LLM_CHARACTERS:
+            raise HTTPException(422, f'HiEPS reads at most {LLM_CHARACTERS:,} characters')
+        tree = read_taxonomy(engine.data/dataset/'taxonomy.json')
+        result = ask(lambda: llm.classify(client, dataset, tree, text))
+        # Without an answer there is no category to rate or count.
+        return dict(result, id=store.add(result, dataset, text, title=item.title) if result['path'] else None)
+
+    @app.post('/api/insights')
+    def insights(item: Document):
+        return ask(lambda: llm.insights(client, item.text.strip()))
 
     @app.post('/api/feedback')
     def feedback(item: Rating):

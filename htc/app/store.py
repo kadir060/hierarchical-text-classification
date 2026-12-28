@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS predictions(
 CREATE TABLE IF NOT EXISTS feedback(
   prediction INTEGER PRIMARY KEY REFERENCES predictions(id), created TEXT NOT NULL,
   correct INTEGER NOT NULL, path TEXT, names TEXT, note TEXT);
+CREATE TABLE IF NOT EXISTS calls(day TEXT PRIMARY KEY, count INTEGER NOT NULL);
 """
 
 
@@ -39,6 +40,18 @@ class Store:
                  len(text.split()), dataset, result['model'], json.dumps(result['path']),
                  json.dumps(result['names'], ensure_ascii=False), result['confidence'], result['milliseconds']))
             return cursor.lastrowid if cursor.rowcount else None
+
+    def calls_today(self):
+        with self.lock:
+            row = self.db.execute('SELECT count FROM calls WHERE day=?', (now()[:10],)).fetchone()
+        return row[0] if row else 0
+
+    def take_call(self, limit):
+        """Count one language model call (UTC day). False when the limit is reached."""
+        with self.lock, self.db:
+            day = now()[:10]
+            self.db.execute('INSERT OR IGNORE INTO calls VALUES(?,0)', (day,))
+            return self.db.execute('UPDATE calls SET count=count+1 WHERE day=? AND count<?', (day, limit)).rowcount == 1
 
     def known(self, url, model):
         with self.lock:
