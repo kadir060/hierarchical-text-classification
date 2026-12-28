@@ -60,9 +60,10 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 <section id="taxonomy" hidden></section>
 <section id="hgclr" hidden></section>
 <section id="classify" hidden>
-<div class="card"><div class="row"><label for="engine">Inference engine</label><select id="engine"><option>HGCLR</option><option>HiEPS V4</option></select><span class="muted" id="availability"></span></div></div>
+<div class="card" id="enginebox" hidden><div class="row"><label for="engine">Inference engine</label><select id="engine"><option>HGCLR and HiEPS</option><option>HiEPS V4 on this GPU</option></select><span class="muted" id="availability"></span></div></div>
 <div id="hglive">
- <div class="card"><div class="row"><div><label for="model">Model</label><select id="model"></select></div><span class="muted" id="score"></span></div>
+ <div class="card"><div class="row"><div><label for="model">Categories and HGCLR version</label><select id="model"></select></div><span class="muted" id="score"></span></div>
+ <div class="row checks"><label><input type="checkbox" id="use-hgclr" checked> HGCLR, trained</label><label><input type="checkbox" id="use-hieps"> HiEPS, language model</label><label><input type="checkbox" id="use-insights"> Summary and names by language model</label></div><div class="muted" id="llm"></div>
  <label for="text" style="margin-top:12px">Article or abstract</label><textarea id="text" style="margin-top:0" placeholder="Paste a news article or an academic abstract"></textarea>
  <div class="row"><button class="primary" id="go">Classify</button><span class="muted" id="words"></span><span class="err" id="error" role="alert"></span></div></div>
  <div id="result" aria-live="polite"></div></div><div id="qwen" hidden></div>
@@ -87,7 +88,7 @@ async function api(url,body){
   if(!r.ok){let m=r.statusText;try{const d=(await r.json()).detail;m=typeof d==='string'?d:d[0].msg}catch{}throw Error(m)}
   return r.json()}
 const LABEL={interpress:'Turkish news',dergipark_tr:'Turkish academic abstracts',dergipark_en:'English abstracts, DergiPark subjects',wos_supervised:'English academic abstracts'}
-let models=[],providers=[]
+let models=[],providers=[],hosted=null
 const label=m=>(LABEL[m.dataset]||m.dataset)+' – '+(m.encoder.includes('turkish')?'Turkish HGCLR':'original HGCLR')
 const names=list=>el('div',{className:'path'},...list.map(n=>el('span',{textContent:n})))
 function bar(name,share,value,title){const i=el('i');i.style.width=Math.max(share>0?1:0,100*share)+'%';return el('div',{className:'opt',title:title||name+': '+value},el('span',{textContent:name}),el('span',{className:'bar'},i),el('span',{className:'num',textContent:value}))}
@@ -112,24 +113,47 @@ function feedback(item){
   no.onclick=()=>correction(box,item,done).catch(e=>box.append(' '+e.message))
   box.append(el('div',{className:'row'},el('span',{className:'muted',textContent:'Is this right?'}),yes,no));return box}
 
-async function classify(){
-  $('error').textContent='';$('go').disabled=true;$('go').textContent='Classifying…'
-  try{const r=await api('/api/classify',{text:$('text').value,model:$('model').value})
+const STEP={path:'Full paths',bfs:'Tree, level by level',dfs:'Tree, branch by branch',flatten:'Lowest categories only',parent:'Step by step from the top'}
+const step=k=>STEP[k.split('_')[0]]+(k.endsWith('_all')?', several answers':'')
+function hgclrCard(r){
     const long=r.windows>1?`Read in ${r.windows} parts`:'Read in one part'
-    $('result').replaceChildren(el('div',{className:'card'},names(r.names),
+    return [el('h2',{textContent:'HGCLR'}),names(r.names),
       el('div',{className:'muted',textContent:`${pct(r.confidence)} confidence · ${r.tokens} tokens · ${long}${r.truncated?' (the end was cut)':''} · ${(r.milliseconds/1000).toFixed(1)} s`}),
-      ...r.levels.map((o,i)=>el('div',{className:'level'},el('h3',{textContent:'Level '+(i+1)}),...o.map(x=>bar(x.name,x.probability,pct(x.probability))))),feedback(r)),
-      el('div',{className:'card'},el('h2',{textContent:'Summary'}),el('div',{textContent:r.summary}),el('div',{className:'muted',textContent:'Key sentences taken from the text.'})))
-  }catch(e){$('error').textContent=e.message}finally{$('go').disabled=!models.length;$('go').textContent='Classify'}}
+      ...r.levels.map((o,i)=>el('div',{className:'level'},el('h3',{textContent:'Level '+(i+1)}),...o.map(x=>bar(x.name,x.probability,pct(x.probability))))),feedback(r)]}
+function hiepsCard(r){
+  const head=r.names.length?names(r.names):el('div',{className:'path',textContent:'No category found'})
+  return [el('h2',{textContent:'HiEPS'}),head,el('div',{className:'muted',textContent:`${r.support} of ${r.steps.length} strategies agree · ${r.calls} model calls · ${(r.milliseconds/1000).toFixed(1)} s · $${r.cost.toFixed(4)}`}),
+    el('div',{className:'level'},el('h3',{textContent:r.early?`Stopped early after ${r.steps.length} of 8 strategies`:'Used all 8 strategies'}),
+      ...r.steps.map(s=>el('div',{className:'step'},el('b',{textContent:(s.agrees?'✓ ':'')+step(s.strategy)}),s.paths.length?s.paths.map(p=>p.join(' › ')).join(' | '):'No answer'))),
+    ...(r.id?[feedback(r)]:[])]}
+const KIND={person:'People',organization:'Organizations',location:'Places',date:'Dates',other:'Other'}
+function insightCard(r){return [el('h2',{textContent:'Summary'}),el('div',{textContent:r.summary}),el('div',{className:'muted',textContent:'Written by the language model. It can contain mistakes.'}),
+  ...Object.entries(KIND).map(([k,t])=>[t,r.entities.filter(e=>e.type===k)]).filter(([,list])=>list.length).map(([t,list])=>el('div',{className:'level'},el('h3',{textContent:t}),el('div',{className:'row'},...list.map(e=>el('span',{className:'pill',textContent:e.text})))))]}
+async function classify(){
+  const text=$('text').value,model=$('model').value,dataset=models.find(m=>m.name===model)?.dataset
+  const both=el('div',{className:'grid'}),extra=el('div',{style:'margin-top:16px'}),jobs=[]
+  function job(place,title,call,draw,after){const box=el('div',{className:'card'},el('h2',{textContent:title}),el('div',{className:'muted',textContent:'Working…'}));place.append(box)
+    jobs.push(call().then(r=>{box.replaceChildren(...draw(r));after?.(r)}).catch(e=>box.replaceChildren(el('h2',{textContent:title}),el('div',{className:'err',textContent:e.message}))))}
+  $('error').textContent=''
+  if(text.trim().length<20){$('error').textContent='Enter at least 20 characters.';return}
+  const smart=$('use-insights').checked
+  if($('use-hgclr').checked)job(both,'HGCLR',()=>api('/api/classify',{text,model}),hgclrCard,r=>{if(!smart)extra.append(el('div',{className:'card'},el('h2',{textContent:'Summary'}),el('div',{textContent:r.summary}),el('div',{className:'muted',textContent:'Key sentences taken from the text.'})))})
+  if($('use-hieps').checked)job(both,'HiEPS',()=>api('/api/hieps',{text,model:'hieps-'+dataset}),hiepsCard)
+  if(smart)job(extra,'Summary',()=>api('/api/insights',{text}),insightCard)
+  if(!jobs.length){$('error').textContent='Choose at least one method.';return}
+  $('go').disabled=true;$('go').textContent='Classifying…';$('result').replaceChildren(both,extra)
+  await Promise.all(jobs);$('go').disabled=!models.length;$('go').textContent='Classify';loadModels().catch(()=>{})}
 
 async function loadModels(){
   const d=await api('/api/models'),keep=$('model').value,f=$('f-model').value;models=d.models;providers=d.providers
+  if(!d.llm){for(const id of['use-hieps','use-insights']){$(id).checked=false;$(id).disabled=true}}else if(!hosted)$('use-hieps').checked=true
+  hosted=d.llm;$('llm').textContent=hosted?`HiEPS and the summary send the text to ${hosted.name} through OpenRouter. ${hosted.used} of ${hosted.limit} calls used today.`:'HiEPS needs an API key. See docs/app.md.'
   const options=()=>models.map(m=>el('option',{value:m.name,textContent:label(m)}))
-  $('model').replaceChildren(...options());$('f-model').replaceChildren(el('option',{value:'',textContent:'All'}),...options())
+  $('model').replaceChildren(...options());$('f-model').replaceChildren(el('option',{value:'',textContent:'All'}),...options(),...[...new Set(models.map(m=>m.dataset))].map(d=>el('option',{value:'hieps-'+d,textContent:(LABEL[d]||d)+' – HiEPS'})))
   if(models.some(m=>m.name===keep))$('model').value=keep;if(f)$('f-model').value=f
   for(const p of providers)if(![...$('f-source').options].some(o=>o.value===p.key))$('f-source').append(el('option',{value:p.key,textContent:p.name}))
   $('go').disabled=!models.length;score()}
-function score(){const m=models.find(m=>m.name===$('model').value);$('score').textContent=m?`Test Micro-F1 ${pct(m.micro_f1)}, Macro-F1 ${pct(m.macro_f1)}`:'No trained model found. Add a trained HGCLR checkpoint or explore recorded HiEPS predictions.'}
+function score(){const m=models.find(m=>m.name===$('model').value);$('score').textContent=m?`HGCLR test Micro-F1 ${pct(m.micro_f1)}, Macro-F1 ${pct(m.macro_f1)}`:'No trained model found. Add a trained HGCLR checkpoint or explore recorded HiEPS predictions.'}
 
 let shown=''
 async function loadNews(){
