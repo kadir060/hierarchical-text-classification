@@ -17,7 +17,7 @@ FILES = [
     'notebooks/strata_bridge.js'
 ]
 FILES += ['htc/methods/hieps/'+m+'.py' for m in ('__init__','generic','runtime','templates','wos')]
-FILES += ['htc/app/'+m+'.py' for m in ('__init__','engine','live','server','news','store','research')]
+FILES += ['htc/app/'+m+'.py' for m in ('__init__','engine','live','llm','server','news','store','research')]
 FILES += ['htc/app/static/'+m for m in ('index.html','lab.js','lab.css','colab.js')]
 FILES += ['data/processed/'+d+'/taxonomy.json' for d in
           ('wos','dbpedia','amazon','interpress','dergipark_tr','dergipark_en')]

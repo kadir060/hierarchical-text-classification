@@ -54,7 +54,7 @@ def gpu():
     return GPU()
 
 
-def research(data):
+def research(data, public=False):
     router = APIRouter(prefix='/api/research')
     live = os.environ.get('HIEPS_LIVE')=='1'
 
@@ -70,7 +70,7 @@ def research(data):
     def overview():
         return dict(scores=table(EXP/'holdout/comparison.csv'),exits=table(EXP/'holdout/exits.csv'),
                     contrasts=table(EXP/'holdout/contrasts.csv'),hgclr=table(EXP/'hgclr/results.csv'),
-                    replay=ARCHIVE.is_file() and BOOK.is_file(),live=live)
+                    replay=not public and ARCHIVE.is_file() and BOOK.is_file(),live=live,public=public)
 
     @router.get('/tree/{name}')
     def tree(name: str):
@@ -79,7 +79,7 @@ def research(data):
     @router.get('/example/{name}/{index}')
     def example(name: str,index: int):
         tree = taxonomy(name)
-        if not 1<=index<=100 or not ARCHIVE.is_file() or not BOOK.is_file():
+        if public or not 1<=index<=100 or not ARCHIVE.is_file() or not BOOK.is_file():
             raise HTTPException(404,'Local holdout example unavailable.')
         d,row = replay_data(name)[index-1]
         return dict(text=d['text'],uid=d['id'],gold=[tree.nodes[i].name for i in d['paths'][0]],

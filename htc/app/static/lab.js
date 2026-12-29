@@ -21,12 +21,12 @@ function icon(k){
 const pages={
  overview:['Overview','Experiment overview','HiEPS V4 · Independent holdout results'],
  replay:['Prediction replay','Prediction replay','Explore recorded model outputs and the decisions of all six policies.'],
- classify:['Classify','Live classification','Classify a new document using a locally available model.'],
+ classify:['Classify','Live classification','Compare models or run a single policy on a connected GPU.'],
  taxonomy:['Taxonomy','Taxonomy explorer','Browse label paths or search by category.'],
  compare:['Experiments','Method comparison','Paired differences on the same holdout documents.'],
  hgclr:['HGCLR','HGCLR benchmarks','Supervised models · BERT and BERTurk'],
  news:['Live news','Live news','TRT Haber, Anadolu Ajansı and arXiv · HGCLR predictions'],
- analytics:['Analytics','Usage analytics','Live HGCLR predictions and user feedback on this device.']
+ analytics:['Analytics','Usage analytics','Live predictions of both methods and user feedback.']
 }
 const datasets={mean:'All datasets',wos:'WOS',dbpedia:'DBpedia',amazon:'Amazon',interpress:'Interpress',dergipark_tr:'DergiPark TR',dergipark_en:'DergiPark EN'}
 const sequence=['Full','SS','AP','AP tuned','212','214']
@@ -205,6 +205,7 @@ function hgclr(){
  card(h('Original and Turkish encoders'),note('Original uses bert-base-uncased and a randomly initialized graph layer. Turkish uses BERTurk and initializes the graph layer from its first encoder layer.')))
 }
 function inference(){
+ $('enginebox').hidden=!!data?.public&&!data?.live
  const live=$('engine').selectedIndex===1
  $('hglive').hidden=live;$('qwen').hidden=!live
  const remote=typeof colab!=='undefined'&&colab.ready
@@ -257,5 +258,5 @@ $('theme').append(icon('theme'))
 document.documentElement.classList.toggle('dark',localStorage.mode==='dark')
 $('theme').onclick=()=>{localStorage.mode=document.documentElement.classList.toggle('dark')?'dark':'light'}
 api('/api/research').then(d=>{
- data=d;window.onhashchange=()=>show(location.hash.slice(1));window.onhashchange()
+ data=d;if(d.public){delete pages.replay;document.querySelector('[data-tab=replay]').remove()}window.onhashchange=()=>show(location.hash.slice(1));window.onhashchange()
 }).catch(e=>$('title').textContent=e.message)
