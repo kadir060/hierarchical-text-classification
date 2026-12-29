@@ -102,6 +102,33 @@ class SiteTest(unittest.TestCase):
         store = Store(':memory:')
         return TestClient(create_app(Engine(), store, Poller(Engine(), store), **options)), store
 
+    def test_openrouter_policies_and_privacy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            web, store = self.site(tmp, client=Fake('Futbol','Spor'), daily=200)
+            doc = dict(text='Metin bir maç hakkında yazıldı.', model='hieps-interpress', title='Private')
+            self.assertEqual(web.post('/api/hieps', json=dict(doc,policy='other')).status_code,422)
+            self.assertEqual(store.calls_today(),0)
+            for policy in ('AP','AP tuned','212','214','SS','Full','all'):
+                r = web.post('/api/hieps', json=dict(doc,policy=policy)).json()
+                self.assertEqual(r['calls'],sum(s['calls'] for s in r['steps']))
+                self.assertEqual(len(r['steps'])+len(r['skipped']),8)
+                self.assertEqual(r['early'],policy.startswith('AP'))
+                row = store.get(r['id'])
+                self.assertEqual((row['policy'],row['llm']),(policy,'fake'))
+                self.assertEqual((row['title'],row['text'],row['excerpt']),(None,None,''))
+                if policy=='Full':
+                    full = r['calls']
+            self.assertEqual(r['calls'],full)
+            self.assertEqual(len(r['comparison']),6)
+            self.assertEqual(r['comparison']['AP']['calls'],2)
+            saved = web.post('/api/hieps', json=dict(doc,save_text=True)).json()
+            self.assertEqual(store.get(saved['id'])['text'],doc['text'])
+            self.assertEqual(web.get('/api/status').json()['taxonomies']['interpress'],5)
+            self.assertEqual(web.post('/api/history/clear',json={}).status_code,403)
+            count = store.calls_today()
+            self.assertEqual(web.post('/api/history/clear',json={'confirm':'clear-manual'}).json()['deleted'],8)
+            self.assertEqual(store.calls_today(),count)
+
     def test_hieps_feedback_and_limit(self):
         text = dict(text='Metin bir maç hakkında yazıldı.', model='hieps-interpress')
         with tempfile.TemporaryDirectory() as tmp:
@@ -139,6 +166,7 @@ class SiteTest(unittest.TestCase):
             right = ('any', 'gizli-şifre'.encode())
             self.assertEqual(web.get('/', auth=right).status_code, 200)
             self.assertEqual(web.get('/openapi.json', auth=right).status_code, 404)
+            self.assertEqual(web.post('/api/history/clear',auth=right,json={'confirm':'clear-manual'}).status_code,403)
             self.assertTrue(web.get('/api/research', auth=right).json()['public'])
             self.assertFalse(web.get('/api/research', auth=right).json()['replay'])
             self.assertEqual(web.get('/api/research/example/interpress/1', auth=right).status_code, 404)

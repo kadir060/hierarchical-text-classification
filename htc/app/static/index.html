@@ -60,14 +60,17 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 <section id="taxonomy" hidden></section>
 <section id="hgclr" hidden></section>
 <section id="classify" hidden>
-<div class="card" id="enginebox" hidden><div class="row"><label for="engine">Inference engine</label><select id="engine"><option>HGCLR and HiEPS</option><option>HiEPS V4 · CUDA / Colab</option></select><span class="muted" id="availability"></span></div></div>
-<div id="pair"></div><div id="hglive">
+<div id="hglive">
  <div class="card"><div class="row"><div><label for="model">Categories and HGCLR version</label><select id="model"></select></div><span class="muted" id="score"></span></div>
- <div class="row checks"><label><input type="checkbox" id="use-hgclr" checked> HGCLR, trained</label><label><input type="checkbox" id="use-hieps"> HiEPS, language model</label><label><input type="checkbox" id="use-insights"> Summary and names by language model</label></div><div class="muted" id="llm"></div>
+ <div class="row checks"><label><input type="checkbox" id="use-hgclr" checked> HGCLR, trained</label><label><input type="checkbox" id="use-hieps"> HiEPS via OpenRouter</label><label><input type="checkbox" id="use-insights"> Summary and names by language model</label></div><div class="muted" id="llm"></div>
+ <div class="row checks"><label for="policy">HiEPS policy</label><select id="policy"></select>
+ <label id="save-wrap"><input type="checkbox" id="save-text"> Save full text locally</label></div>
+ <div class="muted">Predictions and feedback are logged. Leave saving off to omit the text and title. Avoid sensitive information in feedback.</div>
  <label for="text" style="margin-top:12px">Article or abstract</label><textarea id="text" style="margin-top:0" placeholder="Paste a news article or an academic abstract"></textarea>
  <div class="row"><button class="primary" id="go">Classify</button><span class="muted" id="words"></span><span class="err" id="error" role="alert"></span></div></div>
- <div id="result" aria-live="polite"></div></div><div id="qwen" hidden></div>
+ <div id="result" aria-live="polite"></div></div>
 </section>
+<section id="system" hidden></section>
 <section id="news" hidden>
  <div class="card"><div class="row" style="justify-content:space-between"><div id="providers" class="muted"></div><button id="refresh">Check for new articles</button></div></div>
  <div class="card news" id="feed"></div>
@@ -120,12 +123,6 @@ function hgclrCard(r){
     return [el('h2',{textContent:'HGCLR'}),names(r.names),
       el('div',{className:'muted',textContent:`${pct(r.confidence)} confidence · ${r.tokens} tokens · ${long}${r.truncated?' (the end was cut)':''} · ${(r.milliseconds/1000).toFixed(1)} s`}),
       ...r.levels.map((o,i)=>el('div',{className:'level'},el('h3',{textContent:'Level '+(i+1)}),...o.map(x=>bar(x.name,x.probability,pct(x.probability))))),feedback(r)]}
-function hiepsCard(r){
-  const head=r.names.length?names(r.names):el('div',{className:'path',textContent:'No category found'})
-  return [el('h2',{textContent:'HiEPS'}),head,el('div',{className:'muted',textContent:`${r.support} of ${r.steps.length} strategies agree · ${r.calls} model calls · ${(r.milliseconds/1000).toFixed(1)} s · $${r.cost.toFixed(4)}`}),
-    el('div',{className:'level'},el('h3',{textContent:r.early?`Stopped early after ${r.steps.length} of 8 strategies`:'Used all 8 strategies'}),
-      ...r.steps.map(s=>el('div',{className:'step'},el('b',{textContent:(s.agrees?'✓ ':'')+step(s.strategy)}),s.paths.length?s.paths.map(p=>p.join(' › ')).join(' | '):'No answer'))),
-    ...(r.id?[feedback(r)]:[])]}
 const KIND={person:'People',organization:'Organizations',location:'Places',date:'Dates',other:'Other'}
 function insightCard(r){return [el('h2',{textContent:'Summary'}),el('div',{textContent:r.summary}),el('div',{className:'muted',textContent:'Written by the language model. It can contain mistakes.'}),
   ...Object.entries(KIND).map(([k,t])=>[t,r.entities.filter(e=>e.type===k)]).filter(([,list])=>list.length).map(([t,list])=>el('div',{className:'level'},el('h3',{textContent:t}),el('div',{className:'row'},...list.map(e=>el('span',{className:'pill',textContent:e.text})))))]}
@@ -136,13 +133,13 @@ async function classify(){
     jobs.push(call().then(r=>{box.replaceChildren(...draw(r));after?.(r)}).catch(e=>box.replaceChildren(el('h2',{textContent:title}),el('div',{className:'err',textContent:e.message}))))}
   $('error').textContent=''
   if(text.trim().length<20){$('error').textContent='Enter at least 20 characters.';return}
-  const smart=$('use-insights').checked
-  if($('use-hgclr').checked)job(both,'HGCLR',()=>api('/api/classify',{text,model}),hgclrCard,r=>{if(!smart)extra.append(el('div',{className:'card'},el('h2',{textContent:'Summary'}),el('div',{textContent:r.summary}),el('div',{className:'muted',textContent:'Key sentences taken from the text.'})))})
-  if($('use-hieps').checked)job(both,'HiEPS',()=>api('/api/hieps',{text,model:'hieps-'+dataset}),hiepsCard)
+  const smart=$('use-insights').checked,save_text=$('save-text').checked,policy=$('policy').value;let hg,hi
+  if($('use-hgclr').checked)job(both,'HGCLR',()=>api('/api/classify',{text,model,save_text}),hgclrCard,r=>{hg=r;if(!smart)extra.append(el('div',{className:'card'},el('h2',{textContent:'Summary'}),el('div',{textContent:r.summary}),el('div',{className:'muted',textContent:'Key sentences taken from the text.'})))})
+  if($('use-hieps').checked)job(both,'HiEPS',()=>api('/api/hieps',{text,model:'hieps-'+dataset,policy,save_text}),hiepsCard,r=>{hi=r})
   if(smart)job(extra,'Summary',()=>api('/api/insights',{text}),insightCard)
   if(!jobs.length){$('error').textContent='Choose at least one method.';return}
   $('go').disabled=true;$('go').textContent='Classifying…';$('result').replaceChildren(both,extra)
-  await Promise.all(jobs);$('go').disabled=!models.length;$('go').textContent='Classify';loadModels().catch(()=>{})}
+  await Promise.all(jobs);if(hg&&hi)both.before(compareLive(hg,hi));$('go').disabled=!models.length;$('go').textContent='Classify';loadModels().catch(()=>{})}
 
 async function loadModels(){
   const d=await api('/api/models'),keep=$('model').value,f=$('f-model').value;models=[...d.models];providers=d.providers
@@ -150,7 +147,7 @@ async function loadModels(){
     if(!models.some(m=>m.dataset===dataset))models.push({dataset,name:'hieps-'+dataset,hostedOnly:true})
   }
   if(!d.llm){for(const id of['use-hieps','use-insights']){$(id).checked=false;$(id).disabled=true}}
-  hosted=d.llm;$('llm').textContent=hosted?`HiEPS and the summary send the text to ${hosted.name} through the configured API. ${hosted.used} of ${hosted.limit} calls used today.`:'Hosted HiEPS needs an API key. See docs/app.md.'
+  hosted=d.llm;$('llm').textContent=hosted?`HiEPS and the summary send the text to ${hosted.name} through OpenRouter. ${hosted.used} of ${hosted.limit} calls used today.`:'Hosted HiEPS needs an API key. See docs/app.md.'
   const options=()=>models.map(m=>el('option',{value:m.name,textContent:label(m)}))
   $('model').replaceChildren(...options());$('f-model').replaceChildren(el('option',{value:'',textContent:'All'}),...options(),...[...new Set(models.map(m=>m.dataset))].map(d=>el('option',{value:'hieps-'+d,textContent:(LABEL[d]||d)+' – HiEPS'})))
   if(models.some(m=>m.name===keep))$('model').value=keep;if(f)$('f-model').value=f
@@ -193,6 +190,6 @@ $('refresh').onclick=async()=>{const b=$('refresh');b.disabled=true;b.textConten
 setInterval(()=>{if(!document.hidden&&tab==='news')loadNews().catch(()=>{})},15000)
 </script>
 <script src="/static/lab.js"></script>
-<script src="/static/colab.js"></script>
+
 </body>
 </html>

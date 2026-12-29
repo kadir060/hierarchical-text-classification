@@ -1,4 +1,5 @@
 const icons={
+ system:'M2 12h5l3-8 4 16 3-8h5',
  overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
  replay:'M3 12a9 9 0 1 0 3-6l-3 3m0-6v6h6m1 0 5 3-5 3z',
  classify:'M5 3h10l4 4v14H5z M14 3v5h5M9 12h6m-6 4h4',
@@ -19,13 +20,15 @@ function icon(k){
  const path=document.createElementNS(s.namespaceURI,'path');path.setAttribute('d',icons[k]);s.append(path);return s
 }
 const pages={
+
  overview:['Overview','Experiment overview','HiEPS V4 · Independent holdout results'],
  replay:['Prediction replay','Prediction replay','Explore recorded model outputs and the decisions of all six policies.'],
- classify:['Classify','Live classification','Compare models or run a single policy on a connected GPU.'],
+ classify:['Classify','Live classification','Run HGCLR locally or select a HiEPS policy via OpenRouter.'],
  taxonomy:['Taxonomy','Taxonomy explorer','Browse label paths or search by category.'],
  compare:['Experiments','Method comparison','Paired differences on the same holdout documents.'],
  hgclr:['HGCLR','HGCLR benchmarks','Supervised models · BERT and BERTurk'],
  news:['Live news','Live news','TRT Haber, Anadolu Ajansı and arXiv · HGCLR predictions'],
+ system:['System status','System status','Local resources and OpenRouter activity · No paid health checks.'],
  analytics:['Analytics','Usage analytics','Live predictions of both methods and user feedback.']
 }
 const datasets={mean:'All datasets',wos:'WOS',dbpedia:'DBpedia',amazon:'Amazon',interpress:'Interpress',dergipark_tr:'DergiPark TR',dergipark_en:'DergiPark EN'}
@@ -204,37 +207,60 @@ function hgclr(){
  table(['Dataset','Version','Train docs','Test docs','Micro-F1','Macro-F1','Exact match'],rows.map(r=>[datasets[r.dataset]||'WOS supervised',r.version,count(r.train_documents),count(r.documents),percent(100*r.micro_f1),percent(100*r.macro_f1),percent(100*r.exact_rate)]))),
  card(h('Original and Turkish encoders'),note('Original uses bert-base-uncased and a randomly initialized graph layer. Turkish uses BERTurk and initializes the graph layer from its first encoder layer.')))
 }
-function inference(){
- $('enginebox').hidden=!!data?.public&&!data?.live
- const live=$('engine').selectedIndex===1
- $('hglive').hidden=live;$('qwen').hidden=!live
- const remote=typeof colab!=='undefined'&&colab.ready
- $('availability').textContent=live?(remote?'Colab GPU · Submitted text goes to your notebook':data?.live?'Local CUDA':'Connect from the Colab notebook'):'Submitted text is saved in the local feedback database.'
- if(!live)return
- if(!remote&&!data?.live){
- $('qwen').replaceChildren(card(h('Connect a GPU'),note('Open the Strata Live notebook, load the model and use its pairing button. Use the new Strata tab it opens.'),button('Explore recorded predictions →',()=>go('replay'),'link')));return
- }
- const text=el('textarea',{placeholder:'Enter at least 20 characters',maxLength:40000,ariaLabel:'Document'})
- const out=div(''),pick=corpusPick(()=>out.replaceChildren())
- const modes={'AP tuned':'AP Optimized · early exit',AP:'AP Original · early exit',Full:'Full HiEPS',SS:'HiEPS-SS','212':'Static 212','214':'Static 214',all:'Compare all · runs 8 strategies'}
- const policy=select(modes,'AP tuned',()=>out.replaceChildren(),'Inference policy')
- const b=button('Run HiEPS',async()=>{
-    if(text.value.trim().length<20){out.replaceChildren(note('Enter at least 20 characters.'));return}
-    b.disabled=pick.disabled=policy.disabled=text.disabled=true
-    out.replaceChildren(note('Running '+modes[policy.value]+'…'))
-    try{
-      const r=remote?await colab.run(pick.value,text.value,policy.value):await api('/api/research/live/'+pick.value,{text:text.value,policy:policy.value})
-      const x=r.execution
-      out.replaceChildren(card(h(x.early?'Early exit after '+x.executed.length+' strategies':x.executed.length+' strategies executed'),
-        note(x.calls+' model calls · '+count(x.input_tokens)+' input tokens · '+count(x.output_tokens)+' output tokens · '+fixed(x.wall_seconds)+' s on host'),
-        div('step',x.executed.join(' → ')),x.policy==='all'?note('All eight ran. Early exits below are simulations.'):null),decisions(r))
-    }catch(e){out.replaceChildren(card(e.message))}
-    finally{b.disabled=pick.disabled=policy.disabled=text.disabled=false}
- },'primary')
- $('qwen').replaceChildren(card(div('row',pick,policy),text,b),out)
+$('policy').replaceChildren(...[...sequence,'all'].map(value=>el('option',{value,textContent:methods[value]||'Compare all six'})))
+$('policy').value='AP tuned'
+const price=r=>r.priced?'$'+fixed(r.cost,6):'Price unavailable'
+function hiepsCard(r){
+ const all=r.policy==='all'
+ const reason=r.early?'Strict majority after '+r.steps.length+' strategies':
+   all?'Eight shared outputs · AP exits simulated':r.policy.startsWith('AP')?'No early majority · full path vote':'Fixed selection · path vote'
+ const out=[h('HiEPS · '+(all?'Full (comparison reference)':methods[r.policy])),note(r.llm),
+   r.path.length?names(r.names):div('path','No valid path'),
+   note(r.support+' of '+r.steps.length+' proposed this path · '+r.calls+' calls · '+r.tokens+' tokens · '+fixed(r.milliseconds/1000,2)+' s · '+price(r))]
+ if(all)out.push(note('Calls per method are estimates from shared outputs. Feedback below rates Full.'),
+   ...sequence.map(k=>{
+     const m=r.comparison[k]
+     return el('details',{className:'step'},el('summary',{textContent:methods[k]+' · '+m.calls+' calls · '+(m.valid?m.path.join(' › '):'No valid path')}),note(m.used.join(' → ')))
+   }))
+ out.push(h('Decision trace'),note(reason),note('Listed in policy order. Parallel durations overlap.'),
+   ...r.steps.map((s,i)=>el('details',{className:'step'},el('summary',{textContent:(i+1)+'. '+step(s.strategy)+(s.agrees?' ✓':'')+' · '+s.calls+' calls'}),
+   note(s.milliseconds+' ms · '+s.tokens+' tokens · '+price(s)),...s.paths.map(names),s.paths.length?null:note('No proposal'))))
+ if(r.skipped.length)out.push(note('Skipped · '+r.skipped.join(', ')))
+ if(r.id)out.push(feedback(r))
+ return out
 }
-$('engine').onchange=inference
-Object.assign(load,{overview,replay,compare,taxonomy,hgclr,classify:async()=>{await loadModels();inference()}})
+function compareLive(a,b){
+ const title=!b.path.length?'HiEPS abstained':JSON.stringify(a.path)===JSON.stringify(b.path)?'Same path':'Different paths'
+ return card(h(title+' · HGCLR vs '+(methods[b.policy]||'Full HiEPS')),
+   note('HGCLR · '+pct(a.confidence)+' leaf confidence · '+a.milliseconds+' ms · local'),
+   note('HiEPS · '+pct(b.confidence)+' strategy support · '+b.milliseconds+' ms · '+price(b)),
+   note('Agreement does not establish correctness. Confidence and strategy support measure different things.'))
+}
+async function system(){
+ const d=await api('/api/status')
+ const out=$('system')
+ out.replaceChildren(card(div('row between',h('OpenRouter'),button('Refresh',()=>show('system'))),
+   div('path',d.configured?d.model:'API key missing'),note('Last model request · '+d.last_request),
+   note((d.used??'Unknown')+' / '+d.limit+' calls today (UTC)'+(d.used>=d.limit?' · Limit reached':''))),
+   card(h('Local resources'),table(['Resource','Availability'],[
+     ['SQLite',d.sqlite?'Readable':'Unavailable'],['HGCLR checkpoints',d.hgclr.join(', ')||'None found'],
+     ['Prediction replay',d.public?'Private only':d.archive?'Files present':'Files missing'],
+     ...Object.entries(d.taxonomies).map(([k,v])=>[datasets[k]||k,v?v+' labels':'Invalid taxonomy'])])))
+ if(!d.public){
+   const msg=note('')
+   out.append(card(h('Manual history'),note('Remove all manual predictions, saved texts and their feedback. News and daily call counts are kept.'),
+     button('Clear manual history',async()=>{
+       if(!confirm('Permanently delete all manual predictions, texts and feedback?'))return
+       try{const r=await api('/api/history/clear',{confirm:'clear-manual'})
+         msg.textContent=r.deleted+' predictions deleted.';$('result').replaceChildren();$('stats').replaceChildren()
+       }catch(e){msg.textContent=e.message}
+     }),msg))
+ }
+}
+Object.assign(load,{overview,replay,compare,taxonomy,hgclr,system,classify:async()=>{
+ $('save-wrap').hidden=data.public
+ await loadModels()
+}})
 function go(k){location.hash=k}
 async function show(k){
  if(!Object.hasOwn(pages,k))k='overview'

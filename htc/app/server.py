@@ -26,6 +26,8 @@ HIEPS = 'hieps-'
 class Text(BaseModel):
     text: str = Field(min_length=20, max_length=200_000)
     model: str
+    save_text: bool = False
+    policy: str = "AP tuned"
     title: str | None = Field(None, max_length=500)
 
 
@@ -119,7 +121,7 @@ def create_app(engine, store, poller, client=None, daily=llm.DAILY_CALLS, passwo
 
     from fastapi.staticfiles import StaticFiles
     from htc.app.research import research
-    app.include_router(research(engine.data, public))
+    app.include_router(research(engine.data, public, allow_cuda=False))
     app.mount('/static', StaticFiles(directory=STATIC), name='static')
 
     def hosted_datasets():
@@ -143,6 +145,32 @@ def create_app(engine, store, poller, client=None, daily=llm.DAILY_CALLS, passwo
     def page():
         return FileResponse(STATIC/'index.html')
 
+    app.state.last_request = 'No requests yet'
+
+    @app.get('/api/status')
+    def status():
+        from htc.app.research import ARCHIVE, BOOK
+        counts = {}
+        for name in hosted_datasets():
+            try:
+                counts[name] = len(read_taxonomy(engine.data/name/'taxonomy.json').nodes)
+            except Exception:
+                counts[name] = None
+        try:
+            used = store.calls_today()
+        except Exception:
+            used = None
+        return dict(sqlite=used is not None, used=used, limit=daily, public=public,
+                    configured=bool(client), model=client.model if client else None,
+                    last_request=app.state.last_request, taxonomies=counts,
+                    hgclr=list(engine.available()), archive=not public and ARCHIVE.is_file() and BOOK.is_file())
+
+    @app.post('/api/history/clear')
+    def clear(item: dict):
+        if public or item.get('confirm') != 'clear-manual':
+            raise HTTPException(403, 'Private mode and confirmation required')
+        return dict(deleted=store.clear_manual())
+
     @app.get('/api/models')
     def models():
         return dict(models=list(engine.available().values()), hosted_datasets=hosted_datasets() if client else [],
@@ -162,14 +190,17 @@ def create_app(engine, store, poller, client=None, daily=llm.DAILY_CALLS, passwo
         dataset = dataset_of(item.model)
         text = item.text.strip()
         result = engine.classify(item.model, text)
-        return dict(result, id=store.add(result, dataset, text, title=item.title), summary=summarize(text))
+        return dict(result, id=store.add(result, dataset, text, title=item.title, save_text=item.save_text and not public), summary=summarize(text))
 
     def ask(work):
         if not client:
             raise HTTPException(503, 'No language model is set up. Add an API key to .env.')
         try:
-            return work()
+            result = work()
+            app.state.last_request = 'Successful'
+            return result
         except llm.LLMError as error:
+            app.state.last_request = 'Failed'
             raise HTTPException(503, str(error)) from error
 
     @app.post('/api/hieps')
@@ -179,9 +210,12 @@ def create_app(engine, store, poller, client=None, daily=llm.DAILY_CALLS, passwo
         if len(text) > LLM_CHARACTERS:
             raise HTTPException(422, f'HiEPS reads at most {LLM_CHARACTERS:,} characters')
         tree = read_taxonomy(engine.data/dataset/'taxonomy.json')
-        result = ask(lambda: llm.classify(client, dataset, tree, text))
+        from htc.app.live import POLICIES
+        if item.policy not in POLICIES:
+            raise HTTPException(422, 'Unknown HiEPS policy')
+        result = ask(lambda: llm.classify(client, dataset, tree, text, policy=item.policy))
         # Without an answer there is no category to rate or count.
-        return dict(result, id=store.add(result, dataset, text, title=item.title) if result['path'] else None)
+        return dict(result, id=store.add(result, dataset, text, title=item.title, save_text=item.save_text and not public) if result['path'] else None)
 
     @app.post('/api/insights')
     def insights(item: Document):
@@ -222,13 +256,13 @@ def create_app(engine, store, poller, client=None, daily=llm.DAILY_CALLS, passwo
     def export(source: str = '', model: str = '', days: int = 0):
         out = io.StringIO()
         writer = csv.writer(out)
-        writer.writerow('id created source url title words dataset model predicted confidence correct corrected note'.split())
+        writer.writerow('id created source url title words dataset model predicted confidence correct corrected note policy llm'.split())
         def safe(value):  # spreadsheet programs run cells that start with these characters
             return "'" + value if isinstance(value, str) and value[:1] in '=+-@\t\r' and value else value
         for r in select(source, model, days):
-            writer.writerow(map(safe, (r['id'], r['created'], r['source'], r['url'], r['title'], r['words'], r['dataset'],
+            writer.writerow(map(safe, (r['id'], r['created'], r['source'], r['url'], None if public else r['title'], r['words'], r['dataset'],
                             r['model'], ' > '.join(r['names']), r['confidence'], r['correct'],
-                            ' > '.join(r['gold_names'] or []), r['note'])))
+                            ' > '.join(r['gold_names'] or []), None if public else r['note'], r['policy'], r['llm'])))
         return PlainTextResponse('\ufeff' + out.getvalue(), media_type='text/csv; charset=utf-8',
                                  headers={'Content-Disposition': 'attachment; filename="predictions.csv"'})
 

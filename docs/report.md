@@ -1,6 +1,6 @@
 # Hierarchical long-text detection: project report
 
-Status on 27 December 2026. This report covers the supervised HGCLR experiments and the web application. The zero-shot HiEPS experiments are described in [hieps.md](hieps.md) and the [research log](research_log.md).
+Working report and evidence notes for the team. The HGCLR results below are supplemented by the [HiEPS protocol](hieps.md), [research log](research_log.md) and [independent evaluation](../experiments/holdout/README.md).
 
 ## Summary
 
@@ -77,6 +77,21 @@ Top-down TF-IDF with linear SVMs, trained on the full training sets. The code is
 
 It saw two to four times more documents than HGCLR, so this does not show which method is better. It does show that these HGCLR runs are not yet a strong result by themselves. The baseline was not scored on Interpress.
 
+## HiEPS V4 independent evaluation
+
+The six policies were frozen before scoring the independent split. Each of six datasets contributed 100 inputs. DergiPark TR and EN share article IDs, so the 600 inputs include paired translations. The reported score averages the six dataset Micro-F1 scores with equal weight. The Qwen2.5-14B-Instruct experiment recorded eight strategy outputs per input. Replaying the policies on these outputs estimates generation time from the calls each policy would use.
+
+| Policy | Pilot Micro-F1 (%) | Holdout Micro-F1 (%) | Calls | Generation minutes | Time saved |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full PVV | 53.47 | 55.70 | 20,639 | 352.3 | 0% |
+| HiEPS-SS | 54.45 | 54.40 | 12,702 | 217.2 | 38.3% |
+| AP Original | 52.45 | 55.18 | 13,664 | 224.0 | 36.4% |
+| AP Optimized | 53.78 | 55.82 | 13,694 | 225.4 | 36.0% |
+| Static 212 | 54.29 | 53.78 | 9,497 | 129.3 | 63.3% |
+| Static 214 | 54.47 | 54.30 | 12,293 | 213.4 | 39.4% |
+
+AP Optimized checks for a strict majority after each of two through five single strategies in a pilot-selected order. Unresolved examples use all eight strategies with path-valid voting. Its estimated difference from Full was +0.13 percentage points (paired 95% interval −0.75 to +1.02). The data support a time saving, while the direction of the score difference remains uncertain. Static 212 saved the most time and lost 1.91 points (−3.80 to −0.06). These estimates use unrounded scores. See the [dataset breakdown and sensitivity checks](../experiments/holdout/README.md). HGCLR used separate evaluation splits, so the tables cannot establish a head-to-head ranking.
+
 ## Application
 
 The [web application](app.md) covers the course requirements:
@@ -89,7 +104,17 @@ The [web application](app.md) covers the course requirements:
 | Statistics and reports | Categories, confidence, length, reported mistakes and a CSV report |
 | Optional extra | Short extractive summary |
 
-We checked it in a browser with the trained models. On short test articles it gives the same categories as the experiments. On 10 live Turkish articles it labeled 7 as Ekonomi and a football story as Ticaret. The Interpress model finds 85% of Spor articles in its own test set but only 29% of Siyasi and Aktüel, and agency news differs from the press clippings used in training.
+The earlier HGCLR browser check used trained models. On short test articles it gives the same categories as the experiments. On 10 live Turkish articles it labeled 7 as Ekonomi and a football story as Ticaret. The Interpress model finds 85% of Spor articles in its own test set but only 29% of Siyasi and Aktüel, and agency news differs from the press clippings used in training.
+
+### Live inference and verification notes
+
+The browser sends the selected text to FastAPI. HGCLR uses a local checkpoint. Opting into HiEPS sends the text through OpenRouter with a server-side key. The default hosted model is Qwen2.5-72B-Instruct. Model choice, context limits and output parsing differ from the 14B study. The recorded time savings do not predict API charges.
+
+Single-policy AP can stop during inference. Compare All shares one execution of eight strategies and simulates the AP exits. The trace shows proposals, skipped strategies, latency and reported usage. Parallel calls overlap. HGCLR shows a final-label score and HiEPS shows strategy support. Matching predictions alone cannot establish correctness.
+
+SQLite stores prediction metadata and feedback. Full manual text requires private-mode opt-in. Clearing manual history preserves news and daily usage counts. Avoid confidential inputs and feedback. Status distinguishes configuration from the last request outcome. The daily limit counts logical calls, so transport retries and token lengths still affect resource use.
+
+Integration checks used simulated responses with all six taxonomies and a browser comparison with test doubles. Pending live verification: record the actual OpenRouter model, HGCLR checkpoint, taxonomy version, input, both paths, elapsed times, strategy count, billed usage and any failures on the presentation machine.
 
 ## Limits
 

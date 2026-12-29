@@ -29,17 +29,30 @@ class Store:
         self.db.row_factory = sqlite3.Row
         self.lock = threading.Lock()
         self.db.executescript(SCHEMA)
+        columns = {r['name'] for r in self.db.execute('PRAGMA table_info(predictions)')}
+        with self.db:
+            for field in ('policy', 'llm'):
+                if field not in columns:
+                    self.db.execute(f'ALTER TABLE predictions ADD COLUMN {field} TEXT')
 
-    def add(self, result, dataset, text, source='manual', url=None, title=None):
+    def add(self, result, dataset, text, source='manual', url=None, title=None, save_text=False):
         """Provider articles are copyrighted, so only an excerpt of them is stored."""
+        private = source == 'manual' and not save_text
         with self.lock, self.db:
             cursor = self.db.execute(
                 'INSERT OR IGNORE INTO predictions(created,source,url,title,excerpt,text,words,dataset,model,'
-                'path,names,confidence,milliseconds) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                (now(), source, url, title, text[:EXCERPT], text if source == 'manual' else None,
+                'path,names,confidence,milliseconds,policy,llm) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                (now(), source, url, None if private else title, '' if private else text[:EXCERPT],
+                 text if source == 'manual' and save_text else None,
                  len(text.split()), dataset, result['model'], json.dumps(result['path']),
-                 json.dumps(result['names'], ensure_ascii=False), result['confidence'], result['milliseconds']))
+                 json.dumps(result['names'], ensure_ascii=False), result['confidence'], result['milliseconds'],
+                 result.get('policy'), result.get('llm')))
             return cursor.lastrowid if cursor.rowcount else None
+
+    def clear_manual(self):
+        with self.lock, self.db:
+            self.db.execute("DELETE FROM feedback WHERE prediction IN (SELECT id FROM predictions WHERE source='manual')")
+            return self.db.execute("DELETE FROM predictions WHERE source='manual'").rowcount
 
     def calls_today(self):
         with self.lock:

@@ -25,7 +25,7 @@ if __name__ == '__main__':
     password, key = values.get('APP_PASSWORD'), values.get('OPENROUTER_API_KEY') or values.get('OPEN_ROUTER_API')
     if args.public and len(password or '') < 8:
         parser.error('--public needs APP_PASSWORD with at least 8 characters in .env')
-    client = llm.Client(key, values.get('LLM_MODEL') or llm.MODEL, values.get('LLM_URL') or llm.URL) if key else None
+    client = llm.Client(key, values.get('LLM_MODEL') or llm.MODEL) if key else None
     daily = int(values.get('LLM_DAILY_CALLS') or llm.DAILY_CALLS)
     args.database.parent.mkdir(parents=True, exist_ok=True)
     engine, store = Engine(args.runs, args.data, device=args.device), Store(args.database)

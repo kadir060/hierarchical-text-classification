@@ -98,14 +98,24 @@ def tuned_order():
     return tuple(json.loads((ROOT/'experiments/pilot/frozen_212.json').read_text())['order'])
 
 
-def classify(client, dataset, tree, text, order=None):
-    """Run the tuned Progressive policy and stop as soon as the strategies agree."""
-    order = order or tuned_order()
+def classify(client, dataset, tree, text, order=None, policy="AP tuned"):
+    """Execute one policy or share eight outputs for six offline votes."""
+    from htc.app.live import ORDERS, POLICIES, evaluate, masks
+    from htc.methods.hieps_ss import keys, subset_vote
+    if policy not in POLICIES:
+        raise ValueError('Unknown policy')
+    name = 'wos' if dataset == 'wos_supervised' else dataset
+    adaptive = policy in ORDERS
+    order = order or ORDERS.get(policy, ())
+    mask = masks(name).get(policy, 255)
+    stages = ([order[:2], *((k,) for k in order[2:]),
+               tuple(k for k in STRATEGIES if k not in order)] if adaptive else [keys(mask)])
     model = HiEPS(tree, 'wos_codes' if dataset.startswith('wos') else dataset)
     language = 'tr' if dataset in TURKISH else 'en'
     usage, start = [], time.perf_counter()
 
     def run(key):
+        began, requests = time.perf_counter(), []
         multi, index = key.endswith('_all'), 0
 
         def ask(prompt):
@@ -116,7 +126,7 @@ def classify(client, dataset, tree, text, order=None):
             index += 1
             for retry in range(2):
                 raw, used = client.chat(args, 64, seed=seed + retry)
-                usage.append(used)
+                requests.append(used)
                 found, strict, none = decode(raw, codes, multi)
                 if strict:
                     break
@@ -124,23 +134,34 @@ def classify(client, dataset, tree, text, order=None):
 
         ask.fits = lambda prompt: (len(prompt) + len(text)) / CHARACTERS + 300 <= CONTEXT
         output, layers = model.engine.run(key, ask, language)
-        return dict(output=output, layers=layers)
+        usage.extend(requests)
+        return dict(output=output, layers=layers, metrics=dict(
+            calls=len(requests), milliseconds=round(1000*(time.perf_counter()-began)),
+            tokens=sum(u.get('total_tokens') or 0 for u in requests),
+            cost=sum(u.get('cost') or 0 for u in requests),
+            priced=all(u.get('cost') is not None for u in requests)))
 
     rows, used, path = {}, (), None
     with ThreadPoolExecutor(3) as pool:
         # The rule needs two votes at least, so the first two run together.
-        for stage in (order[:2], order[2:3], order[3:4], order[4:5], [k for k in STRATEGIES if k not in order]):
+        for stage in stages:
             try:
                 rows.update(zip(stage, pool.map(run, stage)))
             except ValueError as error:
                 raise LLMError('The text is too long for the language model.') from error
             used += tuple(stage)
-            if len(used) <= len(order):
+            if adaptive and len(used) <= len(order):
                 path = agreed(rows, used)
                 if path:
                     break
         else:
-            path = vote(rows, tree)[1]
+            path = subset_vote(rows, tree, mask)[1]
+    comparison = {}
+    if policy == 'all':
+        comparison = evaluate(name, tree, dict(strategies=rows, path_valid=path or ()))['methods']
+        for choice in comparison.values():
+            choice['valid'] = bool(choice['ids']) and tree.is_valid_path(choice['ids'])
+            choice['calls'] = sum(rows[k]['metrics']['calls'] for k in choice['used'])
     path = list(path or ())
     if not tree.is_valid_path(path):
         path = []
@@ -149,10 +170,12 @@ def classify(client, dataset, tree, text, order=None):
     def label(p):
         return [tree.nodes[i].name for i in p]
     return dict(model=f'hieps-{dataset}', path=path, names=label(path), confidence=round(support / len(used), 4),
-                steps=[dict(strategy=k, paths=[label(p) for p in rows[k]['output']['paths']],
+                policy=policy, comparison=comparison, skipped=[k for k in STRATEGIES if k not in used],
+                priced=all(u.get('cost') is not None for u in usage),
+                steps=[dict(strategy=k, **rows[k]['metrics'], paths=[label(p) for p in rows[k]['output']['paths']],
                             agrees=path in [list(p) for p in rows[k]['output']['paths']]) for k in used],
-                support=support, early=len(used) < len(STRATEGIES), llm=client.model, calls=len(usage),
-                tokens=sum(u.get('total_tokens', 0) for u in usage), cost=round(sum(u.get('cost') or 0 for u in usage), 6),
+                support=support, early=adaptive and len(used) < len(STRATEGIES), llm=client.model, calls=len(usage),
+                tokens=sum(u.get('total_tokens') or 0 for u in usage), cost=round(sum(u.get('cost') or 0 for u in usage), 6),
                 milliseconds=round(1000 * (time.perf_counter() - start)))
 
 

@@ -54,9 +54,9 @@ def gpu():
     return GPU()
 
 
-def research(data, public=False):
+def research(data, public=False, *, allow_cuda=True):
     router = APIRouter(prefix='/api/research')
-    live = os.environ.get('HIEPS_LIVE')=='1'
+    live = allow_cuda and os.environ.get('HIEPS_LIVE')=='1'
 
     def taxonomy(name):
         if name not in NAMES:
