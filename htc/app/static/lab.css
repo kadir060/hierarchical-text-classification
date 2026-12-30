@@ -69,3 +69,7 @@ textarea,input{border-radius:9px}
 @media(max-width:1010px){aside{display:none}aside.visible{display:flex;top:59px;width:220px}main{margin:0}#menu{display:block;padding:4px 9px}.top{position:sticky;top:0;z-index:6}}
 @media(max-width:790px){.charts{grid-template-columns:100%}.kpis{grid-template-columns:1fr 1fr}.wrap{padding:20px 15px}.kpis strong{font-size:24px}.kpis .row{gap:6px}.kpis .muted{font-size:11px}h1{font-size:24px}.card{padding:15px}.bars{gap:0;margin-left:30px}.pair span{transform:rotate(-33deg);top:109%}.icon{width:25px;height:25px}.key{max-width:350px;margin:auto}.tiles{grid-template-columns:repeat(2,1fr)}}
 .checks{margin-top:12px;gap:18px}.checks label{display:flex;align-items:center;gap:7px;color:var(--ink);margin:0}#result .grid{align-items:start}
+
+#model, #tools select, #f-model {max-width:100%}
+#hglive .row > div {min-width:0;max-width:100%}
+#example-note:not(:empty) {margin:6px 0 10px}

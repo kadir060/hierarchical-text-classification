@@ -3,6 +3,10 @@ from collections import defaultdict
 import re
 
 
+class ContextOverflow(Exception):
+    """The remote tokenizer rejected a menu that passed the local estimate."""
+
+
 class Generic:
     def __init__(self, tree, mixed):
         self.tree = tree
@@ -52,7 +56,11 @@ class Generic:
                 else:
                     prompt = task + '\n'.join(code+' '+desc for code,desc,_ in items)
                 fits = getattr(ask,'fits',None)
-                if fits and not fits(prompt):
+                try:
+                    if fits and not fits(prompt):
+                        raise ContextOverflow
+                    reply = ask(prompt)
+                except ContextOverflow:
                     if len(items)<2:
                         raise ValueError('Document and one option exceed context budget')
                     mid = len(items)//2
@@ -62,7 +70,6 @@ class Generic:
                     if len(items)==2:
                         raise ValueError('Insufficient context for two finalists')
                     return query(winners)
-                reply = ask(prompt)
                 raw.append(reply)
                 choices = {item[0]:item for item in items}
                 codes = dict.fromkeys(re.findall(r'\b[PN]\d+\b',reply.upper()))

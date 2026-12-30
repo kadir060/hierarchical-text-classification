@@ -39,6 +39,35 @@ class Fake(llm.Client):
 
 
 class PolicyTest(unittest.TestCase):
+    def test_remote_context_rejection_splits_without_repeating(self):
+        from unittest.mock import patch
+        from io import BytesIO
+        from urllib.error import HTTPError
+        error = HTTPError('https://example.org',400,'Bad Request',{},
+                          BytesIO(b'{"error":{"metadata":{"raw":"maximum context length"}}}'))
+        with patch('urllib.request.urlopen',side_effect=error) as send:
+            with self.assertRaises(llm.ContextOverflow):
+                llm.Client('test').chat([],64)
+            self.assertEqual(send.call_count,1)
+
+        class Limited(Fake):
+            rejected = None
+
+            def chat(self,args,*a,**kw):
+                if self.rejected is None:
+                    self.rejected = args
+                    raise llm.ContextOverflow
+                return super().chat(args,*a,**kw)
+
+        client = Limited('Futbol','Spor')
+        model = llm.HiEPS(TREE,'interpress')
+        def ask(prompt):
+            return client.chat([dict(content=prompt)],64)[0]
+        result,_ = model.engine.run('flatten_single',ask,'tr')
+        self.assertEqual(list(result['paths'][0]),[0,1])
+        self.assertNotIn(client.rejected,client.asked)
+
+
     def test_early_exit_matches_study(self):
         order, draw = llm.tuned_order(), random.Random(1)
         choices = [[], [(0, 1)], [(0, 2)], [(3, 4)], [(0, 1), (3, 4)]]
@@ -60,6 +89,13 @@ class PolicyTest(unittest.TestCase):
         self.assertEqual((r['path'], r['calls']), ([0, 1], good['calls'] + 1))
         r = llm.classify(Fake(), 'interpress', TREE, 'Metin bir şey hakkında.')
         self.assertEqual((r['path'], len(r['steps']), r['confidence']), ([], 8, 0))
+
+    def test_summary_context_error(self):
+        from unittest.mock import Mock
+        client = Mock()
+        client.chat.side_effect = llm.ContextOverflow
+        with self.assertRaisesRegex(llm.LLMError, 'Shorten'):
+            llm.insights(client, 'An example document for a summary.')
 
     def test_insights_drop_invented_names(self):
         client = Fake()

@@ -52,8 +52,9 @@ function table(head,rows){
  el('tbody',{},...rows.map(row=>el('tr',{},...row.map(t=>el('td',{},t))))))
 }
 let data,ds='mean',corpus='wos',idx=5,method='AP tuned',request=0
+const datasetMenus=Object.fromEntries(Object.entries(datasets).map(([k,v])=>[k,LABEL[k]||v]))
 function corpusPick(onchange){
- const opts={...datasets};delete opts.mean
+ const opts={...datasetMenus};delete opts.mean
  return select(opts,corpus,v=>{corpus=v;idx=1;onchange()},'Dataset')
 }
 function download(rows){
@@ -63,7 +64,7 @@ function download(rows){
 }
 function tools(rows){
  const b=button('Export CSV',()=>download(rows),'primary');b.prepend(icon('export'))
- $('tools').replaceChildren(select(datasets,ds,v=>{ds=v;show(tab)},'Dataset filter'),b)
+ $('tools').replaceChildren(select(datasetMenus,ds,v=>{ds=v;show(tab)},'Dataset filter'),b)
 }
 function kpi(key,title,n,desc){
  return card(div('row',div('icon',icon(key)),title),el('strong',{textContent:n}),note(desc))

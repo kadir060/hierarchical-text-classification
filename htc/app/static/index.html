@@ -61,12 +61,13 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 <section id="hgclr" hidden></section>
 <section id="classify" hidden>
 <div id="hglive">
- <div class="card"><div class="row"><div><label for="model">Categories and HGCLR version</label><select id="model"></select></div><span class="muted" id="score"></span></div>
+ <div class="card"><div class="row"><div><label for="model">Dataset and model</label><select id="model"></select></div><span class="muted" id="score"></span></div>
  <div class="row checks"><label><input type="checkbox" id="use-hgclr" checked> HGCLR, trained</label><label><input type="checkbox" id="use-hieps"> HiEPS via OpenRouter</label><label><input type="checkbox" id="use-insights"> Summary and names by language model</label></div><div class="muted" id="llm"></div>
  <div class="row checks"><label for="policy">HiEPS policy</label><select id="policy"></select>
  <label id="save-wrap"><input type="checkbox" id="save-text"> Save full text locally</label></div>
  <div class="muted">Predictions and feedback are logged. Leave saving off to omit the text and title. Avoid sensitive information in feedback.</div>
- <label for="text" style="margin-top:12px">Article or abstract</label><textarea id="text" style="margin-top:0" placeholder="Paste a news article or an academic abstract"></textarea>
+ <div class="row between" style="margin-top:12px"><label for="text">Text to classify</label><button type="button" id="load-example" disabled>Load Example</button></div>
+ <div id="example-note" class="muted" role="status"></div><textarea id="text" style="margin-top:0" placeholder="Paste a text or load a sample for this dataset"></textarea>
  <div class="row"><button class="primary" id="go">Classify</button><span class="muted" id="words"></span><span class="err" id="error" role="alert"></span></div></div>
  <div id="result" aria-live="polite"></div></div>
 </section>
@@ -90,9 +91,37 @@ async function api(url,body){
   const r=await fetch(url,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
   if(!r.ok){let m=r.statusText;try{const d=(await r.json()).detail;m=typeof d==='string'?d:d[0].msg}catch{}throw Error(m)}
   return r.json()}
-const LABEL={interpress:'Turkish news',dergipark_tr:'Turkish academic abstracts',dergipark_en:'English abstracts, DergiPark subjects',wos_supervised:'English academic abstracts'}
+const LABEL={
+  interpress:'Interpress · Turkish news',
+  amazon:'Amazon · English product reviews',
+  dbpedia:'DBpedia · English encyclopedia entries',
+  wos:'WOS · English scientific abstracts',
+  wos_supervised:'WOS Supervised · English scientific abstracts',
+  dergipark_tr:'DergiPark TR · Turkish academic abstracts',
+  dergipark_en:'DergiPark EN · English academic abstracts'
+}
+const examples={
+  interpress:'Galatasaray, Süper Lig maçında rakibini 3-1 mağlup etti. Karşılaşmanın ardından futbolcular galibiyeti taraftarlarıyla kutladı.',
+  amazon:'I bought this shampoo for my dry hair. It lathers well, rinses out easily and leaves my hair soft. The pump bottle is convenient, but the fragrance is a little strong.',
+  dbpedia:'The Berlin International Film Festival, also known as the Berlinale, is an annual film festival held in Berlin, Germany. Its international competition awards the Golden Bear for best film.',
+  wos:'We investigate digital control of a DC motor under varying loads. We compare two discrete-time feedback controllers and measure how sampling intervals affect speed tracking, settling time and stability.',
+  dergipark_tr:'Bu çalışmada üniversite kütüphanelerinin bilgi sistemlerinde kullanıcı deneyimini inceliyoruz. İki farklı arama arayüzünü karşılaştırarak öğrencilerin kaynak bulma süresini, hata oranını ve kullanım kolaylığına ilişkin değerlendirmelerini ölçüyoruz.',
+  dergipark_en:'We study user experience in university library information systems. We compare two search interfaces by measuring how long students take to find a resource, how often they make errors and how they rate ease of use.'
+}
+const selectedDataset=()=>models.find(m=>m.name===$('model').value)?.dataset
+const sampleFor=d=>examples[d==='wos_supervised'?'wos':d]
+$('load-example').onclick=()=>{
+  const d=selectedDataset(),sample=sampleFor(d),field=$('text')
+  if(!sample)return
+  if(field.value.trim() && field.value!==sample && !confirm('Replace the current text with a sample for '+LABEL[d]+'?'))return
+  field.value=sample
+  field.dispatchEvent(new Event('input'))
+  $('example-note').textContent='Sample for '+LABEL[d]+'. Select Classify to run.'
+  $('result').replaceChildren()
+  $('error').textContent=''
+}
 let models=[],providers=[],hosted=null
-const label=m=>m.hostedOnly?m.dataset+' – hosted HiEPS only':(LABEL[m.dataset]||m.dataset)+' – '+(m.encoder.includes('turkish')?'Turkish HGCLR':'original HGCLR')
+const label=m=>(LABEL[m.dataset]||m.dataset)+' – '+(m.hostedOnly?'HiEPS only':m.encoder.includes('turkish')?'Turkish HGCLR':'original HGCLR')
 const names=list=>el('div',{className:'path'},...list.map(n=>el('span',{textContent:n})))
 function bar(name,share,value,title){const i=el('i');i.style.width=Math.max(share>0?1:0,100*share)+'%';return el('div',{className:'opt',title:title||name+': '+value},el('span',{textContent:name}),el('span',{className:'bar'},i),el('span',{className:'num',textContent:value}))}
 
@@ -138,8 +167,8 @@ async function classify(){
   if($('use-hieps').checked)job(both,'HiEPS',()=>api('/api/hieps',{text,model:'hieps-'+dataset,policy,save_text}),hiepsCard,r=>{hi=r})
   if(smart)job(extra,'Summary',()=>api('/api/insights',{text}),insightCard)
   if(!jobs.length){$('error').textContent='Choose at least one method.';return}
-  $('go').disabled=true;$('go').textContent='Classifying…';$('result').replaceChildren(both,extra)
-  await Promise.all(jobs);if(hg&&hi)both.before(compareLive(hg,hi));$('go').disabled=!models.length;$('go').textContent='Classify';loadModels().catch(()=>{})}
+  $('model').disabled=$('load-example').disabled=true;$('go').disabled=true;$('go').textContent='Classifying…';$('result').replaceChildren(both,extra)
+  await Promise.all(jobs);$('model').disabled=false;score();if(hg&&hi)both.before(compareLive(hg,hi));$('go').disabled=!models.length;$('go').textContent='Classify';loadModels().catch(()=>{})}
 
 async function loadModels(){
   const d=await api('/api/models'),keep=$('model').value,f=$('f-model').value;models=[...d.models];providers=d.providers
@@ -149,11 +178,13 @@ async function loadModels(){
   if(!d.llm){for(const id of['use-hieps','use-insights']){$(id).checked=false;$(id).disabled=true}}
   hosted=d.llm;$('llm').textContent=hosted?`HiEPS and the summary send the text to ${hosted.name} through OpenRouter. ${hosted.used} of ${hosted.limit} calls used today.`:'Hosted HiEPS needs an API key. See docs/app.md.'
   const options=()=>models.map(m=>el('option',{value:m.name,textContent:label(m)}))
-  $('model').replaceChildren(...options());$('f-model').replaceChildren(el('option',{value:'',textContent:'All'}),...options(),...[...new Set(models.map(m=>m.dataset))].map(d=>el('option',{value:'hieps-'+d,textContent:(LABEL[d]||d)+' – HiEPS'})))
+  $('model').replaceChildren(...options());$('f-model').replaceChildren(el('option',{value:'',textContent:'All'}),...models.filter(m=>!m.hostedOnly).map(m=>el('option',{value:m.name,textContent:label(m)})),...[...new Set(models.map(m=>m.dataset))].map(d=>el('option',{value:'hieps-'+d,textContent:(LABEL[d]||d)+' – HiEPS'})))
   if(models.some(m=>m.name===keep))$('model').value=keep;if(f)$('f-model').value=f
   for(const p of providers)if(![...$('f-source').options].some(o=>o.value===p.key))$('f-source').append(el('option',{value:p.key,textContent:p.name}))
   $('go').disabled=!models.length;score()}
-function score(){const m=models.find(m=>m.name===$('model').value)
+function score(){
+  $('load-example').disabled=!sampleFor(selectedDataset())
+  const m=models.find(m=>m.name===$('model').value)
   $('use-hgclr').disabled=!m||!!m.hostedOnly
   if($('use-hgclr').disabled)$('use-hgclr').checked=false
   if(m?.hostedOnly){$('score').textContent='Select HiEPS to use the hosted model.';return}
@@ -183,8 +214,12 @@ async function loadStats(){
 
 const load={classify:loadModels,news:loadNews,analytics:async()=>{await loadModels();await loadStats()}}
 let tab='overview'
-$('model').onchange=score;$('go').onclick=classify
-$('text').oninput=()=>{const n=$('text').value.trim().split(/\s+/).filter(Boolean).length;$('words').textContent=n?n+' words':''}
+$('model').onchange=()=>{
+  score()
+  $('result').replaceChildren()
+  $('example-note').textContent=$('text').value.trim()?'Dataset changed. Review your text or load the matching example.':''
+};$('go').onclick=classify
+$('text').oninput=()=>{$('example-note').textContent='';const n=$('text').value.trim().split(/\s+/).filter(Boolean).length;$('words').textContent=n?n+' words':''}
 for(const id of['f-source','f-model','f-days'])$(id).onchange=()=>loadStats().catch(console.error)
 $('refresh').onclick=async()=>{const b=$('refresh');b.disabled=true;b.textContent='Checking…';try{await api('/api/news/refresh',{});await loadNews()}catch(e){console.error(e)}finally{b.disabled=false;b.textContent='Check for new articles'}}
 setInterval(()=>{if(!document.hidden&&tab==='news')loadNews().catch(()=>{})},15000)

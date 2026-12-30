@@ -1,0 +1,14 @@
+dataset,policy,strategies,calls,elapsed_ms,reported_usd,predicted_leaf
+dergipark_tr,AP Optimized,3,21,21129,0.064183,Bilgi Sistemleri Kullanıcı Deneyimi Tasarımı ve Geliştirme
+dergipark_en,AP Optimized,2,6,5540,0.008370,Information Systems User Experience Design and Development
+amazon,AP Optimized,2,4,1874,0.002240,2-shampoos
+dbpedia,AP Optimized,2,4,2048,0.000825,film festival
+wos,AP Optimized,8,11,4270,0.003964,digital control
+interpress,AP Optimized,2,3,881,0.000243,Spor
+dergipark_tr,Compare All,8,40,21664,0.139504,Bilgi Sistemleri Kullanıcı Deneyimi Tasarımı ve Geliştirme
+interpress,Full,8,12,2761,0.001464,Spor
+interpress,SS,6,10,2342,0.001235,Spor
+interpress,AP Original,2,3,1352,0.000387,Spor
+interpress,Static 212,4,7,1400,0.000783,Spor
+interpress,Static 214,5,8,1689,0.000989,Spor
+interpress,Compare All,8,12,2543,0.001464,Spor

@@ -114,7 +114,26 @@ Single-policy AP can stop during inference. Compare All shares one execution of 
 
 SQLite stores prediction metadata and feedback. Full manual text requires private-mode opt-in. Clearing manual history preserves news and daily usage counts. Avoid confidential inputs and feedback. Status distinguishes configuration from the last request outcome. The daily limit counts logical calls, so transport retries and token lengths still affect resource use.
 
-Integration checks used simulated responses with all six taxonomies and a browser comparison with test doubles. Pending live verification: record the actual OpenRouter model, HGCLR checkpoint, taxonomy version, input, both paths, elapsed times, strategy count, billed usage and any failures on the presentation machine.
+### OpenRouter application checks, 30 December 2026
+
+We used the six [Load Example texts](../htc/app/static/index.html) with qwen/qwen-2.5-72b-instruct through the local FastAPI classification endpoint. The [13 successful runs](openrouter_smoke.csv) after the context fix used 141 logical calls and reported USD 0.225651 in total. These figures exclude diagnostic requests, earlier failures and previous trials. Elapsed time covers the classification request inside the service. Parallel calls can overlap.
+
+| AP Optimized example | Strategies | Calls | Seconds | Reported USD |
+| --- | ---: | ---: | ---: | ---: |
+| dergipark_tr | 3 | 21 | 21.129 | 0.064183 |
+| dergipark_en | 2 | 6 | 5.540 | 0.008370 |
+| amazon | 2 | 4 | 1.874 | 0.002240 |
+| dbpedia | 2 | 4 | 2.048 | 0.000825 |
+| wos | 8 | 11 | 4.270 | 0.003964 |
+| interpress | 2 | 3 | 0.881 | 0.000243 |
+
+All six examples yielded valid paths. WOS required the full eight-strategy vote. On Interpress, all six separately executed policies returned Spor → Spor. AP Optimized took 0.881 s and USD 0.000243 versus 2.761 s and USD 0.001464 for Full. One input per dataset cannot estimate accuracy, typical latency or general savings.
+
+Compare All returned six valid paths on each of Interpress and DergiPark TR. The CSV shows the Full prediction and shared cost for these runs. The other five decisions reused the same outputs.
+
+**Failure and recovery.** A Turkish DergiPark menu exceeded the 32,768-token context limit. The application now estimates prompt size more conservatively and splits oversized menus recursively when the provider rejects them. This preserves the input text but can change choices and increase calls. The Turkish example required 21 calls for AP Optimized and 40 for Compare All. Separately, the football news sample produced no proposals under Amazon product categories. Dataset descriptions and matched examples help users choose the appropriate taxonomy.
+
+**Remaining verification.** The browser comparison used test doubles for HGCLR. The team still needs to test both real models together with the matching checkpoint on the presentation computer.
 
 ## Limits
 
